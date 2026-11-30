@@ -11,11 +11,13 @@ import closedCaptioning from '../assets/icons/closed-captioning.svg';
 import cornersIn from '../assets/icons/corners-in.svg';
 import cornersOut from '../assets/icons/corners-out.svg';
 import globe from '../assets/icons/globe.svg';
+import graduationCap from '../assets/icons/graduation-cap.svg';
 import list from '../assets/icons/list.svg';
 import mapPin from '../assets/icons/map-pin.svg';
 import paintBrush from '../assets/icons/paint-brush.svg';
 import pause from '../assets/icons/pause.svg';
 import play from '../assets/icons/play.svg';
+import quotes from '../assets/icons/quotes.svg';
 import search from '../assets/icons/search.svg';
 import speakerHigh from '../assets/icons/speaker-high.svg';
 import speakerSlash from '../assets/icons/speaker-slash.svg';
@@ -39,11 +41,13 @@ const ICONS = {
   cornersIn,
   cornersOut,
   globe,
+  graduationCap,
   list,
   mapPin,
   paintBrush,
   pause,
   play,
+  quotes,
   search,
   speakerHigh,
   speakerSlash,

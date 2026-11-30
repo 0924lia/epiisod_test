@@ -10,12 +10,13 @@ import LoginModal from "./LoginModal";
 import "./Nav.css";
 
 type MenuKey = "life" | "location" | "contact";
-type PageLink = { title: string; text: string };
+type PageLink = { title: string; text: string; href?: string };
 
 const LIFE: PageLink[] = [
   {
     title: "Why EPIISOD",
     text: "Design-led homes where your story find its place.",
+    href: "/v3/why-epiisod",
   },
   { title: "Blogs", text: "Stories, guides and tips for city living." },
   { title: "About us", text: "Who we are and what we believe in." },
@@ -70,13 +71,20 @@ export function SoonPill() {
   );
 }
 
-/** Figma: Navigation Link (title + one-line description; Hover: white card). Not linked yet. */
-function NavLink({ title, text }: PageLink) {
-  return (
-    <span className="v3-menu__link is-unlinked">
+/** Figma: Navigation Link (title + one-line description; Hover: white card). Pages not designed yet aren't linked. */
+function NavLink({ title, text, href }: PageLink) {
+  const content = (
+    <>
       <span className="v3-menu__title">{title}</span>
       <span className="type-body-sm v3-menu__text">{text}</span>
-    </span>
+    </>
+  );
+  return href ? (
+    <a className="v3-menu__link" href={href}>
+      {content}
+    </a>
+  ) : (
+    <span className="v3-menu__link is-unlinked">{content}</span>
   );
 }
 
@@ -244,22 +252,25 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
 export default function Nav({
   heroRef,
 }: {
-  heroRef: React.RefObject<HTMLElement>;
+  /** A photo hero the bar sits on transparently; without one the bar is light from the top */
+  heroRef?: React.RefObject<HTMLElement>;
 }) {
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [lang, setLang] = useState(false);
   const [panel, setPanel] = useState(false);
   const [login, setLogin] = useState(false);
-  const [mode, setMode] = useState<"hero" | "shown" | "hidden">("hero");
+  const [mode, setMode] = useState<"hero" | "shown" | "hidden">(
+    heroRef ? "hero" : "shown",
+  );
   const lastY = useRef(0);
 
   // Hero bar at the top; past the hero, hide on the way down and show on the way up
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const heroEnd = (heroRef.current?.offsetHeight ?? 700) - 72;
+      const heroEnd = heroRef ? (heroRef.current?.offsetHeight ?? 700) - 72 : 0;
       const delta = y - lastY.current;
-      if (y <= heroEnd) setMode("hero");
+      if (y <= heroEnd) setMode(heroRef ? "hero" : "shown");
       else if (delta > 4) setMode("hidden");
       else if (delta < -4) setMode("shown");
       if (Math.abs(delta) > 4) lastY.current = y;

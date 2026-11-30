@@ -74,6 +74,15 @@ select {
   font-style: italic;
 }
 
+/* Accent words in EPIISOD green (light sections) or lemon (dark ones) */
+.v3-accent {
+  color: var(--ink-brand);
+}
+
+.v3-accent--highlight {
+  color: var(--ink-highlight);
+}
+
 .type-h4 {
   font-size: var(--h4-font-size);
   line-height: var(--h4-line-height);
@@ -211,6 +220,33 @@ select {
   line-height: var(--button-sm-line-height);
   font-weight: 500;
   white-space: nowrap;
+}
+
+/* ---------- Carousel arrow (Figma: Carousel arrow, Surface=Light) ---------- */
+.v3-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--icon);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    opacity 200ms ease;
+}
+
+.v3-arrow:hover:not(:disabled) {
+  background: var(--surface-warm);
+}
+
+.v3-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 /* ---------- Page width ---------- */

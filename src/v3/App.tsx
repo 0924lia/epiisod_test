@@ -2,8 +2,15 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import HomePage from './pages/HomePage';
+import WhyPage from './pages/WhyPage';
 
-/** Version 3's pages (new brand), under /v3. Only the homepage so far. */
+const PAGES: Record<string, () => JSX.Element> = {
+  '/v3/why-epiisod': WhyPage,
+};
+
+/** Version 3's pages (new brand), under /v3; any other /v3 path shows the homepage. */
 export default function App() {
-  return <HomePage />;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const Page = PAGES[path] ?? HomePage;
+  return <Page />;
 }

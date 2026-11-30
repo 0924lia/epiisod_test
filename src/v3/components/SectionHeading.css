@@ -29,3 +29,18 @@
 .section-heading--dark .section-heading__description {
   color: var(--on-brand);
 }
+
+/* CTAs sit 32 below the text (16 more than the text's own gap) */
+.section-heading__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin-top: var(--space-16);
+}
+
+@media (max-width: 767px) {
+  .section-heading__actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}

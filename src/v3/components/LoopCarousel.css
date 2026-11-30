@@ -1,0 +1,22 @@
+/* Figma: Carousel controls, Surface=Light (arrows either side of a 188px progress bar) */
+.v3-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-24);
+}
+
+.v3-carousel-controls__bar {
+  position: relative;
+  width: 188px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.v3-carousel-controls__bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--mahogany);
+  transition: width 600ms var(--ease-in-out);
+}

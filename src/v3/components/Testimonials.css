@@ -1,0 +1,252 @@
+/* Sand with a fine grain (Figma: Texture/Grain) */
+.v3-voices {
+  overflow-x: clip;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--surface);
+}
+
+.v3-voices__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+/*
+ * Portraits are placed from the middle: the open card (--active-w wide) takes the centre
+ * with room either side for its review (--half), then the narrow cards follow, a card
+ * width plus a gap apart. --s is the side (-1, 0, 1) and --n the distance.
+ */
+.v3-voices__stage {
+  --w: 200px;
+  --h: 385px;
+  --active-w: 454px;
+  --active-h: 480px;
+  --half: 294px;
+  --gap: 28px;
+  position: relative;
+  height: 548px;
+}
+
+.v3-voices__track {
+  position: absolute;
+  inset: 0;
+}
+
+.v3-voices__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  cursor: pointer;
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--s) * (var(--half) + var(--gap) + var(--w) / 2 + (var(--n) - 1) * (var(--w) + var(--gap)))));
+  transition:
+    transform 700ms var(--ease-in-out),
+    width 700ms var(--ease-in-out),
+    height 700ms var(--ease-in-out);
+}
+
+.v3-voices__item.is-active {
+  z-index: 1;
+  width: var(--active-w);
+  height: var(--active-h);
+  cursor: default;
+}
+
+/* Figma: Card, Overlay, in an 8px white frame */
+.v3-voices__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 8px solid var(--on-brand);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+/*
+ * Face framing: the photo is --z times the frame's width (never shorter than the frame),
+ * moved so its face (--fx, --fy) lands at the middle across and 30% down, but never so
+ * far that an edge shows. Container units follow the frame as a card opens and closes.
+ */
+.v3-voices__photo {
+  container-type: size;
+}
+
+.v3-voices__photo img {
+  --iw: max(calc(var(--z) * 100cqw), calc(100cqh * var(--a)));
+  position: absolute;
+  width: var(--iw);
+  max-width: none;
+  height: calc(var(--iw) / var(--a));
+  left: clamp(calc(100cqw - var(--iw)), calc(50cqw - var(--fx) * var(--iw)), 0px);
+  top: clamp(calc(100cqh - var(--iw) / var(--a)), calc(30cqh - var(--fy) * var(--iw) / var(--a)), 0px);
+}
+
+.v3-voices__name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 64px var(--space-24) var(--space-24);
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.48) 30%, rgba(0, 0, 0, 0.8));
+  color: var(--on-brand);
+  transition: opacity 300ms ease;
+}
+
+.v3-voices__item.is-active .v3-voices__name {
+  opacity: 0;
+}
+
+/* The review pieces: hidden on the narrow cards, they fade in once a card opens */
+.v3-voices__quote--open,
+.v3-voices__review,
+.v3-voices__chip,
+.v3-voices__uni {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.v3-voices__item.is-active .v3-voices__quote--open,
+.v3-voices__item.is-active .v3-voices__review,
+.v3-voices__item.is-active .v3-voices__chip,
+.v3-voices__item.is-active .v3-voices__uni {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 500ms ease 550ms;
+}
+
+/*
+ * Positions are from the photo card (454 x 480); Figma places them in a 588-wide frame
+ * with the card centred, so its left edge is at 67.
+ */
+.v3-voices__quote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 48px;
+  border: 4px solid var(--on-brand);
+  border-radius: 24px;
+  color: var(--ink-brand);
+}
+
+/* Opening quote: sand, top left, the mark mirrored */
+.v3-voices__quote--open {
+  top: 27px;
+  left: -35px;
+  background: var(--surface);
+}
+
+.v3-voices__quote--open .icon {
+  transform: scaleX(-1);
+}
+
+/* Closing quote: lemon, on the review's top right corner */
+.v3-voices__quote--close {
+  position: absolute;
+  top: -40px;
+  right: 16px;
+  width: 72px;
+  background: var(--surface-accent);
+}
+
+/* Figma: right edge of the focused frame, 44 above the photo's bottom edge */
+.v3-voices__review {
+  right: -67px;
+  bottom: 44px;
+  width: 248px;
+  margin: 0;
+}
+
+.v3-voices__bubble {
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  border: 4px solid var(--on-brand);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+}
+
+/* Name: Headings/h5 (uppercase) in lemon on mahogany (surface-deep) */
+.v3-voices__chip {
+  top: 372px;
+  left: -35px;
+  padding: var(--space-12) var(--space-24);
+  border: 4px solid var(--on-brand);
+  border-radius: var(--radius-card);
+  background: var(--surface-deep);
+  color: var(--ink-highlight);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.v3-voices__uni {
+  top: 460px;
+  left: -67px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-24);
+  border: 4px solid var(--on-brand);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink-brand);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .v3-voices__page {
+    gap: var(--space-32);
+  }
+
+  .v3-voices__stage {
+    --w: 140px;
+    --h: 270px;
+    --active-w: 290px;
+    --active-h: 400px;
+    --half: 145px;
+    --gap: 16px;
+    height: 480px;
+  }
+
+  .v3-voices__name {
+    padding: 48px var(--space-12) var(--space-12);
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .v3-voices__quote--open {
+    top: 16px;
+    left: -12px;
+  }
+
+  .v3-voices__review {
+    right: -12px;
+    bottom: 64px;
+    width: 220px;
+  }
+
+  .v3-voices__bubble {
+    font-size: var(--body-sm-font-size);
+    line-height: var(--body-sm-line-height);
+  }
+
+  /* Sits on the university tag (40px tall, 28px below the photo), sharing its 4px outline */
+  .v3-voices__chip {
+    top: auto;
+    bottom: 8px;
+    left: -12px;
+    padding: var(--space-8) var(--space-16);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .v3-voices__uni {
+    top: auto;
+    bottom: -28px;
+    left: -12px;
+    padding: var(--space-8) var(--space-16);
+  }
+}

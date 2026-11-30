@@ -3,10 +3,10 @@ import Icon from './Icon';
 import type { IconName } from './Icon';
 import './Footer.css';
 
-type Link = { label: string; soon?: boolean };
+type Link = { label: string; href?: string; soon?: boolean };
 
 const COLUMNS: { title: string; links: Link[] }[] = [
-  { title: 'Life @ epiisod', links: [{ label: 'Why EPIISOD' }, { label: 'Blogs' }, { label: 'About Us' }] },
+  { title: 'Life @ epiisod', links: [{ label: 'Why EPIISOD', href: '/v3/why-epiisod' }, { label: 'Blogs' }, { label: 'About Us' }] },
   {
     title: 'Locations',
     links: [{ label: 'Macquarie Park' }, { label: 'Bedford' }, { label: 'Fairway', soon: true }, { label: 'Stirling', soon: true }],
@@ -32,7 +32,7 @@ const SOCIAL: { name: IconName; label: string }[] = [
 
 /**
  * Figma: footer (Background / Leaf shadow: paper with a soft leaf shadow, bottom right).
- * Links render as plain labels until the pages they lead to are designed.
+ * Links to pages not designed yet render as plain labels.
  */
 export default function Footer() {
   return (
@@ -53,7 +53,13 @@ export default function Footer() {
               <ul>
                 {col.links.map((link) => (
                   <li key={link.label} className="v3-footer__item">
-                    <span className="v3-footer__link is-unlinked">{link.label}</span>
+                    {link.href ? (
+                      <a className="v3-footer__link" href={link.href}>
+                        {link.label}
+                      </a>
+                    ) : (
+                      <span className="v3-footer__link is-unlinked">{link.label}</span>
+                    )}
                     {link.soon && (
                       <span className="v3-footer__soon">
                         <Icon name="paintBrush" size={12} />

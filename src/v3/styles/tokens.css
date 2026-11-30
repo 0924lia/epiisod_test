@@ -17,6 +17,7 @@
   --lemon-yellow: #efe095;
   --oak-brown: #824e2f;
   --mahogany: #391d13;
+  --deep-green: #002c1c;
   --stone-600: #5e5650;
   --stone-400: #8c847e;
   --stone-200: #d9d3ce;
@@ -45,6 +46,7 @@
   --ink-muted: var(--stone-600);
   --ink-heading: var(--black);
   --ink-highlight: var(--lemon-yellow);
+  --ink-success: var(--deep-green);
   --on-brand: var(--white);
   --on-accent: var(--mahogany);
   --icon: var(--black);

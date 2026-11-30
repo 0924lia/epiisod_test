@@ -1,0 +1,104 @@
+/* White section; the top padding leaves room for the hero cards running into it */
+.v3-exp {
+  overflow-x: clip;
+  padding-top: 240px;
+  background: var(--surface-raised);
+}
+
+.v3-exp__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+/*
+ * Cards are placed from the middle by their distance from the active one (--d), one card
+ * width plus a gap apart. The stage is as tall as the active card.
+ */
+.v3-exp__stage {
+  --w: 384px;
+  --h: 384px;
+  --h-active: 480px;
+  --gap: 24px;
+  position: relative;
+  height: var(--h-active);
+}
+
+.v3-exp__track {
+  position: absolute;
+  inset: 0;
+}
+
+/* Figma: Card, Overlay (title and description on a bottom gradient) */
+.v3-exp__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  color: var(--on-brand);
+  cursor: pointer;
+  transform: translate(-50%, -50%) translateX(calc(var(--d) * (var(--w) + var(--gap))));
+  transition:
+    transform 700ms var(--ease-in-out),
+    height 700ms var(--ease-in-out);
+}
+
+.v3-exp__card.is-active {
+  height: var(--h-active);
+  cursor: default;
+}
+
+.v3-exp__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-in-out);
+}
+
+.v3-exp__card:not(.is-active):hover img {
+  transform: scale(1.04);
+}
+
+.v3-exp__body {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: 64px var(--space-24) var(--space-24);
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.48) 30%, rgba(0, 0, 0, 0.8));
+}
+
+@media (max-width: 1023px) {
+  .v3-exp {
+    padding-top: var(--section-padding);
+  }
+
+  .v3-exp__stage {
+    --w: 320px;
+    --h: 320px;
+    --h-active: 400px;
+    --gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-exp__page {
+    gap: var(--space-32);
+  }
+
+  .v3-exp__stage {
+    --w: 272px;
+    --h: 300px;
+    --h-active: 360px;
+  }
+
+  .v3-exp__body {
+    padding: 48px var(--space-16) var(--space-16);
+  }
+}

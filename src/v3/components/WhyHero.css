@@ -1,0 +1,188 @@
+/*
+ * Desktop: a 600px paper band under the nav. The card columns (864 tall) are centred on
+ * the 408px content row, so they run 228px past the band at the top (under the nav) and
+ * at the bottom (over the next section, which leaves room for them). The section sits
+ * above the next one so the cards aren't covered.
+ */
+.v3-why-hero {
+  --col: 317px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 600px;
+  margin-top: var(--header-height);
+  padding: var(--space-96) var(--page-margin);
+}
+
+.v3-why-hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  width: 100%;
+  max-width: 1168px;
+  height: 408px;
+  margin: 0 auto;
+}
+
+.v3-why-hero__text {
+  display: flex;
+  flex: 1 1 469px;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 469px;
+}
+
+.v3-why-hero__text h1 em {
+  color: var(--ink-brand);
+}
+
+.v3-why-hero__cards {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.v3-why-hero__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: var(--col);
+  will-change: transform;
+}
+
+.v3-why-hero__col--offset {
+  padding-top: calc(var(--col) * 200 / 317);
+}
+
+/* Figma: Card, Overlay (photo with the title on a bottom gradient) */
+.v3-why-hero__card,
+.v3-why-hero__note {
+  position: relative;
+  height: calc(var(--col) * 320 / 317);
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.v3-why-hero__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v3-why-hero__card figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 64px var(--space-24) var(--space-24);
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.48) 30%, rgba(0, 0, 0, 0.8));
+  color: var(--on-brand);
+}
+
+/* The closing note: linen card with the logo mark and an italic statement */
+.v3-why-hero__note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  background: var(--surface-warm);
+  text-align: center;
+}
+
+.v3-why-hero__mark {
+  width: 36px;
+  height: 36px;
+  background: var(--ink-brand);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+.v3-why-hero__note p {
+  color: var(--ink-success);
+  font-style: italic;
+}
+
+/* Small desktops: narrower columns and a smaller headline so both fit */
+@media (max-width: 1279px) {
+  .v3-why-hero {
+    --col: clamp(240px, 24vw, 317px);
+  }
+
+  .v3-why-hero__text h1 {
+    font-size: 56px;
+    line-height: 64px;
+  }
+}
+
+/* Tablet and mobile: the headline, then the two columns full width, all on the paper */
+@media (max-width: 1023px) {
+  .v3-why-hero {
+    --col: auto;
+    height: auto;
+    padding: var(--section-padding) var(--page-margin);
+  }
+
+  .v3-why-hero__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-48);
+    height: auto;
+  }
+
+  .v3-why-hero__text {
+    flex: none;
+    max-width: none;
+  }
+
+  .v3-why-hero__text h1 {
+    font-size: var(--h1-font-size);
+    line-height: var(--h1-line-height);
+  }
+
+  .v3-why-hero__cards {
+    gap: var(--space-16);
+  }
+
+  .v3-why-hero__col {
+    flex: 1 1 0;
+    gap: var(--space-16);
+    width: auto;
+  }
+
+  .v3-why-hero__col--offset {
+    padding-top: 96px;
+  }
+
+  .v3-why-hero__card,
+  .v3-why-hero__note {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-why-hero__col--offset {
+    padding-top: 64px;
+  }
+
+  .v3-why-hero__card figcaption {
+    padding: 48px var(--space-16) var(--space-16);
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .v3-why-hero__note {
+    gap: var(--space-12);
+    padding: var(--space-16);
+  }
+
+  .v3-why-hero__note p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
