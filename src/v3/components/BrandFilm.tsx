@@ -33,6 +33,8 @@ export default function BrandFilm() {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
+  /** The film has actually played (not just loading), so its frame can show when paused */
+  const [hasPlayed, setHasPlayed] = useState(false);
   const [captions, setCaptions] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [idle, setIdle] = useState(false);
@@ -41,6 +43,7 @@ export default function BrandFilm() {
   const { hostRef, state, controls } = useYouTube(VIDEO_ID, () => {
     if (document.fullscreenElement) document.exitFullscreen();
     setStarted(false);
+    setHasPlayed(false);
   });
 
   // Card → full screen, scrubbed with the scroll
@@ -96,6 +99,10 @@ export default function BrandFilm() {
     else setIdle(false);
     return () => window.clearTimeout(idleTimer.current);
   }, [state.playing, wake]);
+
+  useEffect(() => {
+    if (state.playing) setHasPlayed(true);
+  }, [state.playing]);
 
   // The navigation, booking bar and chat launcher step aside while the film plays
   useEffect(() => {
@@ -154,7 +161,7 @@ export default function BrandFilm() {
       <div className="v3-film__sticky">
         <div
           ref={frameRef}
-          className={`v3-film__frame${started ? ' is-started' : ''}${state.playing ? ' is-playing' : ''}${
+          className={`v3-film__frame${started ? ' is-started' : ''}${hasPlayed ? ' has-played' : ''}${state.playing ? ' is-playing' : ''}${
             idle ? ' is-idle' : ''
           }`}
           tabIndex={-1}

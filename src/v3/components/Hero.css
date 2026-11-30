@@ -12,7 +12,11 @@
 
 .v3-hero__bg {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* at least as tall as the hero, which outgrows the screen on phones (stacked form) */
+  height: max(100lvh, 1100px);
   z-index: -1;
 }
 
@@ -154,13 +158,14 @@
 /* Mobile: stacked, the button full width */
 @media (max-width: 767px) {
   .v3-hero__content {
-    margin-top: 96px;
-    gap: var(--space-32);
+    margin-top: var(--space-48);
+    gap: 56px;
   }
 
   .v3-search {
     flex-direction: column;
     align-items: stretch;
+    gap: var(--space-12);
     padding: var(--space-16);
   }
 

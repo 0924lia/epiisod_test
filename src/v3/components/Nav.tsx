@@ -6,6 +6,7 @@ import menuLocations from "../assets/home/loc-macquarie-park.jpg";
 import menuContact from "../assets/home/menu-contact.jpg";
 import { setScrollLocked } from "../../lib/smoothScroll";
 import Icon from "./Icon";
+import LoginModal from "./LoginModal";
 import "./Nav.css";
 
 type MenuKey = "life" | "location" | "contact";
@@ -248,6 +249,7 @@ export default function Nav({
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [lang, setLang] = useState(false);
   const [panel, setPanel] = useState(false);
+  const [login, setLogin] = useState(false);
   const [mode, setMode] = useState<"hero" | "shown" | "hidden">("hero");
   const lastY = useRef(0);
 
@@ -356,12 +358,20 @@ export default function Nav({
             </a>
 
             <div className="v3-nav__actions" onMouseEnter={() => setOpen(null)}>
-              <span className="v3-nav__account type-nav is-unlinked">
+              <button
+                type="button"
+                className="v3-nav__account type-nav"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setPanel(false);
+                  setLogin(true);
+                }}
+              >
                 <span className="v3-nav__avatar">
                   <Icon name="user" />
                 </span>
                 Log in
-              </span>
+              </button>
               <span className="btn btn--sm v3-nav__tour is-unlinked">
                 Book a tour
               </span>
@@ -421,6 +431,7 @@ export default function Nav({
         {open && <MegaMenu key={open} menu={open} />}
         {panel && <MenuPanel onClose={() => setPanel(false)} />}
       </header>
+      <LoginModal open={login} onClose={() => setLogin(false)} />
     </>
   );
 }

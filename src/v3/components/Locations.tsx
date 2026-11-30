@@ -56,6 +56,8 @@ const citiesOf = (c: Country) => [...new Set(c.properties.map((p) => p.city))];
 export default function Locations() {
   const [countryIndex, setCountryIndex] = useState(0);
   const [city, setCity] = useState<string | null>(null);
+  // Mobile: the country list is a dropdown (only the current country shows until opened)
+  const [listOpen, setListOpen] = useState(false);
   const [edges, setEdges] = useState({ start: true, end: true });
   const trackRef = useRef<HTMLUListElement>(null);
 
@@ -105,7 +107,7 @@ export default function Locations() {
               description="Modern spaces, all-inclusive amenities, and a vibrant student community—all in the cities where you study."
             />
 
-            <ul className="v3-loc__countries">
+            <ul className={`v3-loc__countries${listOpen ? ' is-open' : ''}`}>
               {COUNTRIES.map((c, i) => {
                 const n = citiesOf(c).length;
                 return (
@@ -114,9 +116,16 @@ export default function Locations() {
                       type="button"
                       className={`v3-loc__country${i === countryIndex ? ' is-active' : ''}`}
                       aria-pressed={i === countryIndex}
+                      aria-expanded={i === countryIndex ? listOpen : undefined}
                       onClick={() => {
+                        const dropdown = window.matchMedia('(max-width: 767px)').matches;
+                        if (dropdown && i === countryIndex) {
+                          setListOpen(!listOpen);
+                          return;
+                        }
                         setCountryIndex(i);
                         setCity(null);
+                        setListOpen(false);
                       }}
                     >
                       <span className="v3-loc__country-name">
@@ -126,6 +135,8 @@ export default function Locations() {
                       <span className="type-body-sm v3-loc__country-count">
                         {plural(n, 'city', 'cities')} • {plural(c.properties.length, 'Property', 'Properties')}
                       </span>
+                      {/* Mobile dropdown caret, flips up while the list is open */}
+                      <Icon name="caretDown" size={24} className="v3-loc__country-caret" />
                     </button>
                   </li>
                 );

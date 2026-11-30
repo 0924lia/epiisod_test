@@ -22,7 +22,7 @@
 .v3-life__col {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-16);
   height: 664px;
 }
 
@@ -121,10 +121,11 @@
   }
 }
 
-/* Mobile: one column, each card above its photo */
+/* Mobile (Figma 56:5667): one column; in each the photo comes first, then its card */
 @media (max-width: 767px) {
   .v3-life__tiles {
     grid-template-columns: 1fr;
+    gap: var(--space-24);
   }
 
   .v3-life__col,
@@ -132,21 +133,34 @@
     height: auto;
   }
 
-  .v3-life__col:nth-child(2) {
+  .v3-life__col:nth-child(1),
+  .v3-life__col:nth-child(3) {
     flex-direction: column-reverse;
   }
 
+  /* A 350px photo, then the card at its own height */
   .v3-life__photo,
   .v3-life__col:last-child .v3-life__photo {
     flex: none;
-    height: 280px;
+    height: 350px;
   }
 
   .v3-life__feature {
     padding: var(--space-24);
   }
 
+  /* Partners: three to a row */
+  .v3-life__logos {
+    gap: var(--space-8);
+  }
+
   .v3-life__logos li {
-    width: calc(50% - var(--space-12));
+    width: 100px;
+    height: 42px;
+  }
+
+  .v3-life__logos img {
+    width: 92px;
+    height: auto;
   }
 }

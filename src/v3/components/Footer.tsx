@@ -79,11 +79,8 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-            {/* Desktop: Button L; tablet and mobile: Button M with an arrow */}
-            <span className="btn btn--lg btn--primary v3-footer__tour is-unlinked">
-              Book a tour
-              <Icon name="arrowRight" size={20} className="v3-footer__tour-arrow" />
-            </span>
+            {/* Desktop: Button L; tablet and mobile: Button M */}
+            <span className="btn btn--lg btn--primary v3-footer__tour is-unlinked">Book a tour</span>
           </div>
         </nav>
       </div>

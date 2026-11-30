@@ -264,9 +264,90 @@
   }
 }
 
+.v3-loc__country {
+  position: relative;
+}
+
+.v3-loc__country-caret {
+  display: none;
+}
+
+/*
+ * Mobile (Figma 56:5467, 56:6568, 56:6757): heading, the country as a dropdown card, the
+ * city tags, the row of 261px cards, then the arrows spread across the bottom.
+ */
 @media (max-width: 767px) {
+  .v3-loc__page {
+    gap: var(--space-24);
+  }
+
+  /* Let the intro, the cards and the arrows be ordered as siblings */
+  .v3-loc__side {
+    display: contents;
+  }
+
+  .v3-loc__intro {
+    order: 1;
+    gap: var(--space-24);
+  }
+
+  .v3-loc__content {
+    order: 2;
+    gap: var(--space-32);
+  }
+
+  .v3-loc__arrows {
+    order: 3;
+    display: flex;
+    justify-content: space-between;
+  }
+
   .v3-loc__countries {
     flex-direction: column;
+  }
+
+  /* Only the current country shows until the card is opened */
+  .v3-loc__countries:not(.is-open) li:has(.v3-loc__country:not(.is-active)) {
+    display: none;
+  }
+
+  .v3-loc__country {
+    padding: var(--space-16) 56px var(--space-16) var(--space-16);
+    background: var(--surface-raised);
+  }
+
+  .v3-loc__countries.is-open .v3-loc__country:not(.is-active) {
+    background: transparent;
+  }
+
+  .v3-loc__country-caret {
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: var(--space-16);
+    transform: translateY(-50%);
+    transition: transform 250ms ease;
+  }
+
+  .v3-loc__country:not(.is-active) .v3-loc__country-caret {
+    display: none;
+  }
+
+  .v3-loc__countries.is-open .v3-loc__country-caret {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  /* The country name is already in the card above */
+  .v3-loc__country-title {
+    display: none;
+  }
+
+  .v3-loc__filters {
+    gap: var(--space-8);
+  }
+
+  .v3-loc__card {
+    flex-basis: 261px;
   }
 }
 

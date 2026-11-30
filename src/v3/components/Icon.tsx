@@ -3,6 +3,7 @@ import chat from '../assets/icons/chat.svg';
 import check from '../assets/icons/check.svg';
 import close from '../assets/icons/x.svg';
 import arrowRight from '../assets/icons/arrow-right.svg';
+import envelope from '../assets/icons/envelope.svg';
 import caretDown from '../assets/icons/caret-down.svg';
 import caretLeft from '../assets/icons/caret-left.svg';
 import caretRight from '../assets/icons/caret-right.svg';
@@ -26,6 +27,7 @@ import youtube from '../assets/icons/social-youtube.svg';
 
 /** Phosphor icons and social marks from the design system (Figma: Icons page). */
 const ICONS = {
+  envelope,
   arrowRight,
   chat,
   check,

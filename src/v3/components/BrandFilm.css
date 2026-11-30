@@ -53,18 +53,24 @@
   transition: opacity 400ms ease;
 }
 
+/* Oversized by 160px top-to-bottom (keeping 16:9), so YouTube's own title bar and logo
+   fall outside the frame */
 .v3-film__player iframe {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100%, 177.78vh);
-  height: max(100%, 56.25vw);
+  width: calc(max(100%, 177.78vh) + 284px);
+  height: calc(max(100%, 56.25vw) + 160px);
   border: 0;
   transform: translate(-50%, -50%);
 }
 
-.v3-film__frame.is-started .v3-film__player {
+/* The thumbnail covers the film until it first plays (hiding YouTube's spinner and
+   start-up icon); the short delay lets that icon fade before the film appears. From then
+   on the film stays in view, paused frames included. */
+.v3-film__frame.has-played .v3-film__player {
   opacity: 1;
+  transition: opacity 400ms ease 500ms;
 }
 
 .v3-film__hit {
@@ -77,7 +83,16 @@
 .v3-film__tint {
   background: var(--surface-glass-dark);
   pointer-events: none;
-  transition: opacity 300ms ease;
+  transition:
+    opacity 300ms ease,
+    backdrop-filter 300ms ease;
+}
+
+/* Paused: the frame stays, softened behind the tint, which also blurs away the play
+   icon YouTube draws over a paused video */
+.v3-film__frame.has-played:not(.is-playing) .v3-film__tint {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .v3-film__title {
@@ -247,6 +262,7 @@
   .v3-controls__btn:last-child {
     order: 5;
   }
+
 
   .v3-controls__duration,
   .v3-controls__cc {

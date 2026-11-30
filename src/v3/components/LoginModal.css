@@ -1,0 +1,236 @@
+/* On the scrim, centred; scrolls inside on short screens */
+.v3-login {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.56);
+  animation: v3-login-fade 250ms ease both;
+}
+
+@keyframes v3-login-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Figma: Login, Breakpoint=Desktop (640, sand-white, card radius, no shadow) */
+.v3-login__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-48);
+  width: 100%;
+  max-width: 640px;
+  margin: auto;
+  padding: 56px var(--space-48);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  animation: v3-login-rise 300ms var(--ease-in-out) both;
+}
+
+@keyframes v3-login-rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+.v3-login__close {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--icon);
+  cursor: pointer;
+}
+
+.v3-login__close:hover {
+  background: var(--surface-warm);
+}
+
+.v3-login__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.v3-login__eyebrow,
+.v3-login__desc {
+  color: var(--ink-muted);
+}
+
+.v3-login__heading em {
+  color: var(--ink-brand);
+}
+
+.v3-login__form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-16);
+  width: 100%;
+}
+
+/* ---------- Figma: Input, Size M ---------- */
+.v3-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-field__label {
+  color: var(--ink-muted);
+}
+
+.v3-field__required {
+  margin-left: 2px;
+  color: #c43e12; /* ink/ink-error */
+}
+
+.v3-field__box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 48px;
+  padding: 0 var(--space-16) 0 var(--space-24);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+}
+
+.v3-field__box:focus-within {
+  border: 2px solid var(--ink-brand);
+  padding-left: calc(var(--space-24) - 1px);
+}
+
+.v3-field__box.is-error {
+  border-color: #c43e12;
+}
+
+.v3-field__box input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: var(--body-line-height);
+}
+
+.v3-field__box input::placeholder {
+  color: var(--ink-muted);
+}
+
+.v3-field__error {
+  color: #c43e12;
+}
+
+/* ---------- Figma: Checkbox (20px box, 4px corners, green when ticked) ---------- */
+.v3-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  cursor: pointer;
+}
+
+.v3-check input {
+  position: absolute;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.v3-check__box {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: transparent;
+}
+
+.v3-check input:checked + .v3-check__box {
+  border-color: var(--surface-brand);
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+.v3-check input:focus-visible + .v3-check__box {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
+}
+
+.v3-login__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+/* Text button, Link small, Brand */
+.v3-login__link {
+  color: var(--ink-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.v3-login__submit {
+  align-self: center;
+  margin-top: var(--space-32);
+}
+
+.v3-check:has(input[aria-invalid='true']) .v3-check__box {
+  border-color: #c43e12;
+}
+
+/* Figma: Login, Breakpoint=Mobile (342): options stacked, button full width */
+@media (max-width: 767px) {
+  .v3-login {
+    padding: var(--space-24);
+  }
+
+  .v3-login__card {
+    padding: 64px var(--space-24) var(--space-48);
+  }
+
+  .v3-login__close {
+    top: var(--space-12);
+    right: var(--space-12);
+  }
+
+  .v3-login__options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+
+  .v3-login__submit {
+    align-self: stretch;
+  }
+}

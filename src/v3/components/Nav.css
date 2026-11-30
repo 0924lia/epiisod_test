@@ -111,6 +111,11 @@
 }
 
 .v3-nav__account {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);

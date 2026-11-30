@@ -120,10 +120,6 @@ ul.v3-footer__social {
   align-self: flex-start;
 }
 
-.v3-footer__tour-arrow {
-  display: none;
-}
-
 /* Tablet: a three-column grid; Policies & Support under Life @ EPIISOD, Follow us
    across the other two columns */
 @media (max-width: 1023px) {
@@ -142,10 +138,6 @@ ul.v3-footer__social {
     font-size: var(--button-font-size);
     line-height: var(--button-line-height);
     letter-spacing: var(--button-letter-spacing);
-  }
-
-  .v3-footer__tour-arrow {
-    display: inline-block;
   }
 }
 
