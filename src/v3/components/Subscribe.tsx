@@ -23,7 +23,7 @@ export default function Subscribe() {
               Stay <em className="v3-subscribe__accent">connected</em> to the story
             </span>
           }
-          description="A short description that supports the headline."
+          description="Get resident stories, events and early access to new properties and offers, straight to your inbox. No spam, unsubscribe anytime."
         />
 
         {/* TODO: send to the mailing list once there's an endpoint; does nothing yet */}

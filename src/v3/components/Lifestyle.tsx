@@ -9,8 +9,6 @@ import partner3 from '../assets/icons/partner-3.svg';
 import SectionHeading from './SectionHeading';
 import './Lifestyle.css';
 
-const ONE = 'A medium description of few sentences that supports the title.';
-const TWO = `${ONE} ${ONE}`;
 
 /** Placeholder partner logos from the design (loremlogo) until the real ones arrive. */
 const PARTNERS = [
@@ -82,12 +80,17 @@ export default function Lifestyle() {
               An <em className="v3-life__accent">elevated</em> student life
             </span>
           }
-          description="A short description that supports the headline. Keep it to one or two sentences so the section is quick to scan."
+          description="Life here goes beyond a room: spaces, services and a community that help you settle in, stay well and make the most of every semester."
         />
 
         <div className="v3-life__tiles">
           <div className="v3-life__col">
-            <Feature title="Wellness" paragraphs={[TWO]} />
+            <Feature
+              title="Wellness"
+              paragraphs={[
+                'A fully equipped gym, yoga and pilates classes, and quiet corners to recharge between lectures. Look after your mind and body without leaving home.',
+              ]}
+            />
             <div className="v3-life__photo">
               <img src={workout} alt="" loading="lazy" />
             </div>
@@ -96,10 +99,22 @@ export default function Lifestyle() {
             <div className="v3-life__photo">
               <img src={breakfast} alt="" loading="lazy" />
             </div>
-            <Feature title="Comfort-led design" paragraphs={[TWO, ONE]} />
+            <Feature
+              title="Comfort-led design"
+              paragraphs={[
+                'Every studio is furnished for real student life: a queen-size bed, a proper study desk, generous storage and your own kitchenette.',
+                'Soft materials, warm light and smart layouts make even the smallest room feel like home.',
+              ]}
+            />
           </div>
           <div className="v3-life__col">
-            <Feature title="Effortless living" paragraphs={[ONE, TWO]} />
+            <Feature
+              title="Effortless living"
+              paragraphs={[
+                'Bills, high-speed Wi-Fi and contents insurance are all included in one weekly price.',
+                'Our on-site team, 24/7 security and the resident app take care of the rest, from parcel collection to maintenance requests.',
+              ]}
+            />
             <div className="v3-life__photo">
               <img src={reading} alt="" loading="lazy" />
             </div>

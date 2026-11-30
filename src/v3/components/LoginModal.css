@@ -194,6 +194,14 @@
 }
 
 /* Text button, Link small, Brand */
+button.v3-login__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
 .v3-login__link {
   color: var(--ink-brand);
   text-decoration: underline;
@@ -207,6 +215,82 @@
 
 .v3-check:has(input[aria-invalid='true']) .v3-check__box {
   border-color: #c43e12;
+}
+
+/* ---------- Figma: Login, Step=PIN ---------- */
+.v3-login__form--pin {
+  align-items: center;
+}
+
+.v3-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.v3-pin__label {
+  float: left; /* keeps the legend inside the flex layout */
+  width: 100%;
+  padding: 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.v3-pin__boxes {
+  display: flex;
+  gap: var(--space-12);
+}
+
+/* 56x64, 12px corners; filled boxes take the green line, the active one 2px */
+.v3-pin__box {
+  width: 56px;
+  height: 64px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--h4-font-size);
+  line-height: var(--h4-line-height);
+  font-weight: 700;
+  text-align: center;
+  caret-color: var(--ink-brand);
+}
+
+.v3-pin__box.is-filled {
+  border-color: var(--ink-brand);
+}
+
+.v3-pin__box:focus {
+  outline: none;
+  border: 2px solid var(--ink-brand);
+}
+
+.v3-pin__box.is-error {
+  border-color: #c43e12;
+}
+
+/* Resend at the left edge of the boxes, the other email at the right (Figma 214:291) */
+.v3-pin__help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(6 * 56px + 5 * var(--space-12));
+  color: var(--ink-muted);
+}
+
+.v3-pin__resend {
+  display: inline-flex;
+  gap: var(--space-4);
+}
+
+.v3-login__form--pin .v3-login__submit {
+  margin-top: var(--space-24);
 }
 
 /* Figma: Login, Breakpoint=Mobile (342): options stacked, button full width */
@@ -230,7 +314,27 @@
     gap: var(--space-12);
   }
 
-  .v3-login__submit {
+  .v3-login__submit,
+  .v3-login__form--pin .v3-login__submit {
     align-self: stretch;
+  }
+
+  .v3-pin {
+    gap: var(--space-16);
+  }
+
+  .v3-pin__boxes {
+    gap: var(--space-8);
+  }
+
+  .v3-pin__box {
+    width: 42px;
+    height: 52px;
+  }
+
+  .v3-pin__help {
+    flex-direction: column;
+    gap: var(--space-8);
+    width: auto;
   }
 }
