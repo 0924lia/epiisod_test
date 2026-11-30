@@ -1,0 +1,275 @@
+.v3-loc {
+  overflow: hidden;
+}
+
+.v3-loc__page {
+  display: flex;
+  gap: var(--space-24);
+}
+
+/* Left column: heading, countries and arrows; sits above the cards passing under it */
+.v3-loc__side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 384px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-64);
+}
+
+.v3-loc__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+.v3-loc__countries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.v3-loc__country {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-24);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-loc__country.is-active {
+  background: var(--surface-raised);
+}
+
+.v3-loc__country-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--ink);
+  font-size: var(--button-lg-font-size);
+  line-height: var(--button-lg-line-height);
+  letter-spacing: var(--button-lg-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.v3-loc__country.is-active .v3-loc__country-name {
+  color: var(--ink-brand);
+}
+
+.v3-loc__country-count {
+  color: var(--ink-muted);
+}
+
+.v3-loc__arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-24);
+}
+
+/* Figma: Carousel arrow, Surface=Light */
+.v3-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--icon);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    opacity 200ms ease;
+}
+
+.v3-arrow:hover:not(:disabled) {
+  background: var(--surface-warm);
+}
+
+.v3-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Right: runs on to the right edge of the screen */
+.v3-loc__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-32);
+  min-width: 0;
+  margin-right: calc(-1 * max(var(--page-margin), (100vw - var(--content-max)) / 2));
+  padding-top: var(--space-48);
+  padding-left: var(--space-48);
+}
+
+.v3-loc__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  max-width: calc(792px - var(--space-48));
+}
+
+.v3-loc__country-title {
+  color: var(--ink-brand);
+}
+
+.v3-loc__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.v3-loc__filter {
+  border: 1px solid var(--ink-muted);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.v3-loc__filter.is-active {
+  border-color: var(--surface-brand);
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+/* The row scrolls sideways; its left edge is where the cards disappear */
+.v3-loc__track {
+  display: flex;
+  gap: var(--space-24);
+  padding-right: max(var(--page-margin), (100vw - var(--content-max)) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.v3-loc__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Figma: Card, Style=Plain, Image=Square */
+.v3-loc__card {
+  display: flex;
+  flex: 0 0 384px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  scroll-snap-align: start;
+}
+
+.v3-loc__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.v3-loc__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-in-out);
+}
+
+/* Slight zoom on hover; the frame keeps its size and rounded corners */
+.v3-loc__image:hover img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-loc__image img {
+    transition: none;
+  }
+}
+
+.v3-loc__soon {
+  position: absolute;
+  top: var(--space-16);
+  left: var(--space-16);
+  border: 1px solid var(--hairline);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.v3-loc__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-loc__city {
+  color: var(--ink-muted);
+}
+
+.v3-loc__name {
+  color: var(--ink-brand);
+}
+
+/* Tablet and mobile: heading on top, the row below at full width */
+@media (max-width: 1023px) {
+  .v3-loc__page {
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  .v3-loc__side {
+    flex: none;
+  }
+
+  .v3-loc__countries {
+    flex-direction: row;
+  }
+
+  .v3-loc__country {
+    padding: var(--space-16) var(--space-24);
+  }
+
+  .v3-loc__intro {
+    gap: var(--space-32);
+  }
+
+  .v3-loc__arrows {
+    display: none;
+  }
+
+  .v3-loc__content {
+    margin-left: calc(-1 * var(--page-margin));
+    padding: 0 0 0 var(--page-margin);
+  }
+
+  .v3-loc__header {
+    max-width: none;
+    padding-right: var(--page-margin);
+    flex-wrap: wrap;
+  }
+
+  .v3-loc__track {
+    scroll-padding-left: 0;
+  }
+
+  .v3-loc__card {
+    flex-basis: min(320px, 80vw);
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-loc__countries {
+    flex-direction: column;
+  }
+}
+
+.v3-loc__accent {
+  color: var(--ink-brand);
+}

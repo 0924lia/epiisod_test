@@ -1,0 +1,518 @@
+/* Fixed over the page: transparent over the hero, light once scrolled */
+.v3-nav {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: transform 400ms var(--ease-in-out);
+}
+
+.v3-nav.is-hidden,
+:root.v3-film-playing .v3-nav {
+  transform: translateY(-100%);
+}
+
+/* No dimmed page left behind while the film plays */
+:root.v3-film-playing .v3-nav__dim {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.v3-nav__bar {
+  height: var(--header-height);
+  padding: 0 var(--page-margin);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.v3-nav.is-hero .v3-nav__bar {
+  color: var(--on-brand);
+}
+
+/* Figma: navigation, type Default (white with a hairline) */
+.v3-nav.is-light .v3-nav__bar {
+  background: var(--surface-raised);
+  border-bottom-color: var(--hairline);
+  color: var(--ink);
+}
+
+.v3-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--content-max);
+  height: 100%;
+  margin: 0 auto;
+}
+
+.v3-nav__links,
+.v3-nav__actions {
+  display: flex;
+  flex: 1 0 0;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.v3-nav__links li {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+}
+
+.v3-nav__actions {
+  justify-content: flex-end;
+}
+
+.v3-nav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.v3-nav__item.is-active {
+  color: var(--ink-brand);
+}
+
+.v3-nav.is-hero .v3-nav__item.is-active {
+  color: inherit;
+}
+
+/* Nav menu chevron flips up while its menu is open */
+.v3-nav__chevron {
+  transition: transform 250ms ease;
+}
+
+.v3-nav__item.is-active .v3-nav__chevron {
+  transform: rotate(180deg);
+}
+
+/* Logo (Mark): white over the hero, mahogany on the light bar */
+.v3-nav__mark {
+  display: block;
+  width: var(--nav-logo);
+  height: var(--nav-logo);
+  background: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+.v3-nav.is-light .v3-nav__mark {
+  background: var(--on-accent);
+}
+
+.v3-nav__account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+}
+
+/* Figma: Avatar, Type=Guest, Size=S */
+.v3-nav__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-warm);
+  color: var(--icon);
+}
+
+/* BOOK A TOUR: white (On dark) over the hero, Primary on the light bar */
+.v3-nav__tour {
+  background: var(--surface-raised);
+  color: var(--ink-brand);
+}
+
+.v3-nav.is-light .v3-nav__tour {
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+.v3-nav__lang-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+}
+
+/* Figma: Dropdown, Type=Language (240 wide, 8px below the bar, right-aligned) */
+.v3-dropdown {
+  position: absolute;
+  top: calc(50% + 28px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  padding: var(--space-8);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.v3-dropdown__header {
+  padding: var(--space-12) var(--space-12) var(--space-8);
+  color: var(--ink-muted);
+}
+
+/* Figma: Menu item (Hover: Beige Linen; Selected: green + check) */
+.v3-dropdown__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: var(--space-12);
+  border-radius: 8px;
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+}
+
+.v3-dropdown__item:hover {
+  background: var(--surface-warm);
+}
+
+.v3-dropdown__item.is-selected {
+  color: var(--ink-brand);
+}
+
+.v3-nav__menu {
+  display: none;
+}
+
+/* The page dims under an open mega menu */
+.v3-nav__dim {
+  position: fixed;
+  z-index: 49;
+  inset: 0;
+  background: var(--surface-glass-dark);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.v3-nav__dim.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Figma: Mega menu ---------- */
+.v3-menu {
+  padding: var(--space-32) var(--page-margin);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  color: var(--ink);
+  animation: v3-menu-in 250ms ease both;
+}
+
+@keyframes v3-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.v3-menu__content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.v3-menu__grid {
+  display: grid;
+  flex: 1 0 0;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.v3-menu__row {
+  display: flex;
+  flex: 1 0 0;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.v3-menu__cities {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.v3-menu__row > .v3-menu__link,
+.v3-menu__city {
+  width: 259px;
+}
+
+.v3-menu__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-card);
+  transition: background-color 200ms ease;
+}
+
+.v3-menu__link:hover {
+  background: var(--surface-raised);
+}
+
+.v3-menu__title {
+  color: var(--ink-brand);
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.v3-menu__text {
+  color: var(--ink-muted);
+}
+
+.v3-menu__locations {
+  display: flex;
+  flex: 0 1 792px;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-height: 190px;
+}
+
+.v3-menu__countries {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.v3-menu__country {
+  border: 1px solid var(--ink-muted);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.v3-menu__country.is-active {
+  border-color: var(--surface-brand);
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+.v3-menu__city {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.v3-menu__city-name {
+  padding: 0 var(--space-24);
+}
+
+/* Figma: location link (property + SOON! pill) */
+.v3-menu__link--property {
+  flex-direction: row;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-8);
+}
+
+.v3-menu__image {
+  flex-shrink: 0;
+  width: 384px;
+  height: 150px;
+  margin-left: auto;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+/* Figma: Pill, Accent, Size XS */
+.v3-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--surface-accent);
+  color: var(--on-accent);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Tablet and mobile: logo left; LOG IN and the menu right (BOOK A TOUR, the language
+   and the mega menus move into the menu panel) */
+@media (max-width: 1023px) {
+  .v3-nav__links,
+  .v3-nav__tour,
+  .v3-nav__lang-wrap,
+  .v3-menu,
+  .v3-nav__dim {
+    display: none;
+  }
+
+  .v3-nav__actions {
+    flex: 0 0 auto;
+  }
+
+  .v3-nav__logo {
+    order: -1;
+    margin-right: auto;
+  }
+
+  .v3-nav__menu {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Figma: Menu panel (tablet and mobile) ---------- */
+.v3-nav__menu {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.v3-panel {
+  display: none;
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
+  padding: var(--space-8) var(--page-margin) var(--space-32);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  animation: v3-menu-in 250ms ease both;
+}
+
+.v3-panel__section {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.v3-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-24) 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--button-lg-font-size);
+  line-height: var(--button-lg-line-height);
+  letter-spacing: var(--button-lg-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+.v3-panel__section.is-open .v3-panel__header {
+  color: var(--ink-brand);
+}
+
+.v3-panel__chevron {
+  transition: transform 250ms ease;
+}
+
+.v3-panel__section.is-open .v3-panel__chevron {
+  transform: rotate(180deg);
+}
+
+.v3-panel__links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-24);
+  padding-bottom: var(--space-24);
+}
+
+/* In the panel the links are indented 24px under their section title, so they scan as a
+   group (the country toggle and the image card stay flush) */
+.v3-panel .v3-menu__link {
+  padding: var(--space-12) 0 var(--space-12) var(--space-24);
+}
+
+.v3-panel .v3-menu__city {
+  padding-left: var(--space-24);
+}
+
+.v3-panel .v3-menu__city .v3-menu__link {
+  padding-left: 0;
+}
+
+.v3-panel .v3-menu__link:hover {
+  background: none;
+}
+
+.v3-panel .v3-menu__city-name {
+  padding: 0;
+}
+
+.v3-panel .v3-menu__cities {
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.v3-panel .v3-menu__city {
+  width: auto;
+}
+
+.v3-panel__links > .v3-menu__link + .v3-menu__link {
+  margin-top: calc(-1 * var(--space-16));
+}
+
+/* Tablet: the image card in the open section */
+.v3-panel__image {
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.v3-panel__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-top: var(--space-32);
+}
+
+.v3-panel__tour {
+  flex: 1 0 0;
+}
+
+@media (max-width: 1023px) {
+  .v3-panel {
+    display: block;
+  }
+}
+
+/* Mobile: smaller section titles, no image card, the button its natural width */
+@media (max-width: 767px) {
+  .v3-panel__header {
+    font-size: var(--button-font-size);
+    line-height: var(--button-line-height);
+    letter-spacing: var(--button-letter-spacing);
+  }
+
+  .v3-panel__image {
+    display: none;
+  }
+
+  .v3-panel__tour {
+    flex: 0 0 auto;
+  }
+}

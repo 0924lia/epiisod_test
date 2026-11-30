@@ -1,0 +1,152 @@
+.v3-life {
+  background: var(--surface);
+}
+
+.v3-life__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+.v3-life__accent {
+  color: var(--ink-brand);
+}
+
+/* Three 664px columns; in each the card takes its height and the photo the rest */
+.v3-life__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-24);
+}
+
+.v3-life__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  height: 664px;
+}
+
+.v3-life__feature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-48);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-life__feature h3 {
+  color: var(--ink-brand);
+}
+
+.v3-life__feature p {
+  color: var(--ink-muted);
+}
+
+/* Figma's blank line between paragraphs */
+.v3-life__feature p + p {
+  margin-top: var(--space-12);
+}
+
+.v3-life__photo {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.v3-life__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Partners */
+.v3-life__partners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+.v3-life__partners-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.v3-life__partners-heading .type-eyebrow {
+  color: var(--ink-muted);
+}
+
+.v3-life__logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-24);
+}
+
+.v3-life__logos li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 72px;
+}
+
+/* Tablet: two columns, the third one across the bottom; the columns sit in place */
+@media (max-width: 1023px) {
+  .v3-life__tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+
+  .v3-life__col {
+    height: 560px;
+  }
+
+  .v3-life__col:last-child {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+
+  .v3-life__col:last-child .v3-life__photo {
+    flex: none;
+    height: 320px;
+  }
+
+  .v3-life__feature {
+    padding: var(--space-32);
+  }
+}
+
+/* Mobile: one column, each card above its photo */
+@media (max-width: 767px) {
+  .v3-life__tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .v3-life__col,
+  .v3-life__col:last-child {
+    height: auto;
+  }
+
+  .v3-life__col:nth-child(2) {
+    flex-direction: column-reverse;
+  }
+
+  .v3-life__photo,
+  .v3-life__col:last-child .v3-life__photo {
+    flex: none;
+    height: 280px;
+  }
+
+  .v3-life__feature {
+    padding: var(--space-24);
+  }
+
+  .v3-life__logos li {
+    width: calc(50% - var(--space-12));
+  }
+}

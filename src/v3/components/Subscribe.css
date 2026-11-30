@@ -1,0 +1,84 @@
+/* The clip keeps the fixed photo inside the section, so it reads as a window onto it */
+.v3-subscribe {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 720px;
+  clip-path: inset(0);
+  color: var(--on-brand);
+}
+
+.v3-subscribe__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.v3-subscribe__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v3-subscribe__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--surface-glass-dark);
+}
+
+.v3-subscribe__page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-48);
+}
+
+.v3-subscribe__accent {
+  color: var(--ink-highlight);
+}
+
+.v3-subscribe__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 790px;
+}
+
+/* Figma: Input, Size=M */
+.v3-input {
+  flex: 1 0 180px;
+  min-width: 180px;
+  height: 48px;
+  padding: 0 var(--space-16) 0 var(--space-24);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: var(--body-line-height);
+}
+
+.v3-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.v3-input:focus {
+  outline: none;
+  border: 2px solid var(--ink-brand);
+}
+
+.v3-subscribe__submit {
+  min-width: 180px;
+}
+
+@media (max-width: 767px) {
+  .v3-subscribe {
+    min-height: 560px;
+  }
+
+  .v3-subscribe__submit {
+    flex: 1 0 100%;
+  }
+}

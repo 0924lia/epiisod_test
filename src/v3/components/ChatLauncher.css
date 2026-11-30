@@ -1,0 +1,61 @@
+.v3-chat {
+  --bar: 73px; /* booking bar height (16 + 40 + 16 + 1) */
+  position: fixed;
+  z-index: 41;
+  right: var(--space-24);
+  bottom: var(--space-24);
+  padding: 12px 12px 0 0;
+  transition:
+    bottom 400ms var(--ease-in-out),
+    opacity 300ms ease;
+}
+
+.v3-chat.is-raised {
+  bottom: calc(var(--bar) + var(--space-24));
+}
+
+:root.v3-film-playing .v3-chat {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Figma: Button, Style=Accent (lemon, mahogany label) */
+.v3-chat__button {
+  background: var(--surface-accent);
+  color: var(--on-accent);
+}
+
+.v3-chat__dismiss {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-deep);
+  color: var(--on-brand);
+  cursor: pointer;
+}
+
+/* Mobile: the 56px lemon circle */
+@media (max-width: 767px) {
+  .v3-chat {
+    --bar: 65px;
+    right: var(--space-16);
+  }
+
+  .v3-chat__button {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+  }
+
+  .v3-chat__label {
+    display: none;
+  }
+}

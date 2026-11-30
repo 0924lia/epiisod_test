@@ -1,87 +1,144 @@
+/* Albert Sans italics (the shared font link in index.html only loads the uprights) */
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@1,300;1,400;1,700&display=swap');
+
 /*
- * v3 design tokens, in the same layers as the Figma variables:
- *   1. Primitives: raw values (number scale, colours, font families).
- *   2. Semantics: roles that point at primitives (surfaces, text, buttons, type).
- * Pages and components use semantics only, never primitives or raw values.
- *
- * TODO(brand): colours and fonts are neutral placeholders until the new brand
- * guidelines arrive. Replace the primitives; the semantics and pages follow.
+ * v3 design tokens: the variables of the EPIISOD Refreshed Design System in Figma,
+ * under the same names as their WEB code syntax (var(--ink), var(--h2-font-size), …).
+ * Primitives first, then the semantic roles that pages use. The Responsive and
+ * Typography collections' Tablet/Mobile modes are the media queries at the bottom.
  */
 :root {
-  /* ---------- Primitives: number scale (4-pt grid, plus 2) ---------- */
-  --scale-0: 0px;
-  --scale-2: 2px;
-  --scale-4: 4px;
-  --scale-8: 8px;
-  --scale-12: 12px;
-  --scale-16: 16px;
-  --scale-20: 20px;
-  --scale-24: 24px;
-  --scale-32: 32px;
-  --scale-40: 40px;
-  --scale-48: 48px;
-  --scale-56: 56px;
-  --scale-64: 64px;
-  --scale-72: 72px;
-  --scale-80: 80px;
-  --scale-96: 96px;
-  --scale-120: 120px;
-  --scale-144: 144px;
+  /* ---------- Primitives: colour ---------- */
+  --white: #ffffff;
+  --black: #000000;
+  --sand-white: #f2f0ef;
+  --beige-linen: #e6d5b9;
+  --epiisod-green: #014d42;
+  --lemon-yellow: #efe095;
+  --oak-brown: #824e2f;
+  --mahogany: #391d13;
+  --stone-600: #5e5650;
+  --stone-400: #8c847e;
+  --stone-200: #d9d3ce;
+  --white-32: rgba(255, 255, 255, 0.32);
+  --white-56: rgba(255, 255, 255, 0.56);
+  --black-24: rgba(0, 0, 0, 0.24);
 
-  /* ---------- Primitives: colours (placeholders) ---------- */
-  --color-white: #ffffff;
-  --color-neutral-100: #f5f5f5;
-  --color-neutral-300: #d4d4d4;
-  --color-neutral-500: #737373;
-  --color-neutral-700: #404040;
-  --color-neutral-900: #171717;
-  /* primary, secondary and accent ramps go here once the brand is in */
+  /* ---------- Semantics: surfaces ---------- */
+  --surface: var(--sand-white);
+  --surface-raised: var(--white);
+  --surface-warm: var(--beige-linen);
+  --surface-brand: var(--epiisod-green);
+  --surface-deep: var(--mahogany);
+  --surface-accent: var(--lemon-yellow);
+  --surface-glass-dark: rgba(0, 0, 0, 0.4);
+  --surface-glass-light: rgba(255, 255, 255, 0.56);
+  --surface-glass-light-field: rgba(255, 255, 255, 0.64);
+  --surface-glass-dark-field: rgba(0, 0, 0, 0.24);
+  /* Texture/Paper: the sand photo under a 70% sand-white wash */
+  --paper-wash: rgba(242, 240, 239, 0.7);
 
-  /* ---------- Primitives: font families (placeholders) ---------- */
-  --font-family-display: Georgia, 'Times New Roman', serif;
-  --font-family-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* ---------- Semantics: ink (text) and icons ---------- */
+  --ink: var(--black);
+  --ink-brand: var(--epiisod-green);
+  --ink-accent: var(--oak-brown);
+  --ink-muted: var(--stone-600);
+  --ink-heading: var(--black);
+  --ink-highlight: var(--lemon-yellow);
+  --on-brand: var(--white);
+  --on-accent: var(--mahogany);
+  --icon: var(--black);
+  --icon-brand: var(--epiisod-green);
+  --icon-on-brand: var(--white);
 
-  /* ---------- Semantics: colour ---------- */
-  --surface-page: var(--color-white);
-  --surface-subtle: var(--color-neutral-100);
-  --surface-inverse: var(--color-neutral-900);
-  --text-primary: var(--color-neutral-900);
-  --text-secondary: var(--color-neutral-500);
-  --text-inverse: var(--color-white);
-  --border-default: var(--color-neutral-300);
-  --button-primary-bg: var(--color-neutral-900);
-  --button-primary-text: var(--color-white);
+  /* ---------- Semantics: lines ---------- */
+  --hairline: var(--stone-200);
+  --border-strong: var(--stone-400);
+  --border-glass-light: rgba(255, 255, 255, 0.72);
+  --border-glass-dark: rgba(255, 255, 255, 0.32);
 
-  /* ---------- Semantics: space, radius, border ---------- */
-  --space-xs: var(--scale-4);
-  --space-sm: var(--scale-8);
-  --space-md: var(--scale-16);
-  --space-lg: var(--scale-24);
-  --space-xl: var(--scale-48);
-  --space-2xl: var(--scale-80);
-  --page-gutter: var(--scale-72);
-  --radius-sm: var(--scale-4);
-  --border-hairline: 1px;
+  /* ---------- Space, radius ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
 
-  /* ---------- Semantics: typography (Desktop mode) ---------- */
-  --type-display-size: var(--scale-72);
-  --type-h1-size: var(--scale-56);
-  --type-h2-size: var(--scale-40);
-  --type-h3-size: var(--scale-32);
-  --type-body-lg-size: var(--scale-20);
-  --type-body-size: var(--scale-16);
-  --type-label-size: var(--scale-12);
-  --type-heading-line: 1.2;
-  --type-body-line: 1.5;
+  /* ---------- Layout (Responsive collection, Desktop mode) ---------- */
+  --content-max: 1200px;
+  --page-margin: 64px;
+  --section-padding: 96px;
+  --header-height: 72px;
+  --nav-logo: 48px;
+
+  /* ---------- Typography (Desktop mode) ---------- */
+  --font-sans: 'Albert Sans', system-ui, sans-serif;
+  --h1-font-size: 72px;
+  --h1-line-height: 80px;
+  --h1-letter-spacing: -0.72px;
+  --h2-font-size: 48px;
+  --h2-line-height: 56px;
+  --h2-letter-spacing: 0px;
+  --h4-font-size: 24px;
+  --h4-line-height: 32px;
+  --h5-font-size: 20px;
+  --h5-line-height: 28px;
+  --h5-letter-spacing: 0.2px;
+  --statement-font-size: 28px;
+  --statement-line-height: 36px;
+  --body-lg-font-size: 18px;
+  --body-lg-line-height: 28px;
+  --body-font-size: 16px;
+  --body-line-height: 24px;
+  --body-sm-font-size: 14px;
+  --body-sm-line-height: 20px;
+  --eyebrow-font-size: 12px;
+  --eyebrow-line-height: 16px;
+  --eyebrow-letter-spacing: 2.4px;
+  --nav-font-size: 14px;
+  --nav-line-height: 20px;
+  --nav-letter-spacing: 1.68px;
+  --button-lg-font-size: 18px;
+  --button-lg-line-height: 24px;
+  --button-lg-letter-spacing: 1.44px;
+  --button-font-size: 16px;
+  --button-line-height: 24px;
+  --button-letter-spacing: 1.6px;
+  --button-sm-font-size: 14px;
+  --button-sm-line-height: 20px;
+  --button-sm-letter-spacing: 1.68px;
+
+  /* ---------- Motion ---------- */
+  --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);
 }
 
-/* Typography (Mobile mode) and the phone gutter, as Figma's Mobile variable mode */
-@media (max-width: 900px) {
+/* Tablet mode (768) */
+@media (max-width: 1023px) {
   :root {
-    --type-display-size: var(--scale-48);
-    --type-h1-size: var(--scale-40);
-    --type-h2-size: var(--scale-32);
-    --type-h3-size: var(--scale-24);
-    --page-gutter: var(--scale-24);
+    --page-margin: 48px;
+    --section-padding: 64px;
+    --h1-font-size: 48px;
+    --h1-line-height: 56px;
+    --h1-letter-spacing: -0.48px;
+    --h2-font-size: 36px;
+    --h2-line-height: 40px;
+    --statement-font-size: 24px;
+    --statement-line-height: 32px;
+  }
+}
+
+/* Mobile mode (390) */
+@media (max-width: 767px) {
+  :root {
+    --page-margin: 24px;
+    --section-padding: 48px;
+    --header-height: 60px;
+    --nav-logo: 40px;
   }
 }

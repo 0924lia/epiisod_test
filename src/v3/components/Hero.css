@@ -1,0 +1,171 @@
+.v3-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 748px;
+  padding-top: var(--header-height);
+  padding-bottom: var(--space-96);
+  color: var(--on-brand);
+  /* keeps the fixed photo inside the hero, so it reads as a window onto it */
+  clip-path: inset(0);
+}
+
+.v3-hero__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.v3-hero__image,
+.v3-hero__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.v3-hero__image {
+  object-fit: cover;
+}
+
+.v3-hero__overlay {
+  background: var(--surface-glass-dark);
+}
+
+.v3-hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  margin: auto auto 0;
+  padding: 0 var(--page-margin);
+}
+
+.v3-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 996px;
+  text-align: center;
+}
+
+/* Figma: Search bar, Surface=Glass dark (black 40% frosted, white text) */
+.v3-search {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-16);
+  width: 100%;
+  padding: var(--space-24);
+  border: 1px solid var(--border-glass-dark);
+  border-radius: var(--radius-card);
+  background: var(--surface-glass-dark);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--on-brand);
+}
+
+/* Figma: Search field, Surface=Glass dark */
+.v3-search .v3-select select {
+  border-color: var(--border-glass-dark);
+  background: var(--surface-glass-dark-field);
+  color: var(--on-brand);
+}
+
+.v3-search .v3-select select:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* FIND A ROOM: Primary green with the glass-dark edge, so it sits in the panel */
+.v3-search__submit {
+  border-color: var(--border-glass-dark);
+}
+
+/* The native option list opens on a light ground: keep its text readable */
+.v3-search .v3-select option {
+  color: var(--ink);
+}
+
+.v3-search__field {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.v3-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.v3-select select {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 var(--space-16);
+  border: 1px solid var(--border-glass-light);
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass-light-field);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+}
+
+.v3-select select:hover {
+  background: var(--surface-raised);
+}
+
+.v3-select .icon {
+  position: absolute;
+  right: var(--space-12);
+  pointer-events: none;
+}
+
+/* Tablet: two rows */
+@media (max-width: 1023px) {
+  .v3-hero {
+    min-height: 0;
+    padding-bottom: var(--space-64);
+  }
+
+  .v3-hero__content {
+    margin-top: 120px;
+    gap: var(--space-48);
+  }
+
+  .v3-search {
+    flex-wrap: wrap;
+  }
+
+  .v3-search__field {
+    flex: 1 0 calc(33% - var(--space-16));
+  }
+
+  .v3-search__submit {
+    flex: 1 0 calc(33% - var(--space-16));
+  }
+}
+
+/* Mobile: stacked, the button full width */
+@media (max-width: 767px) {
+  .v3-hero__content {
+    margin-top: 96px;
+    gap: var(--space-32);
+  }
+
+  .v3-search {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-16);
+  }
+
+  .v3-search__field,
+  .v3-search__submit {
+    flex: none;
+  }
+}

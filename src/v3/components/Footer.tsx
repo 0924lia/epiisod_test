@@ -1,0 +1,92 @@
+import logo from '../assets/icons/logo-epiisod.svg';
+import Icon from './Icon';
+import type { IconName } from './Icon';
+import './Footer.css';
+
+type Link = { label: string; soon?: boolean };
+
+const COLUMNS: { title: string; links: Link[] }[] = [
+  { title: 'Life @ epiisod', links: [{ label: 'Why EPIISOD' }, { label: 'Blogs' }, { label: 'About Us' }] },
+  {
+    title: 'Locations',
+    links: [{ label: 'Macquarie Park' }, { label: 'Bedford' }, { label: 'Fairway', soon: true }, { label: 'Stirling', soon: true }],
+  },
+  { title: 'Contact', links: [{ label: 'Contact Us' }, { label: 'FAQs' }] },
+  {
+    title: 'Policies & Support',
+    links: [
+      { label: 'Privacy Policy' },
+      { label: 'Cancellation Policy' },
+      { label: 'GBV Support' },
+      { label: 'GBV Whole-of-Organization Plan' },
+    ],
+  },
+];
+
+const SOCIAL: { name: IconName; label: string }[] = [
+  { name: 'facebook', label: 'Facebook' },
+  { name: 'instagram', label: 'Instagram' },
+  { name: 'tiktok', label: 'TikTok' },
+  { name: 'youtube', label: 'YouTube' },
+];
+
+/**
+ * Figma: footer (Background / Leaf shadow: paper with a soft leaf shadow, bottom right).
+ * Links render as plain labels until the pages they lead to are designed.
+ */
+export default function Footer() {
+  return (
+    <footer className="v3-footer v3-paper">
+      <div className="v3-footer__leaf" aria-hidden />
+      <div className="v3-page v3-footer__page">
+        <div className="v3-footer__brand">
+          <a href="/v3" className="v3-footer__logo" aria-label="EPIISOD home" style={{ '--logo': `url("${logo}")` } as React.CSSProperties} />
+          <p className="type-statement v3-footer__statement">
+            Elevated Living for <em>Every Chapter</em>
+          </p>
+        </div>
+
+        <nav className="v3-footer__nav" aria-label="Footer">
+          {COLUMNS.map((col) => (
+            <div key={col.title} className="v3-footer__col">
+              <p className="type-nav v3-footer__title">{col.title}</p>
+              <ul>
+                {col.links.map((link) => (
+                  <li key={link.label} className="v3-footer__item">
+                    <span className="v3-footer__link is-unlinked">{link.label}</span>
+                    {link.soon && (
+                      <span className="v3-footer__soon">
+                        <Icon name="paintBrush" size={12} />
+                        SOON!
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div className="v3-footer__col v3-footer__follow">
+            <div className="v3-footer__col">
+              <p className="type-nav v3-footer__title">Follow us</p>
+              <ul className="v3-footer__social">
+                {SOCIAL.map((s) => (
+                  <li key={s.name}>
+                    <span className="v3-footer__social-icon is-unlinked" aria-label={s.label}>
+                      <Icon name={s.name} size={20} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {/* Desktop: Button L; tablet and mobile: Button M with an arrow */}
+            <span className="btn btn--lg btn--primary v3-footer__tour is-unlinked">
+              Book a tour
+              <Icon name="arrowRight" size={20} className="v3-footer__tour-arrow" />
+            </span>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  );
+}

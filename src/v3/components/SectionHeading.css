@@ -1,0 +1,31 @@
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.section-heading--center {
+  align-items: center;
+  text-align: center;
+}
+
+.section-heading__eyebrow {
+  color: var(--ink-muted);
+}
+
+.section-heading__headline {
+  max-width: 880px;
+  color: var(--ink-heading);
+}
+
+.section-heading__description {
+  max-width: 640px;
+  color: var(--ink);
+}
+
+/* Dark: on green, mahogany and photography */
+.section-heading--dark .section-heading__eyebrow,
+.section-heading--dark .section-heading__headline,
+.section-heading--dark .section-heading__description {
+  color: var(--on-brand);
+}

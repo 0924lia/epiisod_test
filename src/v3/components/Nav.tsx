@@ -1,0 +1,426 @@
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import logoMark from "../assets/icons/logo-mark.svg";
+import menuLife from "../assets/home/menu-life.jpg";
+import menuLocations from "../assets/home/loc-macquarie-park.jpg";
+import menuContact from "../assets/home/menu-contact.jpg";
+import { setScrollLocked } from "../../lib/smoothScroll";
+import Icon from "./Icon";
+import "./Nav.css";
+
+type MenuKey = "life" | "location" | "contact";
+type PageLink = { title: string; text: string };
+
+const LIFE: PageLink[] = [
+  {
+    title: "Why EPIISOD",
+    text: "Design-led homes where your story find its place.",
+  },
+  { title: "Blogs", text: "Stories, guides and tips for city living." },
+  { title: "About us", text: "Who we are and what we believe in." },
+  {
+    title: "Promotions",
+    text: "Limited-time deals giving more value for your stay.",
+  },
+];
+
+const CONTACT: PageLink[] = [
+  {
+    title: "Contact us",
+    text: "Questions about rooms or tours? Get in touch.",
+  },
+  { title: "FAQs", text: "Quick answers on leases, pricing and moving in." },
+];
+
+const COUNTRIES = [
+  {
+    name: "Australia",
+    cities: [
+      { city: "Sydney", properties: [{ name: "Macquarie Park" }] },
+      { city: "Melbourne", properties: [{ name: "Bedford" }] },
+      {
+        city: "Perth",
+        properties: [
+          { name: "Fairway", soon: true },
+          { name: "Stirling", soon: true },
+        ],
+      },
+    ],
+  },
+  {
+    name: "United Kingdom",
+    cities: [{ city: "London", properties: [{ name: "Euston", soon: true }] }],
+  },
+];
+
+const MENUS: { key: MenuKey; label: string }[] = [
+  { key: "life", label: "Life @ epiisod" },
+  { key: "location", label: "Location" },
+  { key: "contact", label: "Contact" },
+];
+
+/** Figma: Pill, Accent, Size XS ("SOON!") */
+export function SoonPill() {
+  return (
+    <span className="v3-soon">
+      <Icon name="paintBrush" size={12} />
+      SOON!
+    </span>
+  );
+}
+
+/** Figma: Navigation Link (title + one-line description; Hover: white card). Not linked yet. */
+function NavLink({ title, text }: PageLink) {
+  return (
+    <span className="v3-menu__link is-unlinked">
+      <span className="v3-menu__title">{title}</span>
+      <span className="type-body-sm v3-menu__text">{text}</span>
+    </span>
+  );
+}
+
+function MegaMenu({ menu }: { menu: MenuKey }) {
+  const [country, setCountry] = useState(0);
+  const image = IMAGES[menu];
+
+  return (
+    <div
+      className="v3-menu v3-paper"
+      role="region"
+      aria-label={MENUS.find((m) => m.key === menu)!.label}
+    >
+      <div className="v3-menu__content">
+        {menu === "life" && (
+          <div className="v3-menu__grid">
+            {LIFE.map((l) => (
+              <NavLink key={l.title} {...l} />
+            ))}
+          </div>
+        )}
+
+        {menu === "contact" && (
+          <div className="v3-menu__row">
+            {CONTACT.map((l) => (
+              <NavLink key={l.title} {...l} />
+            ))}
+          </div>
+        )}
+
+        {menu === "location" && (
+          <div className="v3-menu__locations">
+            <LocationLinks country={country} setCountry={setCountry} />
+          </div>
+        )}
+
+        <img className="v3-menu__image" src={image} alt="" />
+      </div>
+    </div>
+  );
+}
+
+const IMAGES: Record<MenuKey, string> = {
+  life: menuLife,
+  location: menuLocations,
+  contact: menuContact,
+};
+
+/** Country toggle + cities with their properties (shared by the mega menu and the panel). */
+function LocationLinks({
+  country,
+  setCountry,
+}: {
+  country: number;
+  setCountry: (i: number) => void;
+}) {
+  return (
+    <>
+      <div className="v3-menu__countries" role="tablist" aria-label="Country">
+        {COUNTRIES.map((c, i) => (
+          <button
+            key={c.name}
+            type="button"
+            role="tab"
+            aria-selected={i === country}
+            className={`pill v3-menu__country${i === country ? " is-active" : ""}`}
+            onClick={() => setCountry(i)}
+          >
+            {c.name.toUpperCase()}
+          </button>
+        ))}
+      </div>
+      <div className="v3-menu__cities">
+        {COUNTRIES[country].cities.map((c) => (
+          <div key={c.city} className="v3-menu__city">
+            <p className="type-eyebrow v3-menu__city-name">{c.city}</p>
+            {c.properties.map((p) => (
+              <span
+                key={p.name}
+                className="v3-menu__link v3-menu__link--property is-unlinked"
+              >
+                <span className="v3-menu__title">{p.name}</span>
+                {"soon" in p && p.soon && <SoonPill />}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/**
+ * Figma: Menu panel (Design System 76:1196), tablet and mobile. Opens below the bar from ☰:
+ * an accordion of Life @ EPIISOD, Location and Contact (one open at a time, the mega menus'
+ * links), then BOOK A TOUR and the language. Tablet adds the image card to the open section.
+ */
+function MenuPanel({ onClose }: { onClose: () => void }) {
+  const [section, setSection] = useState<MenuKey | null>(null);
+  const [country, setCountry] = useState(0);
+
+  return (
+    <div className="v3-panel v3-paper" id="v3-menu-panel">
+      {MENUS.map((m) => {
+        const open = section === m.key;
+        return (
+          <div
+            key={m.key}
+            className={`v3-panel__section${open ? " is-open" : ""}`}
+          >
+            <button
+              type="button"
+              className="v3-panel__header"
+              aria-expanded={open}
+              onClick={() => setSection(open ? null : m.key)}
+            >
+              {m.label}
+              <Icon name="caretDown" size={20} className="v3-panel__chevron" />
+            </button>
+            {open && (
+              <div className="v3-panel__links">
+                {m.key === "life" &&
+                  LIFE.map((l) => <NavLink key={l.title} {...l} />)}
+                {m.key === "contact" &&
+                  CONTACT.map((l) => <NavLink key={l.title} {...l} />)}
+                {m.key === "location" && (
+                  <LocationLinks country={country} setCountry={setCountry} />
+                )}
+                <img className="v3-panel__image" src={IMAGES[m.key]} alt="" />
+              </div>
+            )}
+          </div>
+        );
+      })}
+
+      <div className="v3-panel__actions">
+        <span
+          className="btn btn--primary v3-panel__tour is-unlinked"
+          onClick={onClose}
+        >
+          Book a tour
+        </span>
+        <span
+          className="v3-nav__item type-nav is-unlinked"
+          aria-label="Language: English"
+        >
+          <Icon name="globe" />
+          en
+          <Icon name="caretDown" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Figma: navigation (13:514) with its scroll states (30:8113, 47:5093) and menus (16:5513).
+ *
+ * Over the hero it is the transparent "hero" bar. Past the hero it slides away while the
+ * page scrolls down and comes back as the light "Default" bar (white, hairline) as soon as
+ * the page scrolls up. Hovering LIFE @ EPIISOD, LOCATION or CONTACT opens its mega menu
+ * under the bar (the bar turns light and the page dims); hovering EN opens the language
+ * dropdown. Pages behind the menu links aren't designed yet, so they aren't linked.
+ */
+export default function Nav({
+  heroRef,
+}: {
+  heroRef: React.RefObject<HTMLElement>;
+}) {
+  const [open, setOpen] = useState<MenuKey | null>(null);
+  const [lang, setLang] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const [mode, setMode] = useState<"hero" | "shown" | "hidden">("hero");
+  const lastY = useRef(0);
+
+  // Hero bar at the top; past the hero, hide on the way down and show on the way up
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const heroEnd = (heroRef.current?.offsetHeight ?? 700) - 72;
+      const delta = y - lastY.current;
+      if (y <= heroEnd) setMode("hero");
+      else if (delta > 4) setMode("hidden");
+      else if (delta < -4) setMode("shown");
+      if (Math.abs(delta) > 4) lastY.current = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [heroRef]);
+
+  // Close menus when the bar hides; Escape closes them
+  useEffect(() => {
+    if (mode === "hidden") {
+      setOpen(null);
+      setLang(false);
+    }
+  }, [mode]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(null);
+        setLang(false);
+        setPanel(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // The panel locks the page behind it, and closes if the screen grows to desktop
+  useEffect(() => {
+    setScrollLocked(panel);
+    if (!panel) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => desktop.matches && setPanel(false);
+    desktop.addEventListener("change", onChange);
+    return () => {
+      desktop.removeEventListener("change", onChange);
+      setScrollLocked(false);
+    };
+  }, [panel]);
+
+  const light = mode === "shown" || open !== null || panel;
+  const className = [
+    "v3-nav",
+    light ? "is-light" : "is-hero",
+    mode === "hidden" && !panel ? "is-hidden" : "",
+    open ? "is-open" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    <>
+      <div
+        className={`v3-nav__dim${open ? " is-visible" : ""}`}
+        aria-hidden
+        onMouseEnter={() => setOpen(null)}
+      />
+      <header
+        className={className}
+        onMouseLeave={() => {
+          setOpen(null);
+          setLang(false);
+        }}
+      >
+        <div className="v3-nav__bar">
+          <nav className="v3-nav__inner" aria-label="Main">
+            <ul className="v3-nav__links">
+              {MENUS.map((m) => (
+                <li key={m.key} onMouseEnter={() => setOpen(m.key)}>
+                  <button
+                    type="button"
+                    className={`v3-nav__item type-nav${open === m.key ? " is-active" : ""}`}
+                    aria-expanded={open === m.key}
+                    onClick={() => setOpen(open === m.key ? null : m.key)}
+                    onFocus={() => setOpen(m.key)}
+                  >
+                    {m.label}
+                    <Icon name="caretDown" className="v3-nav__chevron" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href="/v3"
+              className="v3-nav__logo"
+              aria-label="EPIISOD home"
+              onMouseEnter={() => setOpen(null)}
+            >
+              <span
+                className="v3-nav__mark"
+                aria-hidden
+                style={{ "--logo": `url("${logoMark}")` } as CSSProperties}
+              />
+            </a>
+
+            <div className="v3-nav__actions" onMouseEnter={() => setOpen(null)}>
+              <span className="v3-nav__account type-nav is-unlinked">
+                <span className="v3-nav__avatar">
+                  <Icon name="user" />
+                </span>
+                Log in
+              </span>
+              <span className="btn btn--sm v3-nav__tour is-unlinked">
+                Book a tour
+              </span>
+              <div
+                className="v3-nav__lang-wrap"
+                onMouseEnter={() => setLang(true)}
+                onMouseLeave={() => setLang(false)}
+              >
+                <button
+                  type="button"
+                  className={`v3-nav__item v3-nav__lang type-nav${lang ? " is-active" : ""}`}
+                  aria-expanded={lang}
+                  aria-label="Language: English"
+                  onClick={() => setLang(!lang)}
+                >
+                  <Icon name="globe" />
+                  en
+                  <Icon name="caretDown" className="v3-nav__chevron" />
+                </button>
+                {/* Figma: Dropdown, Type=Language. Switching language isn't built yet */}
+                {lang && (
+                  <div className="v3-dropdown" role="menu">
+                    <p className="type-eyebrow v3-dropdown__header">Language</p>
+                    <span
+                      className="v3-dropdown__item is-selected"
+                      role="menuitemradio"
+                      aria-checked
+                    >
+                      English
+                      <Icon name="check" />
+                    </span>
+                    <span
+                      className="v3-dropdown__item is-unlinked"
+                      role="menuitemradio"
+                      aria-checked={false}
+                      lang="zh-Hans"
+                    >
+                      简体中文
+                    </span>
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                className="v3-nav__menu"
+                aria-label={panel ? "Close menu" : "Menu"}
+                aria-expanded={panel}
+                aria-controls="v3-menu-panel"
+                onClick={() => setPanel(!panel)}
+              >
+                <Icon name={panel ? "close" : "list"} size={24} />
+              </button>
+            </div>
+          </nav>
+        </div>
+
+        {open && <MegaMenu key={open} menu={open} />}
+        {panel && <MenuPanel onClose={() => setPanel(false)} />}
+      </header>
+    </>
+  );
+}

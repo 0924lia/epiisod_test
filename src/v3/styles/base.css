@@ -1,4 +1,4 @@
-/* v3 base: a small reset on the v3 tokens (v1/v2's global.css isn't loaded on v3) */
+/* v3 base: a small reset, the Figma text styles as classes, and shared atoms */
 *,
 *::before,
 *::after {
@@ -12,27 +12,27 @@ body {
 }
 
 body {
-  background: var(--surface-page);
-  color: var(--text-primary);
-  font-family: var(--font-family-body);
-  font-size: var(--type-body-size);
-  line-height: var(--type-body-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3,
-p {
+h4,
+h5,
+p,
+ul {
   margin: 0;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-family-display);
-  font-weight: 400;
-  line-height: var(--type-heading-line);
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 img {
@@ -45,6 +45,204 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+select {
   font: inherit;
+  color: inherit;
+}
+
+/* ---------- Text styles (Figma: Headings/…, Text/…) ---------- */
+.type-h1 {
+  font-size: var(--h1-font-size);
+  line-height: var(--h1-line-height);
+  letter-spacing: var(--h1-letter-spacing);
+  font-weight: 400;
+}
+
+.type-h2 {
+  font-size: var(--h2-font-size);
+  line-height: var(--h2-line-height);
+  letter-spacing: var(--h2-letter-spacing);
+  font-weight: 400;
+}
+
+/* The accent words of a heading: h1-/h2-italic */
+.type-h1 em,
+.type-h2 em,
+.type-statement em {
+  font-style: italic;
+}
+
+.type-h4 {
+  font-size: var(--h4-font-size);
+  line-height: var(--h4-line-height);
+  font-weight: 700;
+}
+
+.type-h5 {
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-line-height);
+  letter-spacing: var(--h5-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.type-statement {
+  font-size: var(--statement-font-size);
+  line-height: var(--statement-line-height);
+  font-weight: 300;
+}
+
+.type-body-lg {
+  font-size: var(--body-lg-font-size);
+  line-height: var(--body-lg-line-height);
+}
+
+.type-body {
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+}
+
+.type-body-sm {
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+}
+
+.type-eyebrow {
+  font-size: var(--eyebrow-font-size);
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.type-nav {
+  font-size: var(--nav-font-size);
+  line-height: var(--nav-line-height);
+  letter-spacing: var(--nav-letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ---------- Icon: an SVG drawn in the current text colour (CSS mask) ---------- */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--icon-size, 16px);
+  height: var(--icon-size, 16px);
+  background-color: currentColor;
+  -webkit-mask: var(--icon-src) center / contain no-repeat;
+  mask: var(--icon-src) center / contain no-repeat;
+}
+
+/* ---------- Button (Figma: Button) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: 48px;
+  padding: 0 var(--space-24);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.btn--sm {
+  height: 40px;
+  padding: 0 20px;
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+}
+
+.btn--lg {
+  padding: 0 var(--space-32);
+  font-size: var(--button-lg-font-size);
+  line-height: var(--button-lg-line-height);
+  letter-spacing: var(--button-lg-letter-spacing);
+}
+
+.btn--primary {
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+.btn--secondary {
+  border-color: var(--ink-brand);
+  color: var(--ink-brand);
+}
+
+/* Accent: lemon with a mahogany label (floating and utility actions) */
+.btn--accent {
+  background: var(--surface-accent);
+  color: var(--on-accent);
+}
+
+/* On dark: Primary becomes a white fill */
+.btn--primary-on-dark {
+  background: var(--surface-raised);
+  color: var(--ink-brand);
+}
+
+/* Not wired yet: links and buttons that lead to pages still being designed */
+.is-unlinked {
+  cursor: default;
+}
+
+/* ---------- Pill (Figma: Pill) ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-16);
+  border-radius: var(--radius-pill);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- Page width ---------- */
+.v3-page {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* Sections run edge to edge; their content sits inside the page margins */
+.v3-section {
+  padding: var(--section-padding) var(--page-margin);
+}
+
+/* Paper texture (Figma: Texture/Paper) */
+.v3-paper {
+  background:
+    linear-gradient(var(--paper-wash), var(--paper-wash)),
+    url('../assets/home/paper.jpg') center / cover,
+    var(--surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
 }
