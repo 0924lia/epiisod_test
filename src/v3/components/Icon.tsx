@@ -26,6 +26,33 @@ import facebook from '../assets/icons/social-facebook.svg';
 import instagram from '../assets/icons/social-instagram.svg';
 import tiktok from '../assets/icons/social-tiktok.svg';
 import youtube from '../assets/icons/social-youtube.svg';
+import arrowClockwise from '../assets/icons/arrow-clockwise.svg';
+import buildings from '../assets/icons/buildings.svg';
+import bus from '../assets/icons/bus.svg';
+import caretUp from '../assets/icons/caret-up.svg';
+import crosshair from '../assets/icons/crosshair.svg';
+import crown from '../assets/icons/crown.svg';
+import cube from '../assets/icons/cube.svg';
+import firstAid from '../assets/icons/first-aid.svg';
+import forkKnife from '../assets/icons/fork-knife.svg';
+import handPointing from '../assets/icons/hand-pointing.svg';
+import hourglass from '../assets/icons/hourglass.svg';
+import image from '../assets/icons/image.svg';
+import images from '../assets/icons/images.svg';
+import lightning from '../assets/icons/lightning.svg';
+import listBullets from '../assets/icons/list-bullets.svg';
+import mapPinLine from '../assets/icons/map-pin-line.svg';
+import mapTrifold from '../assets/icons/map-trifold.svg';
+import minus from '../assets/icons/minus.svg';
+import money from '../assets/icons/money.svg';
+import path from '../assets/icons/path.svg';
+import personSimpleWalk from '../assets/icons/person-simple-walk.svg';
+import playCircle from '../assets/icons/play-circle.svg';
+import plus from '../assets/icons/plus.svg';
+import shoppingBag from '../assets/icons/shopping-bag.svg';
+import sortAscending from '../assets/icons/sort-ascending.svg';
+import squaresFour from '../assets/icons/squares-four.svg';
+import tour360 from '../assets/icons/tour-360.svg';
 
 /** Phosphor icons and social marks from the design system (Figma: Icons page). */
 const ICONS = {
@@ -56,9 +83,39 @@ const ICONS = {
   instagram,
   tiktok,
   youtube,
+  arrowClockwise,
+  buildings,
+  bus,
+  caretUp,
+  crosshair,
+  crown,
+  cube,
+  firstAid,
+  forkKnife,
+  handPointing,
+  hourglass,
+  image,
+  images,
+  lightning,
+  listBullets,
+  mapPinLine,
+  mapTrifold,
+  minus,
+  money,
+  path,
+  personSimpleWalk,
+  playCircle,
+  plus,
+  shoppingBag,
+  sortAscending,
+  squaresFour,
+  tour360,
 };
 
 export type IconName = keyof typeof ICONS;
+
+/** Each icon's file, for places that draw icons outside React (e.g. map markers) */
+export const ICON_SRC: Record<IconName, string> = ICONS;
 
 /** An icon in the current text colour, so it follows the tone of its button or link. */
 export default function Icon({ name, size = 16, className = '' }: { name: IconName; size?: number; className?: string }) {

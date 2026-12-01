@@ -1,0 +1,578 @@
+/* Figma: Location (75:8471): heading row, then a 700-tall full-width map */
+.v3-location {
+  padding-top: var(--section-padding);
+  background: var(--surface);
+}
+
+.v3-location__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-32);
+  padding: 0 var(--page-margin);
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+}
+
+.v3-location__address {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.v3-location__map {
+  position: relative;
+  height: 700px;
+  margin-top: var(--space-48);
+}
+
+.v3-placemap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #e8e4df;
+  font-family: var(--font-sans);
+}
+
+/* Overlays sit inside the page width, over the map */
+.v3-location__overlay {
+  position: absolute;
+  inset: 0 var(--page-margin);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+/* ---------- Finder ---------- */
+.v3-finder {
+  position: absolute;
+  top: 58px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-height: calc(100% - 116px);
+  padding: var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  pointer-events: auto;
+}
+
+.v3-finder.is-collapsed {
+  width: 280px;
+}
+
+.v3-finder__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.v3-finder__count {
+  flex: 1;
+}
+
+.v3-finder__count em {
+  font-style: italic;
+}
+
+.v3-finder__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--ink-brand);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink-brand);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.v3-finder__toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.v3-finder__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-height: 0;
+  margin-top: var(--space-24);
+}
+
+.v3-finder__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--space-12) 0 var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.v3-finder__search:focus-within {
+  border: 2px solid var(--ink-brand);
+}
+
+.v3-finder__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  color: var(--ink);
+  outline: none;
+}
+
+.v3-finder__search input::placeholder {
+  color: var(--ink-muted);
+}
+
+.v3-finder__within {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.v3-finder__within button {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.v3-finder__within button.is-active {
+  border-color: var(--surface-brand);
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+.v3-finder__list {
+  min-height: 0;
+  margin: 0 calc(-1 * var(--space-8)) 0 0;
+  padding-right: var(--space-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.v3-finder__place {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-12) var(--space-8) var(--space-12) var(--space-12);
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-finder__place:hover {
+  background: var(--surface);
+}
+
+.v3-finder__place.is-selected {
+  background: rgba(239, 224, 149, 0.16);
+}
+
+.v3-finder__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--on-accent);
+  transition: background-color 200ms ease;
+}
+
+.v3-finder__place.is-selected .v3-finder__tile {
+  border: 1px solid var(--ink-accent);
+  background: var(--surface-accent);
+}
+
+.v3-finder__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.v3-finder__name {
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  font-weight: 700;
+}
+
+.v3-finder__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.v3-finder__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.v3-finder__meta span:first-child {
+  text-transform: uppercase;
+}
+
+.v3-finder__none {
+  padding: var(--space-16) var(--space-12);
+  font-size: var(--body-sm-font-size);
+  color: var(--ink-muted);
+}
+
+/* ---------- Category chips: along the top, right of the finder ---------- */
+.v3-location__chips {
+  position: absolute;
+  top: 68px;
+  left: 404px;
+  /* Runs on to the screen's edge, so pills past it show as cut by the edge (there's more) */
+  right: calc((100% - 100vw) / 2);
+  z-index: 1;
+  display: flex;
+  gap: var(--space-12);
+  padding: 4px var(--page-margin) 4px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.v3-location__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.v3-location__chips {
+  cursor: grab;
+  user-select: none;
+  transition: left 300ms var(--ease-in-out);
+}
+
+/* Finder collapsed (77:9292): the chips move up beside it */
+@media (min-width: 1024px) {
+  .v3-finder.is-collapsed + .v3-location__chips {
+    left: 304px;
+  }
+}
+
+.v3-location__chips.is-dragging,
+.v3-location__chips.is-dragging .v3-chip {
+  cursor: grabbing;
+}
+
+.v3-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  height: 32px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--surface-deep);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  letter-spacing: 1.68px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.v3-chip:hover {
+  background: var(--surface);
+}
+
+.v3-chip__count {
+  font-weight: 400;
+  color: var(--ink-accent);
+}
+
+.v3-chip.is-active {
+  background: var(--surface-deep);
+  color: var(--on-brand);
+  box-shadow:
+    0 0 0 2px var(--surface-raised),
+    0 0 0 3px var(--surface-deep);
+}
+
+.v3-chip.is-active .v3-chip__count {
+  color: var(--ink-highlight);
+}
+
+/* ---------- Leaflet parts (markers, cards, controls) ---------- */
+.v3-placemap .leaflet-control-attribution {
+  font-size: 10px;
+}
+
+/* Calmer tiles, closer to the design's map */
+.v3-placemap .leaflet-tile-pane {
+  filter: saturate(0.55) contrast(0.95) brightness(1.04);
+}
+
+/* Figma: controls (77:9918): a white column of icon buttons, top right of the page */
+.v3-placemap .leaflet-top.leaflet-right {
+  top: 124px;
+  right: max(var(--page-margin), calc((100% - var(--content-max)) / 2));
+}
+
+.v3-mapctl {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+
+.leaflet-right .v3-mapctl {
+  margin: 0;
+}
+
+.v3-mapctl button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.v3-mapctl button:last-child {
+  border-bottom: 0;
+}
+
+.v3-mapctl button:hover {
+  color: var(--ink);
+}
+
+/* A place: mahogany circle, white ring, white icon; chosen: lemon with a mahogany icon */
+.v3-mapmarker {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--surface-raised);
+  border-radius: 50%;
+  background: var(--surface-deep);
+  color: var(--on-brand);
+  box-shadow: 0 0 0 1px var(--surface-deep);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.v3-mapmarker:hover {
+  background: var(--oak-brown);
+}
+
+.v3-mapmarker.is-selected {
+  background: var(--surface-accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 1px var(--ink-accent);
+}
+
+/* The property: its mark, with its card above (hidden while a place's card is open) */
+.v3-maphome__mark {
+  position: absolute;
+  left: -40px;
+  top: -40px;
+  max-width: none;
+}
+
+.v3-maphome__card {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  width: max-content;
+  padding: var(--space-16) var(--space-24);
+  border: 1px solid var(--surface-deep);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity 200ms ease;
+}
+
+.v3-maphome__card::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-right: 1px solid var(--surface-deep);
+  border-bottom: 1px solid var(--surface-deep);
+  background: var(--surface-raised);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.v3-placemap.has-card .v3-maphome__card {
+  opacity: 0;
+}
+
+.v3-maphome__name {
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.v3-maphome__address {
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  color: var(--ink-muted);
+}
+
+/* Figma: a place's card (77:8007) */
+.v3-mapcard .leaflet-popup-content-wrapper {
+  padding: 0;
+  border: 1px solid var(--surface-deep);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.v3-mapcard .leaflet-popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-16);
+  font-family: var(--font-sans);
+}
+
+.v3-mapcard .leaflet-popup-content p {
+  margin: 0;
+}
+
+.v3-mapcard .leaflet-popup-tip {
+  border-right: 1px solid var(--surface-deep);
+  border-bottom: 1px solid var(--surface-deep);
+  box-shadow: none;
+}
+
+.v3-mapcard__meta {
+  display: flex;
+  gap: var(--space-16);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--ink-brand);
+}
+
+.v3-mapcard__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.v3-mapcard__meta span:first-child {
+  text-transform: uppercase;
+}
+
+.v3-mapcard__name {
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.v3-mapcard__address {
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  color: var(--ink);
+}
+
+.v3-mapcard .v3-mapcard__link {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  font-weight: 700;
+  color: var(--ink-brand);
+  text-decoration: underline;
+}
+
+/* Tablet: the chips go under the finder's header */
+@media (max-width: 1023px) {
+  .v3-location__chips {
+    top: 16px;
+    left: 0;
+  }
+
+  .v3-finder {
+    top: 72px;
+    width: 340px;
+  }
+
+  .v3-placemap .leaflet-top.leaflet-right {
+    top: 72px;
+  }
+}
+
+/* Mobile: the finder starts collapsed-width, full width when open */
+@media (max-width: 767px) {
+  .v3-location__map {
+    height: 640px;
+  }
+
+  .v3-finder,
+  .v3-finder.is-collapsed {
+    right: 0;
+    width: auto;
+    max-height: calc(100% - 96px);
+  }
+
+  .v3-finder:not(.is-collapsed) + .v3-location__chips {
+    display: none;
+  }
+
+  .v3-finder__within {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .v3-placemap .leaflet-top.leaflet-right {
+    top: auto;
+    bottom: 24px;
+  }
+
+  .leaflet-top.leaflet-right {
+    position: absolute;
+  }
+}

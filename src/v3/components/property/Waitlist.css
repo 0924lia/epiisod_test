@@ -1,0 +1,4 @@
+/* The lounge photo is bright: a deeper overlay than Subscribe's 40% keeps the text easy to read */
+.v3-waitlist .v3-subscribe__bg::after {
+  background: rgba(0, 0, 0, 0.64);
+}

@@ -2,10 +2,12 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import HomePage from './pages/HomePage';
+import PropertyPage from './pages/PropertyPage';
 import WhyPage from './pages/WhyPage';
 
 const PAGES: Record<string, () => JSX.Element> = {
   '/v3/why-epiisod': WhyPage,
+  '/v3/locations/macquarie-park': PropertyPage,
 };
 
 /** Version 3's pages (new brand), under /v3; any other /v3 path shows the homepage. */

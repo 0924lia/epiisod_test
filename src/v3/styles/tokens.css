@@ -23,6 +23,8 @@
   --stone-200: #d9d3ce;
   --white-32: rgba(255, 255, 255, 0.32);
   --white-56: rgba(255, 255, 255, 0.56);
+  --error-700: #c43e12;
+  --error-50: #fff9f7;
   --black-24: rgba(0, 0, 0, 0.24);
 
   /* ---------- Semantics: surfaces ---------- */
@@ -32,6 +34,7 @@
   --surface-brand: var(--epiisod-green);
   --surface-deep: var(--mahogany);
   --surface-accent: var(--lemon-yellow);
+  --surface-error: var(--error-50);
   --surface-glass-dark: rgba(0, 0, 0, 0.4);
   --surface-glass-light: rgba(255, 255, 255, 0.56);
   --surface-glass-light-field: rgba(255, 255, 255, 0.64);
@@ -47,6 +50,8 @@
   --ink-heading: var(--black);
   --ink-highlight: var(--lemon-yellow);
   --ink-success: var(--deep-green);
+  --ink-error: var(--error-700);
+  --ink-disabled: var(--stone-400);
   --on-brand: var(--white);
   --on-accent: var(--mahogany);
   --icon: var(--black);
@@ -56,6 +61,7 @@
   /* ---------- Semantics: lines ---------- */
   --hairline: var(--stone-200);
   --border-strong: var(--stone-400);
+  --border-error: var(--error-700);
   --border-glass-light: rgba(255, 255, 255, 0.72);
   --border-glass-dark: rgba(255, 255, 255, 0.32);
 
@@ -92,6 +98,8 @@
   --h5-font-size: 20px;
   --h5-line-height: 28px;
   --h5-letter-spacing: 0.2px;
+  --h6-font-size: 18px;
+  --h6-line-height: 24px;
   --statement-font-size: 28px;
   --statement-line-height: 36px;
   --body-lg-font-size: 18px;
@@ -115,6 +123,8 @@
   --button-sm-font-size: 14px;
   --button-sm-line-height: 20px;
   --button-sm-letter-spacing: 1.68px;
+  --button-xs-font-size: 12px;
+  --button-xs-line-height: 16px;
 
   /* ---------- Motion ---------- */
   --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);

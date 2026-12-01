@@ -1,0 +1,607 @@
+/* Figma: Rooms (70:7722) on sand */
+.v3-rooms {
+  background: var(--surface);
+}
+
+.v3-rooms__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-32);
+}
+
+/* Figma: Search bar, Surface=Solid (white card, hairline) */
+.v3-rooms__form {
+  display: flex;
+  flex: 0 1 790px;
+  align-items: flex-end;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.v3-field__label {
+  color: var(--ink-muted);
+}
+
+.v3-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.v3-field__control select {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  appearance: none;
+  cursor: pointer;
+}
+
+.v3-field__control select:hover {
+  border-color: var(--border-strong);
+}
+
+.v3-field__control select:focus-visible {
+  outline: none;
+  border: 2px solid var(--ink-brand);
+}
+
+.v3-field__control .icon {
+  position: absolute;
+  right: var(--space-12);
+  pointer-events: none;
+}
+
+/* Reset (a borderless Tag with the reload icon) over FIND A ROOM */
+.v3-rooms__submit {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.v3-rooms__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-16);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-rooms__reset:hover {
+  background: var(--surface);
+}
+
+.v3-rooms__find {
+  flex: none;
+  border-color: var(--border-glass-dark);
+}
+
+/* ---------- View controls ---------- */
+.v3-rooms__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  margin-top: var(--space-64);
+}
+
+.v3-rooms__view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+/* Figma: View Mode Controls / Sort Controls: white, stone border, 16 radius, lemon when on */
+.v3-segment {
+  display: inline-flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--ink-disabled);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-segment button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-segment button:hover {
+  background: var(--surface);
+}
+
+.v3-segment button.is-active {
+  background: var(--surface-accent);
+}
+
+.v3-rooms__sort {
+  position: relative;
+}
+
+.v3-rooms__sort-button {
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: var(--space-4) var(--space-16) var(--space-4) var(--space-16);
+  font-size: var(--body-lg-font-size);
+  line-height: var(--body-lg-line-height);
+  cursor: pointer;
+}
+
+.v3-rooms__sort-menu {
+  top: calc(100% + 8px);
+  right: auto;
+  left: 0;
+  z-index: 5;
+}
+
+.v3-rooms__sort-menu .v3-dropdown__item {
+  cursor: pointer;
+}
+
+/* Figma: Toggle (52 × 32: track 44 × 24, knob 16), label 12 to the right */
+.v3-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  cursor: pointer;
+}
+
+.v3-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.v3-toggle__track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  margin: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-disabled);
+  transition: background-color 200ms ease;
+}
+
+.v3-toggle__track::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  transition: transform 200ms var(--ease-in-out);
+}
+
+.v3-toggle:hover .v3-toggle__track {
+  background: var(--ink-muted);
+}
+
+.v3-toggle input:checked + .v3-toggle__track {
+  background: var(--surface-brand);
+}
+
+.v3-toggle:hover input:checked + .v3-toggle__track {
+  background: var(--ink-success);
+}
+
+.v3-toggle input:checked + .v3-toggle__track::after {
+  transform: translateX(20px);
+}
+
+.v3-toggle input:focus-visible + .v3-toggle__track {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 4px;
+}
+
+/* Figma: Tag (ALL lemon with an oak border; the rest outlined) */
+.v3-rooms__quick {
+  display: flex;
+  gap: 10px;
+}
+
+.v3-rooms__chip {
+  border: 1px solid var(--ink-muted);
+  background: none;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-rooms__chip:hover {
+  background: var(--surface-raised);
+}
+
+.v3-rooms__chip.is-active {
+  border-color: var(--ink-accent);
+  background: var(--surface-accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Rooms ---------- */
+.v3-rooms__list {
+  display: grid;
+  margin-top: var(--space-64);
+}
+
+.v3-rooms__list.is-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.v3-rooms__list.is-list {
+  gap: var(--space-8);
+}
+
+.v3-rooms__empty {
+  margin-top: var(--space-64);
+  font-size: var(--body-lg-font-size);
+  text-align: center;
+}
+
+.v3-rooms__empty button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  color: var(--ink-brand);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Room card (Design System: Room card) ---------- */
+.v3-room {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  cursor: pointer;
+  transition: border-color 200ms ease;
+}
+
+.v3-room:hover {
+  border-color: var(--border-strong);
+}
+
+.v3-room__image {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.v3-room__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v3-room__image.is-plan {
+  background: var(--surface-raised);
+}
+
+.v3-room__image.is-plan img {
+  padding: var(--space-16) var(--space-16) 56px;
+  object-fit: contain;
+}
+
+/* Tag: mahogany pill with an icon */
+.v3-room__tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-16);
+  border-radius: var(--radius-pill);
+  background: var(--surface-deep);
+  color: var(--on-brand);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.v3-room__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.v3-room__category {
+  color: var(--ink-muted);
+}
+
+.v3-room__name {
+  color: var(--ink-brand);
+}
+
+.v3-room__options,
+.v3-room__meta {
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  color: var(--ink-muted);
+}
+
+.v3-room__pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.v3-room__standard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+}
+
+.v3-room__standard s {
+  color: var(--ink-error);
+}
+
+/* Promo: Pill, Error, S */
+.v3-room__promo {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--border-error);
+  border-radius: var(--radius-pill);
+  background: var(--surface-error);
+  color: var(--ink-error);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+}
+
+.v3-room__sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-8);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+}
+
+/* Text/price */
+.v3-room__sale strong {
+  font-size: var(--body-lg-font-size);
+  line-height: var(--body-lg-line-height);
+}
+
+.v3-room__pricing.is-discounted .v3-room__sale strong {
+  color: var(--ink-brand);
+}
+
+/* Grid: photo 180 over a 240 body, price at the foot */
+.v3-room--grid {
+  flex-direction: column;
+}
+
+.v3-room--grid .v3-room__image {
+  flex: none;
+  height: 180px;
+}
+
+.v3-room--grid .v3-room__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 240px;
+  padding: var(--space-24);
+}
+
+/* List: photo 320 beside the details; price (Text/price-lg) right-aligned beside the name */
+.v3-room--list {
+  min-height: 280px;
+}
+
+.v3-room--list .v3-room__image {
+  flex: 0 0 320px;
+}
+
+/* The photo or plan fills the row's height, whatever its own shape */
+.v3-room--list .v3-room__image img {
+  position: absolute;
+  inset: 0;
+}
+
+.v3-room--list .v3-room__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-24) var(--space-32);
+}
+
+.v3-room__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+
+.v3-room--list .v3-room__pricing {
+  flex: none;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.v3-room--list .v3-room__standard,
+.v3-room--list .v3-room__sale {
+  justify-content: flex-end;
+}
+
+/* Regular price: "From" on the left, lined up with the start of the price under it */
+.v3-room--list .v3-room__pricing:not(.is-discounted) {
+  align-items: stretch;
+  text-align: left;
+}
+
+.v3-room--list .v3-room__pricing:not(.is-discounted) .v3-room__standard {
+  justify-content: flex-start;
+}
+
+.v3-room--list .v3-room__sale strong {
+  font-size: var(--h4-font-size);
+  line-height: var(--h4-line-height);
+}
+
+.v3-room__description {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.v3-room__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* Pill, Outline, S */
+.v3-room__features li {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-pill);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Photo | Floor plan switch, bottom left of the photo */
+.v3-room__switch {
+  top: auto;
+  bottom: 16px;
+  left: 16px;
+  transform: none;
+}
+
+@media (max-width: 1279px) {
+  .v3-rooms__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v3-rooms__form {
+    flex: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .v3-rooms__list.is-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .v3-rooms__form {
+    flex-wrap: wrap;
+  }
+
+  .v3-field {
+    flex: 1 1 180px;
+  }
+
+  .v3-rooms__submit,
+  .v3-rooms__find {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-rooms__form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-16);
+  }
+
+  .v3-field {
+    flex: none;
+  }
+
+  .v3-rooms__controls {
+    margin-top: var(--space-48);
+  }
+
+  .v3-rooms__list.is-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* List rows stack: photo on top, then the details */
+  .v3-room--list {
+    flex-direction: column;
+  }
+
+  .v3-room--list .v3-room__image {
+    flex: none;
+    height: 220px;
+  }
+
+  .v3-room--list .v3-room__body {
+    padding: var(--space-24);
+  }
+
+  .v3-room__header {
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .v3-room--list .v3-room__pricing {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .v3-room--list .v3-room__standard,
+  .v3-room--list .v3-room__sale {
+    justify-content: flex-start;
+  }
+}

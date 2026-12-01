@@ -1,0 +1,60 @@
+import { CarouselControls, useLoop } from '../LoopCarousel';
+import { goToSection } from './PropertyHero';
+import { PROMOS } from './propertyData';
+import './Promotions.css';
+
+/**
+ * Figma: Latest promotions (76:10433). The heading with BOOK A TOUR and FIND A ROOM, then
+ * a looping row of promotion cards (photo, title, text, LEARN MORE), the middle one
+ * centred with the others either side, and the carousel controls under it. Hovering a
+ * card zooms its photo in slightly.
+ */
+export default function Promotions() {
+  const { active, step, offsets, styleOf, swipe } = useLoop(PROMOS.length, 2);
+
+  return (
+    <section id="promos" className="v3-promos v3-section v3-paper" aria-labelledby="v3-promos-title">
+      <div className="v3-page">
+        <div className="v3-promos__head">
+          <h2 id="v3-promos-title" className="type-h2">
+            Latest <em>promotions</em>
+          </h2>
+          <div className="v3-promos__ctas">
+            <span className="btn btn--primary is-unlinked">Book a tour</span>
+            <a
+              href="#rooms"
+              className="btn btn--secondary"
+              onClick={(e) => {
+                e.preventDefault();
+                goToSection('rooms');
+              }}
+            >
+              Find a room
+            </a>
+          </div>
+        </div>
+
+        <div className="v3-promos__stage" {...swipe}>
+          <ul className="v3-promos__track" aria-live="polite">
+            {PROMOS.map((p, i) => (
+              <li key={p.title} className="v3-promo" style={styleOf(i)} aria-hidden={Math.abs(offsets[i]) > 1}>
+                <div className="v3-promo__image">
+                  <img src={p.image} alt="" loading="lazy" />
+                </div>
+                <div className="v3-promo__body">
+                  <div className="v3-promo__text">
+                    <h3 className="type-h4">{p.title}</h3>
+                    <p className="type-body">{p.text}</p>
+                  </div>
+                  <span className="btn btn--secondary btn--sm is-unlinked">Learn more</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <CarouselControls active={active} count={PROMOS.length} step={step} label="promotion" />
+      </div>
+    </section>
+  );
+}

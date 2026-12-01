@@ -1,0 +1,116 @@
+/* Figma: Latest promotions (76:10433) on paper */
+.v3-promos {
+  overflow: hidden;
+}
+
+.v3-promos__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+
+.v3-promos__head em {
+  font-style: italic;
+}
+
+.v3-promos__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+/* Cards 380 wide, 30 apart, the active one centred on the page */
+.v3-promos__stage {
+  --card: 380px;
+  --gap: 30px;
+  position: relative;
+  height: 434px;
+  margin: var(--space-48) 0;
+}
+
+.v3-promos__track {
+  position: relative;
+  height: 100%;
+}
+
+.v3-promo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: var(--card);
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  transform: translateX(calc(-50% + var(--d) * (var(--card) + var(--gap))));
+  transition: transform 600ms var(--ease-in-out);
+}
+
+/* The photo, under the body's rounded top; it zooms in slightly on hover */
+.v3-promo__image {
+  flex: none;
+  height: 240px;
+  margin-bottom: -32px;
+  overflow: hidden;
+}
+
+.v3-promo__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-in-out);
+}
+
+.v3-promo:hover .v3-promo__image img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-promo__image img {
+    transition: none;
+  }
+}
+
+.v3-promo__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-promo__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-promo__text h3 {
+  color: var(--ink-brand);
+}
+
+.v3-promo .btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 767px) {
+  .v3-promos__stage {
+    --card: min(300px, calc(100vw - 2 * var(--page-margin) - 24px));
+    --gap: 16px;
+    height: 420px;
+  }
+
+  .v3-promos__ctas,
+  .v3-promos__ctas .btn {
+    width: 100%;
+  }
+}

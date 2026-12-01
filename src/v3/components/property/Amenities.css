@@ -1,0 +1,371 @@
+/* Figma: Amenities (70:7491): the list beside a 564 × 648 media card, on paper */
+.v3-amenities__page {
+  display: flex;
+  align-items: center;
+  gap: var(--space-48);
+}
+
+.v3-amenities__copy {
+  display: flex;
+  flex: 0 1 588px;
+  flex-direction: column;
+  gap: var(--space-64);
+  min-width: 0;
+}
+
+.v3-amenities__groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-64) var(--space-24);
+}
+
+.v3-amenities__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Group name (Text/footer, mahogany) over a rule */
+.v3-amenities__group-name {
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--on-accent);
+}
+
+.v3-amenities__group ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.v3-amenities__item {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--body-lg-font-size);
+  line-height: var(--body-lg-line-height);
+  text-align: left;
+  cursor: pointer;
+}
+
+.v3-amenities__item:hover {
+  color: var(--ink-brand);
+}
+
+/* The amenity shown in 3D: bold, EPIISOD green */
+.v3-amenities__item.is-active {
+  font-weight: 700;
+  color: var(--ink-brand);
+}
+
+.v3-amenities__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+
+.v3-amenities__arrows {
+  display: flex;
+  gap: var(--space-24);
+}
+
+/* ---------- Media card ---------- */
+.v3-amenities__media {
+  position: relative;
+  flex: 0 0 564px;
+  height: 648px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.v3-amenities__photos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.v3-amenities__photos img.is-active {
+  opacity: 1;
+}
+
+.v3-amenities__media.is-3d .v3-amenities__photos {
+  display: none;
+}
+
+/* Bottom gradient with the amenity's name over the dots (Figma: Carousel dots, Surface=Dark) */
+.v3-amenities__foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  padding: 64px var(--space-24) var(--space-24);
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.38) 30%, rgba(0, 0, 0, 0.64));
+}
+
+.v3-amenities__caption {
+  color: var(--on-brand);
+  text-align: center;
+  animation: v3-caption 500ms ease both;
+}
+
+@keyframes v3-caption {
+  from {
+    opacity: 0;
+  }
+}
+
+.v3-amenities__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.v3-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--white-32);
+  cursor: pointer;
+  transition:
+    width 300ms var(--ease-in-out),
+    background-color 300ms ease;
+}
+
+.v3-dot.is-active {
+  width: 24px;
+  background: var(--on-brand);
+}
+
+/* Figma: Switch (Photos | 3D Facade): white pill, the chosen side in EPIISOD green */
+.v3-switch {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  transform: translateX(-50%);
+}
+
+.v3-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.v3-switch button.is-active {
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+/* ---------- 3D facade (77:10234) ---------- */
+.v3-a3d {
+  position: absolute;
+  inset: 0;
+}
+
+.v3-a3d__canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.v3-a3d__canvas:active {
+  cursor: grabbing;
+}
+
+.v3-a3d__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--body-sm-font-size);
+  color: var(--ink-muted);
+}
+
+.v3-a3d__foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-24) var(--space-24);
+  pointer-events: none;
+}
+
+.v3-a3d__facade {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  font-weight: 700;
+  color: var(--ink-brand);
+  text-decoration: underline;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.v3-a3d__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  font-weight: 300;
+}
+
+/* The callout's leader line: lemon, ending in a ringed dot on the amenity */
+.v3-a3d__lead {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.v3-a3d__lead polyline {
+  stroke: var(--ink-highlight);
+  stroke-width: 2;
+}
+
+.v3-a3d__lead circle {
+  fill: var(--surface-raised);
+  stroke: var(--ink-highlight);
+  stroke-width: 3;
+}
+
+/* Figma: Cafe Card (77:10541): white, 2px lemon border, photo, h6 title and body text */
+.v3-a3d__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.v3-a3d__card-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 224px;
+  padding: var(--space-12);
+  border: 2px solid var(--ink-highlight);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  animation: v3-a3d-card 450ms var(--ease-in-out) both;
+}
+
+.v3-a3d__card-in img {
+  width: 100%;
+  height: 112px;
+  margin-bottom: var(--space-8);
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.v3-a3d__card-title {
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+  font-weight: 700;
+  color: var(--ink-brand);
+}
+
+.v3-a3d__card-text {
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  color: var(--ink-muted);
+}
+
+@keyframes v3-a3d-card {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tablet and mobile: the media card under the list, full width */
+@media (max-width: 1023px) {
+  .v3-amenities__page {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v3-amenities__copy {
+    flex: none;
+    gap: var(--space-48);
+  }
+
+  .v3-amenities__media {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 564 / 648;
+    max-height: 80vh;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-amenities__groups {
+    gap: var(--space-32) var(--space-16);
+  }
+
+  .v3-amenities__actions {
+    flex-wrap: wrap;
+    gap: var(--space-16);
+  }
+
+  .v3-amenities__arrows {
+    gap: var(--space-12);
+  }
+
+  .v3-a3d__card-in {
+    width: 168px;
+    padding: var(--space-8);
+  }
+
+  .v3-a3d__card-in img {
+    height: 64px;
+  }
+
+  .v3-a3d__card-title {
+    font-size: var(--body-font-size);
+    line-height: var(--body-line-height);
+  }
+
+  .v3-a3d__card-text {
+    font-size: var(--body-sm-font-size);
+    line-height: var(--body-sm-line-height);
+  }
+}

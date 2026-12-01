@@ -38,7 +38,10 @@ const COUNTRIES = [
   {
     name: "Australia",
     cities: [
-      { city: "Sydney", properties: [{ name: "Macquarie Park" }] },
+      {
+        city: "Sydney",
+        properties: [{ name: "Macquarie Park", href: "/v3/locations/macquarie-park" }],
+      },
       { city: "Melbourne", properties: [{ name: "Bedford" }] },
       {
         city: "Perth",
@@ -161,15 +164,25 @@ function LocationLinks({
         {COUNTRIES[country].cities.map((c) => (
           <div key={c.city} className="v3-menu__city">
             <p className="type-eyebrow v3-menu__city-name">{c.city}</p>
-            {c.properties.map((p) => (
-              <span
-                key={p.name}
-                className="v3-menu__link v3-menu__link--property is-unlinked"
-              >
-                <span className="v3-menu__title">{p.name}</span>
-                {"soon" in p && p.soon && <SoonPill />}
-              </span>
-            ))}
+            {c.properties.map((p) =>
+              "href" in p && p.href ? (
+                <a
+                  key={p.name}
+                  href={p.href}
+                  className="v3-menu__link v3-menu__link--property"
+                >
+                  <span className="v3-menu__title">{p.name}</span>
+                </a>
+              ) : (
+                <span
+                  key={p.name}
+                  className="v3-menu__link v3-menu__link--property is-unlinked"
+                >
+                  <span className="v3-menu__title">{p.name}</span>
+                  {"soon" in p && p.soon && <SoonPill />}
+                </span>
+              ),
+            )}
           </div>
         ))}
       </div>
@@ -249,20 +262,33 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
  * under the bar (the bar turns light and the page dims); hovering EN opens the language
  * dropdown. Pages behind the menu links aren't designed yet, so they aren't linked.
  */
+export type NavMode = "hero" | "shown" | "hidden";
+
+/** How long the bar stays after scrolling up stops (ms) */
+const HIDE_AFTER = 1800;
+
 export default function Nav({
   heroRef,
+  onModeChange,
 }: {
   /** A photo hero the bar sits on transparently; without one the bar is light from the top */
   heroRef?: React.RefObject<HTMLElement>;
+  /** Told when the bar slides away or comes back (e.g. so a pinned sub-navigation can sit under it) */
+  onModeChange?: (mode: NavMode) => void;
 }) {
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [lang, setLang] = useState(false);
   const [panel, setPanel] = useState(false);
   const [login, setLogin] = useState(false);
-  const [mode, setMode] = useState<"hero" | "shown" | "hidden">(
-    heroRef ? "hero" : "shown",
-  );
+  const [mode, setMode] = useState<NavMode>(heroRef ? "hero" : "shown");
   const lastY = useRef(0);
+
+  /** Past the hero (or the top), where the bar can hide */
+  const past = useRef(false);
+  /** Bumped on each scroll up, to restart the countdown to hiding */
+  const [wake, setWake] = useState(0);
+  /** The pointer or keyboard focus is on the bar */
+  const [held, setHeld] = useState(false);
 
   // Hero bar at the top; past the hero, hide on the way down and show on the way up
   useEffect(() => {
@@ -270,15 +296,31 @@ export default function Nav({
       const y = window.scrollY;
       const heroEnd = heroRef ? (heroRef.current?.offsetHeight ?? 700) - 72 : 0;
       const delta = y - lastY.current;
+      past.current = y > heroEnd;
       if (y <= heroEnd) setMode(heroRef ? "hero" : "shown");
       else if (delta > 4) setMode("hidden");
-      else if (delta < -4) setMode("shown");
+      else if (delta < -4) {
+        setMode("shown");
+        setWake((w) => w + 1);
+      }
       if (Math.abs(delta) > 4) lastY.current = y;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [heroRef]);
+
+  useEffect(() => {
+    onModeChange?.(mode);
+  }, [mode, onModeChange]);
+
+  // Brought back by scrolling up, the bar slides away again shortly after the scrolling
+  // stops, unless it's in use (pointer or focus on it, or a menu or the login open)
+  useEffect(() => {
+    if (mode !== "shown" || !past.current || held || open || lang || panel || login) return;
+    const t = window.setTimeout(() => past.current && setMode("hidden"), HIDE_AFTER);
+    return () => window.clearTimeout(t);
+  }, [mode, wake, held, open, lang, panel, login]);
 
   // Close menus when the bar hides; Escape closes them
   useEffect(() => {
@@ -331,9 +373,15 @@ export default function Nav({
       />
       <header
         className={className}
+        onMouseEnter={() => setHeld(true)}
         onMouseLeave={() => {
+          setHeld(false);
           setOpen(null);
           setLang(false);
+        }}
+        onFocus={() => setHeld(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
         }}
       >
         <div className="v3-nav__bar">

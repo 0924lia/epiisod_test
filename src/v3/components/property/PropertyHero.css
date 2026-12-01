@@ -1,0 +1,244 @@
+/* Figma: Hero (70:6735): full screen, the photo under two 40% glass-dark overlays */
+.v3-phero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(100svh, 640px);
+  padding: 0 var(--page-margin) var(--space-48);
+  color: var(--on-brand);
+}
+
+/* The window onto the photo: the clip keeps the fixed photo inside the hero (on the hero
+   itself it would also hide the pinned section bar, which lives in here) */
+.v3-phero__window {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: inset(0);
+}
+
+.v3-phero__bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
+}
+
+.v3-phero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v3-phero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.64);
+}
+
+/* The section navigation's place in the hero, 24 under the main bar */
+/* Its z-index is the pinned bar's too (the slot is its stacking context): above the page's
+   content, under the main bar (50) */
+.v3-phero__slot {
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  height: 42px;
+  margin-top: calc(var(--header-height) + var(--space-24));
+}
+
+/* Figma: sub-navigation (70:7407) on the photo: glass dark, 16 radius */
+.v3-subnav {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.v3-subnav__list {
+  display: flex;
+  gap: var(--space-48);
+  max-width: var(--content-max);
+  padding: var(--space-4) var(--space-32);
+  overflow-x: auto;
+  border: 1px solid var(--border-glass-dark);
+  border-radius: var(--radius-card);
+  background: var(--surface-glass-dark);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  scrollbar-width: none;
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.v3-subnav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.v3-subnav__item {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-pill);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--on-brand);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Pinned as soon as the page scrolls, in the same place (under the main bar), so the two
+   never cross. Over the hero it stays glass */
+.v3-subnav.is-pinned {
+  position: fixed;
+  top: calc(var(--header-height) + var(--space-24));
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 0 var(--page-margin);
+  transition:
+    top 300ms var(--ease-in-out),
+    transform 300ms var(--ease-in-out),
+    opacity 300ms ease;
+}
+
+/* The main bar slid away: up to the top */
+.v3-subnav.is-pinned.is-raised {
+  top: 16px;
+}
+
+/* Past the hero: frosted glass (Blur/Glass), the section in view lit in mahogany (79:9255).
+   Sand-tinted with a hairline rather than Glass light's white, so it still stands out over
+   white sections and cards */
+.v3-subnav.is-light .v3-subnav__list {
+  border-color: var(--hairline);
+  background: rgba(242, 240, 239, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.v3-subnav.is-light .v3-subnav__item {
+  color: var(--ink);
+}
+
+.v3-subnav.is-light .v3-subnav__item:hover {
+  background: var(--surface-glass-light-field);
+}
+
+.v3-subnav.is-light .v3-subnav__item.is-active {
+  background: var(--surface-deep);
+  color: var(--on-brand);
+}
+
+/* Over the amenities: slides up out of the way (back as soon as the rooms come up) */
+.v3-subnav.is-tucked {
+  opacity: 0;
+  transform: translateY(-24px);
+  pointer-events: none;
+}
+
+/* Name, address, CTAs and media links */
+.v3-phero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-32);
+  max-width: var(--content-max);
+  /* Centred in the space under the section bar */
+  margin: auto 0;
+  padding: var(--space-48) 0;
+  text-align: center;
+}
+
+.v3-phero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.v3-phero__text h1 em {
+  font-style: italic;
+}
+
+.v3-phero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-16);
+}
+
+.v3-phero__find {
+  border-color: var(--border-glass-dark);
+}
+
+.v3-phero__experience {
+  border-color: var(--on-brand);
+  color: var(--on-brand);
+}
+
+.v3-phero__media {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-16) var(--space-48);
+  margin-top: var(--space-64);
+}
+
+.v3-phero__media-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1023px) {
+  .v3-subnav__list {
+    gap: var(--space-8);
+    padding: var(--space-4);
+  }
+
+}
+
+@media (max-width: 767px) {
+
+  /* The section bar runs edge to edge and scrolls sideways */
+  .v3-phero__slot {
+    width: calc(100% + 2 * var(--page-margin));
+    margin-inline: calc(-1 * var(--page-margin));
+    padding-inline: var(--page-margin);
+  }
+
+  .v3-subnav {
+    justify-content: flex-start;
+  }
+
+  .v3-subnav.is-pinned {
+    padding: 0 var(--space-16);
+  }
+
+
+  .v3-phero__ctas .btn {
+    width: 100%;
+  }
+
+  .v3-phero__media {
+    flex-direction: column;
+    align-items: center;
+    margin-top: var(--space-32);
+  }
+}
