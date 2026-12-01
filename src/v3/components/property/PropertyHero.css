@@ -154,9 +154,9 @@
   align-items: center;
   gap: var(--space-32);
   max-width: var(--content-max);
-  /* Centred in the space under the section bar */
-  margin: auto 0;
-  padding: var(--space-48) 0;
+  /* At the foot of the hero (70:7051): the media links 64 above its bottom edge */
+  margin: auto 0 0;
+  padding: var(--space-48) 0 var(--space-16);
   text-align: center;
 }
 
@@ -193,6 +193,7 @@
   justify-content: center;
   gap: var(--space-16) var(--space-48);
   margin-top: var(--space-64);
+  /* 96 below the buttons, with the column's 32 gap */
 }
 
 .v3-phero__media-link {

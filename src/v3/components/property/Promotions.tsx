@@ -1,4 +1,5 @@
-import { CarouselControls, useLoop } from '../LoopCarousel';
+import { useRef } from 'react';
+import { CarouselControls, useCarouselGestures, useLoop } from '../LoopCarousel';
 import { goToSection } from './PropertyHero';
 import { PROMOS } from './propertyData';
 import './Promotions.css';
@@ -6,11 +7,14 @@ import './Promotions.css';
 /**
  * Figma: Latest promotions (76:10433). The heading with BOOK A TOUR and FIND A ROOM, then
  * a looping row of promotion cards (photo, title, text, LEARN MORE), the middle one
- * centred with the others either side, and the carousel controls under it. Hovering a
+ * centred with the others either side, and the carousel controls under it. Besides the
+ * arrows, a sideways trackpad swipe, a mouse drag or a touch swipe moves it. Hovering a
  * card zooms its photo in slightly.
  */
 export default function Promotions() {
   const { active, step, offsets, styleOf, swipe } = useLoop(PROMOS.length, 2);
+  const stageRef = useRef<HTMLDivElement>(null);
+  useCarouselGestures(stageRef, step);
 
   return (
     <section id="promos" className="v3-promos v3-section v3-paper" aria-labelledby="v3-promos-title">
@@ -34,7 +38,7 @@ export default function Promotions() {
           </div>
         </div>
 
-        <div className="v3-promos__stage" {...swipe}>
+        <div className="v3-promos__stage" ref={stageRef} data-lenis-prevent-horizontal {...swipe}>
           <ul className="v3-promos__track" aria-live="polite">
             {PROMOS.map((p, i) => (
               <li key={p.title} className="v3-promo" style={styleOf(i)} aria-hidden={Math.abs(offsets[i]) > 1}>

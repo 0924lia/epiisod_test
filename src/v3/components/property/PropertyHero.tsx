@@ -43,11 +43,13 @@ const PropertyHero = forwardRef<HTMLElement, { navMode: NavMode }>(function Prop
     const onScroll = () => {
       setPinned(window.scrollY > 0);
       // The name, buttons and links fade out as they reach the section bar, instead of
-      // sliding under it and the main bar
+      // sliding under it and the main bar. Each fades over the distance between where it
+      // starts (unscrolled, fully shown) and the bar, so nothing is faded at the top
       const line = (listRef.current?.getBoundingClientRect().bottom ?? 138) + 24;
       contentRef.current?.querySelectorAll<HTMLElement>(':scope > *').forEach((el) => {
         const top = el.getBoundingClientRect().top;
-        el.style.opacity = String(Math.min(1, Math.max(0, (top - line) / 120)));
+        const span = Math.max(1, Math.min(120, top + window.scrollY - line));
+        el.style.opacity = String(Math.min(1, Math.max(0, (top - line) / span)));
       });
       let lit: string | null = null;
       for (const s of SECTIONS) {

@@ -313,6 +313,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 600ms var(--ease-in-out);
+}
+
+/* Hovering a card zooms its photo in slightly (as on the promotion cards); floor plans stay put */
+.v3-room:hover .v3-room__image:not(.is-plan) img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-room__image img {
+    transition: none;
+  }
 }
 
 .v3-room__image.is-plan {

@@ -30,6 +30,15 @@
   margin: var(--space-48) 0;
 }
 
+.v3-promos__stage {
+  cursor: grab;
+  user-select: none;
+}
+
+.v3-promos__stage.is-dragging {
+  cursor: grabbing;
+}
+
 .v3-promos__track {
   position: relative;
   height: 100%;

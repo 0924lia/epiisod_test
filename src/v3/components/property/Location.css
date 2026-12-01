@@ -202,9 +202,19 @@
   width: 64px;
   height: 64px;
   border-radius: var(--radius-card);
+  border: 1px solid transparent;
   background: var(--surface);
   color: var(--on-accent);
-  transition: background-color 200ms ease;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+/* Hovered: the tile lifts off the row's sand (beige linen, oak border), a step before
+   the lemon of the chosen place */
+.v3-finder__place:hover .v3-finder__tile {
+  border-color: var(--ink-accent);
+  background: var(--surface-warm);
 }
 
 .v3-finder__place.is-selected .v3-finder__tile {
