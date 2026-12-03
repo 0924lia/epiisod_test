@@ -2,3 +2,47 @@
 .v3-waitlist .v3-subscribe__bg::after {
   background: rgba(0, 0, 0, 0.64);
 }
+
+/* Figma 79:9229: two columns, 16 apart (name, email / preferred room, SUBMIT) */
+.v3-waitlist__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.v3-waitlist__form .v3-input,
+.v3-waitlist__form .v3-subscribe__submit {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Preferred room: the Input with a trailing chevron */
+.v3-waitlist__select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.v3-waitlist__select select {
+  padding-right: 48px;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* The placeholder option shows muted, like the inputs' placeholders */
+.v3-waitlist__select select:has(option[value='']:checked) {
+  color: var(--ink-muted);
+}
+
+.v3-waitlist__select .icon {
+  position: absolute;
+  right: var(--space-16);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .v3-waitlist__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -5,6 +5,13 @@ import { PROMOS } from './propertyData';
 import './Promotions.css';
 
 /**
+ * The promotions twice over: with five, the cards two from the middle show at the screen's
+ * edges, so the one that loops round would jump across in view. Doubled, the card that
+ * loops round is always well off screen.
+ */
+const SLIDES = [...PROMOS, ...PROMOS];
+
+/**
  * Figma: Latest promotions (76:10433). The heading with BOOK A TOUR and FIND A ROOM, then
  * a looping row of promotion cards (photo, title, text, LEARN MORE), the middle one
  * centred with the others either side, and the carousel controls under it. Besides the
@@ -12,7 +19,7 @@ import './Promotions.css';
  * card zooms its photo in slightly.
  */
 export default function Promotions() {
-  const { active, step, offsets, styleOf, swipe } = useLoop(PROMOS.length, 2);
+  const { active, step, offsets, styleOf, swipe } = useLoop(SLIDES.length, 2);
   const stageRef = useRef<HTMLDivElement>(null);
   useCarouselGestures(stageRef, step);
 
@@ -40,8 +47,8 @@ export default function Promotions() {
 
         <div className="v3-promos__stage" ref={stageRef} data-lenis-prevent-horizontal {...swipe}>
           <ul className="v3-promos__track" aria-live="polite">
-            {PROMOS.map((p, i) => (
-              <li key={p.title} className="v3-promo" style={styleOf(i)} aria-hidden={Math.abs(offsets[i]) > 1}>
+            {SLIDES.map((p, i) => (
+              <li key={i} className="v3-promo" style={styleOf(i)} aria-hidden={Math.abs(offsets[i]) > 1}>
                 <div className="v3-promo__image">
                   <img src={p.image} alt="" loading="lazy" />
                 </div>
@@ -57,7 +64,7 @@ export default function Promotions() {
           </ul>
         </div>
 
-        <CarouselControls active={active} count={PROMOS.length} step={step} label="promotion" />
+        <CarouselControls active={active % PROMOS.length} count={PROMOS.length} step={step} label="promotion" />
       </div>
     </section>
   );

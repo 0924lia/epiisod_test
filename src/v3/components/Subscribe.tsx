@@ -1,10 +1,11 @@
 import running from '../assets/home/subscribe-running.jpg';
-import SectionHeading from './SectionHeading';
+import SignUpForm from './SignUpForm';
 import './Subscribe.css';
 
 /**
  * Figma: subscribe (34:12819). The photo stays fixed while the page scrolls past (the
- * section only uncovers it), under a 40% glass-dark overlay.
+ * section only uncovers it), under a 40% glass-dark overlay. Once sent, the form gives
+ * way to a thank-you with RETURN (90:8300).
  */
 export default function Subscribe() {
   return (
@@ -14,24 +15,21 @@ export default function Subscribe() {
       </div>
 
       <div className="v3-page v3-subscribe__page">
-        <SectionHeading
-          align="center"
-          surface="dark"
+        <SignUpForm
+          titleId="v3-subscribe-title"
           eyebrow="Life @ epiisod"
           headline={
-            <span id="v3-subscribe-title">
+            <>
               Stay <em className="v3-subscribe__accent">connected</em> to the story
-            </span>
+            </>
           }
           description="Get resident stories, events and early access to new properties and offers, straight to your inbox. No spam, unsubscribe anytime."
-        />
-
-        {/* TODO: send to the mailing list once there's an endpoint; does nothing yet */}
-        <form className="v3-subscribe__form" onSubmit={(e) => e.preventDefault()}>
+          thanks="You’re on the list. Look out for resident stories, events and early offers in your inbox."
+        >
           <label className="visually-hidden" htmlFor="v3-sub-name">
             Your name
           </label>
-          <input id="v3-sub-name" className="v3-input" name="name" placeholder="Your name" autoComplete="name" />
+          <input id="v3-sub-name" className="v3-input" name="name" placeholder="Your name" autoComplete="name" required />
           <label className="visually-hidden" htmlFor="v3-sub-email">
             Your email address
           </label>
@@ -42,11 +40,12 @@ export default function Subscribe() {
             type="email"
             placeholder="Your email address"
             autoComplete="email"
+            required
           />
           <button type="submit" className="btn btn--primary v3-subscribe__submit">
             Subscribe
           </button>
-        </form>
+        </SignUpForm>
       </div>
     </section>
   );

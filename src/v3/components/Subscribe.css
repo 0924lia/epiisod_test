@@ -27,11 +27,34 @@
   background: var(--surface-glass-dark);
 }
 
-.v3-subscribe__page {
+.v3-subscribe__page,
+.v3-signup__state {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-48);
+}
+
+/* Heading and form, or the thank-you (SignUpForm); each fades in as it swaps */
+.v3-signup,
+.v3-signup__state {
+  width: 100%;
+}
+
+.v3-signup__state {
+  animation: v3-signup-in 500ms ease both;
+}
+
+@keyframes v3-signup-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-signup__state {
+    animation: none;
+  }
 }
 
 .v3-subscribe__accent {

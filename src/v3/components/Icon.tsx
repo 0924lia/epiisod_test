@@ -27,6 +27,7 @@ import instagram from '../assets/icons/social-instagram.svg';
 import tiktok from '../assets/icons/social-tiktok.svg';
 import youtube from '../assets/icons/social-youtube.svg';
 import arrowClockwise from '../assets/icons/arrow-clockwise.svg';
+import arrowCounterClockwise from '../assets/icons/arrow-counter-clockwise.svg';
 import buildings from '../assets/icons/buildings.svg';
 import bus from '../assets/icons/bus.svg';
 import caretUp from '../assets/icons/caret-up.svg';
@@ -84,6 +85,7 @@ const ICONS = {
   tiktok,
   youtube,
   arrowClockwise,
+  arrowCounterClockwise,
   buildings,
   bus,
   caretUp,
