@@ -174,3 +174,25 @@
     flex: none;
   }
 }
+
+/* Serif version (148:9415): the heading sits 64 above the search bar */
+/* Full screen on every device (at least as tall as its content, on short or narrow screens) */
+.v3-hero--serif {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* At the foot of the screen (96 above its bottom edge), whatever its height */
+.v3-hero--serif .v3-hero__content {
+  gap: var(--space-64);
+  margin: auto auto 0;
+  will-change: transform;
+}
+
+/* Serif version on phones: the stacked form outgrows the screen, so keep a little room under
+   the bar */
+@media (max-width: 767px) {
+  .v3-hero--serif .v3-hero__content {
+    padding-top: var(--space-32);
+  }
+}

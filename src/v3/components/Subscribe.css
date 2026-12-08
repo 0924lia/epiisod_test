@@ -61,6 +61,73 @@
   color: var(--ink-highlight);
 }
 
+/* Light version (156:11006): a plain sand section, sized by its content */
+.v3-subscribe--light {
+  min-height: 0;
+  /* Figma: 600 tall with the content centred, i.e. 172 above and below, so it doesn't
+     crowd the closing statement that follows */
+  padding-block: 172px;
+  clip-path: none;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (max-width: 1023px) {
+  .v3-subscribe--light {
+    padding-block: 128px;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-subscribe--light {
+    padding-block: 96px;
+  }
+}
+
+/* The two photos running off the screen's edges (280 × 300, 58 past each side), clipped
+   by the section; the photo is taller than its frame so it can slide inside it */
+.v3-subscribe--light {
+  overflow: hidden;
+}
+
+.v3-subscribe__photo {
+  position: absolute;
+  top: calc(50% - 154px);
+  width: 280px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.v3-subscribe__photo--left {
+  left: -58px;
+}
+
+.v3-subscribe__photo--right {
+  right: -58px;
+}
+
+.v3-subscribe__photo img {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Only where there's room beside the form */
+@media (max-width: 1279px) {
+  .v3-subscribe__photo {
+    display: none;
+  }
+}
+
+.v3-subscribe--light .v3-subscribe__accent {
+  color: var(--ink-success);
+}
+
 .v3-subscribe__form {
   display: flex;
   flex-wrap: wrap;
@@ -97,7 +164,7 @@
 }
 
 @media (max-width: 767px) {
-  .v3-subscribe {
+  .v3-subscribe:not(.v3-subscribe--light) {
     min-height: 560px;
   }
 

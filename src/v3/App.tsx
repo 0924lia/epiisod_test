@@ -2,10 +2,13 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import HomePage from './pages/HomePage';
+import HomePageB from './pages/HomePageB';
 import PropertyPage from './pages/PropertyPage';
 import WhyPage from './pages/WhyPage';
 
 const PAGES: Record<string, () => JSX.Element> = {
+  // The homepage's second version (Figma 148:9913), to compare with /v3
+  '/v3/home-b': HomePageB,
   '/v3/why-epiisod': WhyPage,
   '/v3/locations/macquarie-park': PropertyPage,
 };

@@ -157,3 +157,94 @@ ul.v3-footer__social {
     display: block;
   }
 }
+
+/* Mark version: the E mark centred above the links */
+.v3-footer__brand--mark {
+  align-items: center;
+}
+
+/* ---------- Animated logo (FooterLogo.tsx) ---------- */
+.v3-flogo {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  /* Room for the emblem, a little taller than the wordmark's band */
+  padding-block: 12px;
+}
+
+.v3-flogo__link {
+  display: block;
+  width: min(811px, 100%);
+}
+
+/* The wordmark's box: 1368 × 224.08 Figma units, at 811 wide the emblem is 156 */
+.v3-flogo__wordmark {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1368 / 224.0774;
+}
+
+.v3-flogo__part {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.v3-flogo__part img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The lobes take the arcs' place, so the arc images stay hidden */
+.v3-flogo__part--arc {
+  visibility: hidden;
+}
+
+.v3-flogo__morph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.v3-flogo__mark {
+  display: none;
+  width: 156px;
+  height: 156px;
+  margin: 0 auto;
+}
+
+/* Reduced motion: the still mark instead */
+@media (prefers-reduced-motion: reduce) {
+  .v3-flogo__wordmark {
+    display: none;
+  }
+
+  .v3-flogo__mark {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-flogo__mark {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+.v3-footer__page:has(.v3-footer__brand--mark) {
+  gap: var(--space-96);
+}
+
+.v3-footer__fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 324px;
+  background: linear-gradient(var(--surface), rgba(242, 240, 239, 0));
+  pointer-events: none;
+}

@@ -42,7 +42,10 @@ const COUNTRIES = [
         city: "Sydney",
         properties: [{ name: "Macquarie Park", href: "/v3/locations/macquarie-park" }],
       },
-      { city: "Melbourne", properties: [{ name: "Bedford" }] },
+      {
+        city: "Melbourne",
+        properties: [{ name: "Bedford" }, { name: "MacKenzie", soon: true }],
+      },
       {
         city: "Perth",
         properties: [

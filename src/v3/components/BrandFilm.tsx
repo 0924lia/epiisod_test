@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
-import { gsap, ScrollTrigger, useGSAP } from '../../lib/smoothScroll';
+import { gsap, ScrollTrigger, scrollToY, useGSAP } from '../../lib/smoothScroll';
 import poster from '../assets/home/video-poster.jpg';
 import Icon from './Icon';
 import PlayButton from './PlayButton';
@@ -29,7 +29,19 @@ const clock = (s: number) => {
  * film reads as a fixed background. Play starts the film in place with the glass controls
  * bar; pausing brings back the tint, heading and Play button over the paused frame.
  */
-export default function BrandFilm() {
+/** grow: the square the film starts as (px), and the scroll its opening is spread over */
+const GROW_SQUARE = { desktop: 384, phone: 200 };
+
+/**
+ * grow (EPIISOD 2.0 global-homepage, 148:9764 → video-full 156:12161): under the serif
+ * "Live well, study better" heading, the film is a 384px square with its Play button. It
+ * opens as it scrolls in, from the square coming up the screen to the card reaching the
+ * middle, evenly into the 1200 × 674 card, the photo easing from fitting the square to
+ * filling the card; the heading above fades away as the card's own (white) one fades in.
+ * Pressing Play before it's fully open scrolls on to where it is, so it opens out as the
+ * film starts.
+ */
+export default function BrandFilm({ grow = false }: { grow?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
@@ -50,7 +62,7 @@ export default function BrandFilm() {
   useGSAP(
     () => {
       const section = sectionRef.current;
-      if (!section) return;
+      if (!section || grow) return;
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           section,
@@ -67,6 +79,65 @@ export default function BrandFilm() {
             },
           },
         );
+      });
+    },
+    { scope: sectionRef },
+  );
+
+  // grow: the opening's ScrollTrigger, so Play can scroll on to where the card is fully open
+  const growRef = useRef<ScrollTrigger | null>(null);
+
+  // grow: the square opens into the card as it scrolls in
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const frame = frameRef.current;
+      if (!section || !frame || !grow) return;
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const phone = () => window.matchMedia('(max-width: 767px)').matches;
+        const square = () => Math.min(GROW_SQUARE[phone() ? 'phone' : 'desktop'], frame.clientWidth, frame.clientHeight);
+        // The card's centre within the section (offsets ignore transforms, so it's stable)
+        const centre = () => {
+          let top = 0;
+          for (let n: HTMLElement | null = frame; n && n !== section; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+          return top + frame.offsetHeight / 2;
+        };
+        const tl = gsap.timeline({
+            // Eases out: it answers the first scroll at once, then settles as it opens
+            defaults: { ease: 'power2.out', duration: 1 },
+            scrollTrigger: {
+              trigger: section,
+              // From the square's top coming up over the bottom of the screen to the card's
+              // centre reaching the middle: it opens as it scrolls in, no hold
+              start: () => `top+=${centre() - square() / 2} bottom`,
+              end: () => `top+=${centre()} center`,
+              // A light catch-up: smooth, without lagging behind the scroll
+              scrub: 0.4,
+              invalidateOnRefresh: true,
+            },
+          });
+        tl
+          // The clip on the frame itself (not a CSS variable on the section, which would
+          // restyle everything inside it every frame)
+          .fromTo(
+            frame,
+            {
+              clipPath: () => {
+                const y = (frame.clientHeight - square()) / 2;
+                const x = (frame.clientWidth - square()) / 2;
+                return `inset(${y}px ${x}px ${y}px ${x}px round 16px)`;
+              },
+            },
+            { clipPath: 'inset(0px 0px 0px 0px round 16px)' },
+            0,
+          )
+          .fromTo('.v3-film__poster', { scale: () => square() / frame.clientHeight }, { scale: 1 }, 0)
+          .fromTo('.v3-film__intro', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, 0)
+          .fromTo('.v3-film__title .section-heading', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: 'power1.out' }, 0.6);
+        growRef.current = tl.scrollTrigger ?? null;
+        return () => {
+          growRef.current = null;
+        };
       });
     },
     { scope: sectionRef },
@@ -117,6 +188,13 @@ export default function BrandFilm() {
   }, []);
 
   const start = () => {
+    // grow: pressed before the card is fully open, the page glides on to where it is, so it
+    // opens out while the film starts
+    const hold = growRef.current;
+    if (hold) {
+      const open = hold.end;
+      if (window.scrollY < open - 2) scrollToY(open);
+    }
     setStarted(true);
     controls.play();
     frameRef.current?.focus({ preventScroll: true });
@@ -157,7 +235,22 @@ export default function BrandFilm() {
   const paused = started && !state.playing;
 
   return (
-    <section ref={sectionRef} className="v3-film v3-paper" aria-label="Brand film">
+    <section ref={sectionRef} className={`v3-film v3-paper${grow ? ' v3-film--grow' : ''}`} aria-label="Brand film">
+      {/* grow: the heading over the square (Figma 156:12022); fades as the card opens */}
+      {grow && (
+        <div className="v3-film__intro">
+          <SectionHeading
+            align="center"
+            serif
+            eyebrow="Make it yours"
+            headline={
+              <>
+                Live well, <em className="v3-film__accent">study better</em>
+              </>
+            }
+          />
+        </div>
+      )}
       <div className="v3-film__sticky">
         <div
           ref={frameRef}
@@ -175,7 +268,7 @@ export default function BrandFilm() {
           <div className="v3-film__tint" aria-hidden />
 
           <div className="v3-film__title">
-            <SectionHeading align="center" surface="dark" eyebrow="Make it yours" headline={<>Live well, <em>study better</em></>} />
+            <SectionHeading align="center" surface="dark" serif={grow} eyebrow="Make it yours" headline={<>Live well, <em>study better</em></>} />
             <PlayButton onClick={start} />
           </div>
 

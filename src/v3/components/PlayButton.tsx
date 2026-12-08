@@ -3,6 +3,8 @@ import './PlayButton.css';
 /**
  * Figma: Play button (Size L 120, Surface On dark). A translucent circle with a faint ring
  * and two short bright arcs; on hover the arcs grow round until they close the ring.
+ * While idle, the arcs travel slowly round the ring to draw the eye (stilled on hover,
+ * focus and with reduced motion).
  */
 export default function PlayButton({ onClick, label = 'Play video' }: { onClick: () => void; label?: string }) {
   return (

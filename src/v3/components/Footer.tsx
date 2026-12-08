@@ -1,4 +1,5 @@
 import logo from '../assets/icons/logo-epiisod.svg';
+import FooterLogo from './FooterLogo';
 import Icon from './Icon';
 import type { IconName } from './Icon';
 import './Footer.css';
@@ -6,10 +7,19 @@ import './Footer.css';
 type Link = { label: string; href?: string; soon?: boolean };
 
 const COLUMNS: { title: string; links: Link[] }[] = [
-  { title: 'Life @ epiisod', links: [{ label: 'Why EPIISOD', href: '/v3/why-epiisod' }, { label: 'Blogs' }, { label: 'About Us' }] },
+  {
+    title: 'Life @ epiisod',
+    links: [{ label: 'Why EPIISOD', href: '/v3/why-epiisod' }, { label: 'Blogs' }, { label: 'About Us' }, { label: 'Promotions' }],
+  },
   {
     title: 'Locations',
-    links: [{ label: 'Macquarie Park' }, { label: 'Bedford' }, { label: 'Fairway', soon: true }, { label: 'Stirling', soon: true }],
+    links: [
+      { label: 'Macquarie Park', href: '/v3/locations/macquarie-park' },
+      { label: 'Bedford' },
+      { label: 'MacKenzie', soon: true },
+      { label: 'Fairway', soon: true },
+      { label: 'Stirling', soon: true },
+    ],
   },
   { title: 'Contact', links: [{ label: 'Contact Us' }, { label: 'FAQs' }] },
   {
@@ -34,17 +44,26 @@ const SOCIAL: { name: IconName; label: string }[] = [
  * Figma: footer (Background / Leaf shadow: paper with a soft leaf shadow, bottom right).
  * Links to pages not designed yet render as plain labels.
  */
-export default function Footer() {
+/** mark (Figma 156:11579): the 156px E mark centred, opening into the wordmark as in v2 (FooterLogo) */
+export default function Footer({ variant = 'wordmark' }: { variant?: 'wordmark' | 'mark' }) {
   return (
     <footer className="v3-footer v3-paper">
       <div className="v3-footer__leaf" aria-hidden />
+      {/* Mark version (Figma 156:12014): the top fades from the sand above into the paper */}
+      {variant === 'mark' && <div className="v3-footer__fade" aria-hidden />}
       <div className="v3-page v3-footer__page">
-        <div className="v3-footer__brand">
-          <a href="/v3" className="v3-footer__logo" aria-label="EPIISOD home" style={{ '--logo': `url("${logo}")` } as React.CSSProperties} />
-          <p className="type-statement v3-footer__statement">
-            Elevated Living for <em>Every Chapter</em>
-          </p>
-        </div>
+        {variant === 'mark' ? (
+          <div className="v3-footer__brand v3-footer__brand--mark">
+            <FooterLogo />
+          </div>
+        ) : (
+          <div className="v3-footer__brand">
+            <a href="/v3" className="v3-footer__logo" aria-label="EPIISOD home" style={{ '--logo': `url("${logo}")` } as React.CSSProperties} />
+            <p className="type-statement v3-footer__statement">
+              Elevated Living for <em>Every Chapter</em>
+            </p>
+          </div>
+        )}
 
         <nav className="v3-footer__nav" aria-label="Footer">
           {COLUMNS.map((col) => (

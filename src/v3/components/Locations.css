@@ -123,7 +123,8 @@
   gap: var(--space-24);
   padding-right: max(var(--page-margin), (100vw - var(--content-max)) / 2);
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  /* Desktop: no snapping, so a trackpad or mouse wheel moves the row freely (phones snap) */
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
@@ -254,6 +255,11 @@
     gap: var(--space-24);
   }
 
+  /* Swiping settles on a card */
+  .v3-loc__track {
+    scroll-snap-type: x mandatory;
+  }
+
   /* Let the intro, the cards and the arrows be ordered as siblings */
   .v3-loc__side {
     display: contents;
@@ -326,4 +332,154 @@
 
 .v3-loc__accent {
   color: var(--ink-brand);
+}
+
+/* ---------- Contained version (148:9765) ---------- */
+
+/* Heading, then the country and city tags; the arrows at the column's foot, to the right */
+.v3-loc--contained .v3-loc__arrows {
+  padding-bottom: var(--space-24);
+}
+
+.v3-loc__where {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-loc--contained .v3-arrow {
+  background: var(--surface);
+}
+
+/* The cards start at the top */
+.v3-loc--contained .v3-loc__content {
+  padding-top: 0;
+}
+
+/* The selected city tag in mahogany */
+.v3-loc--contained .v3-loc__filter.is-active {
+  border-color: var(--surface-deep);
+  background: var(--surface-deep);
+}
+
+/* Figma: Card, Style=Contained, Image=Square */
+.v3-loc__card--contained {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-loc__card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 382 / 384;
+  overflow: hidden;
+}
+
+.v3-loc__card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-in-out);
+}
+
+.v3-loc__card--contained:not(.is-soon):hover .v3-loc__card-image img {
+  transform: scale(1.05);
+}
+
+/* Not open yet: the photo dimmed under black 40%, with the tag on it */
+.v3-loc__card--contained.is-soon .v3-loc__card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.v3-loc__card-tag {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-16);
+  left: var(--space-16);
+  padding: var(--space-4) var(--space-16);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--on-accent);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+}
+
+.v3-loc__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  padding: var(--space-24);
+}
+
+.v3-loc__card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Headings serif/h4-italic (regular weight, unlike the sans h4) */
+.v3-loc__card-name {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* Text button, Action, Brand, M: VIEW PROPERTY → */
+.v3-loc__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  align-self: flex-start;
+  color: var(--ink-brand);
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.v3-loc__card-link:not(.is-unlinked):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.v3-loc__card-soon {
+  color: var(--ink-disabled);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-loc__card-image img {
+    transition: none;
+  }
+}
+
+/* Country (Location Item): a plain label with a map pin */
+.v3-loc__country-label {
+  padding: var(--space-12) 0;
+}
+
+.v3-loc__country-label .v3-loc__country-name {
+  color: var(--ink);
+}
+
+/* Mobile: the arrows spread across the bottom */
+@media (max-width: 767px) {
+  .v3-loc--contained .v3-loc__arrows {
+    justify-content: space-between;
+    padding-bottom: 0;
+  }
 }

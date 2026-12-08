@@ -1,0 +1,166 @@
+/*
+ * The closing statement (Figma 156:11082) with v2's travelling token. Type is the serif
+ * h2 (48px at 1440), scaling down with narrower windows; the token is sized from it.
+ */
+.v3-statements {
+  /* Positioned so it's the offsetParent the token's travel is measured against */
+  position: relative;
+  --fs: clamp(26px, 3.34vw, 48px);
+  --size: calc(var(--fs) * 2.65); /* token: 127px at 48px type */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 200 below (Figma), after the room the token rests in */
+  padding: var(--section-padding) var(--page-margin) 200px;
+  /* Clip sideways (halves sliding apart); the falling coin stays hidden until it's inside
+     the section (Statements.tsx), so it's never cut off by the top edge */
+  overflow-x: clip;
+  background: var(--surface);
+  color: var(--royal-chocolate-700);
+}
+
+.v3-statements__rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--content-max);
+  /* Room below the last row, where the token comes to rest */
+  padding-bottom: calc(var(--size) + 64px);
+}
+
+/*
+ * A row = left half (right-aligned) + right half (left-aligned), closed so it reads as one
+ * line: a word space between phrases, nothing between the halves of a split word.
+ */
+.v3-statements__row {
+  display: flex;
+  justify-content: center;
+  gap: 0.28em;
+  font-size: var(--fs);
+  will-change: transform;
+}
+
+.v3-statements__row--join {
+  gap: 0;
+}
+
+.v3-statements__half {
+  flex: 1 0 0;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: inherit;
+  line-height: 1.17;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.v3-statements__half em {
+  font-style: italic;
+}
+
+/* Anchored to its right edge: if the text is wider than its half (phones), it runs off to
+   the left rather than into the right half */
+.v3-statements__half--left {
+  display: flex;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.v3-statements__half--left > span {
+  flex-shrink: 0;
+}
+
+.v3-statements__half--right {
+  text-align: left;
+}
+
+/* ---------- Token: the 3D coin (src/lib/coin3d.ts) ---------- */
+
+/* Laid out below the last row, where its pass ends; GSAP starts it higher up */
+.v3-token {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 40px;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+}
+
+.v3-token__coin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* The WebGL canvas: larger than the token (the coin fills 74% of it) so its turning edge
+   and perspective never clip */
+.v3-token__canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) / 0.74);
+  height: calc(var(--size) / 0.74);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.v3-token__canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Flat token until the 3D coin is ready (or without WebGL) */
+.v3-token__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f0d6b4, #d0a77f 45%, #896d42 100%);
+  box-shadow: inset 0 0 0 calc(var(--size) * 0.07) rgba(255, 255, 255, 0.35);
+  transition: opacity 400ms ease;
+}
+
+.v3-token__fallback img {
+  width: calc(var(--size) * 60 / 127);
+  height: calc(var(--size) * 60 / 127);
+  filter: brightness(0.55);
+}
+
+.has-3d-coin .v3-token__fallback {
+  opacity: 0;
+}
+
+/* Rows that only appear at one size (see ROWS in Statements.tsx) */
+.v3-statements__row--phone {
+  display: none;
+}
+
+/* Phones: 20px type, rows 15px apart, an 80px token; the long second row becomes two */
+@media (max-width: 767px) {
+  .v3-statements {
+    padding-bottom: 120px;
+    --fs: 20px;
+    --size: 80px;
+  }
+
+  .v3-statements__rows {
+    gap: 15px;
+    padding-bottom: calc(var(--size) + 64px);
+  }
+
+  .v3-statements__row--desktop {
+    display: none;
+  }
+
+  .v3-statements__row--phone {
+    display: flex;
+  }
+}

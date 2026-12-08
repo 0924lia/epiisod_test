@@ -275,7 +275,7 @@
 }
 
 /* The next section slides up over the fixed film */
-.v3-film + * {
+.v3-film:not(.v3-film--grow) + * {
   position: relative;
   z-index: 1;
   margin-top: -100vh;
@@ -285,5 +285,83 @@
 @media (prefers-reduced-motion: reduce) {
   .v3-film {
     --p: 1;
+  }
+}
+
+/* ---------- Grow version (148:9764 → 156:12161) ---------- */
+.v3-film--grow {
+  --p: 0;
+  --card-w: 100%;
+  --card-h: 100%;
+  height: auto;
+  padding: 0 var(--page-margin) var(--section-padding);
+}
+
+.v3-film__intro {
+  padding-block: var(--space-96);
+}
+
+.v3-film__accent {
+  color: var(--ink-success);
+}
+
+.v3-film--grow .v3-film__sticky {
+  /* The square the film starts as, and the card's width and height */
+  --square: 384px;
+  --card-width: min(var(--content-max), 100vw - 2 * var(--page-margin));
+  --card-height: calc(var(--card-width) * 674 / 1200);
+  position: relative;
+  max-width: var(--content-max);
+  height: auto;
+  /* The square sits right under the heading (Figma 156:12431: 96 below it), so the card's
+     room above the square is pulled up behind the heading, which fades as the card opens */
+  margin: calc((var(--square) - var(--card-height)) / 2) auto 0;
+  aspect-ratio: 1200 / 674;
+}
+
+/* Clipped from a centred square to the whole card, rounded throughout (GSAP animates the
+   inset; open by default, which is how it stays with reduced motion) */
+.v3-film--grow .v3-film__frame {
+  container-type: size;
+  clip-path: inset(0 round var(--radius-card));
+  will-change: clip-path;
+}
+
+.v3-film--grow .v3-film__poster {
+  will-change: transform;
+}
+
+/* Sized to the card, not the screen */
+.v3-film--grow .v3-film__player iframe {
+  width: calc(max(100%, 177.78cqh) + 284px);
+  height: calc(max(100%, 56.25cqw) + 160px);
+}
+
+/* The Play button sits on the centre (where the square is); the heading above it (Figma:
+   the title block 75px above centre) */
+.v3-film--grow .v3-film__title {
+  top: calc(50% - 75px);
+}
+
+/* Reduced motion: the open card only, with its own heading */
+@media (prefers-reduced-motion: reduce) {
+  .v3-film__intro {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-film__intro {
+    padding-block: var(--space-48);
+  }
+
+  .v3-film--grow .v3-film__sticky {
+    --square: 200px;
+    --card-height: calc(var(--card-width) * 480 / 342);
+    aspect-ratio: 342 / 480;
+  }
+
+  .v3-film--grow .v3-film__title {
+    top: calc(50% - 50px);
   }
 }

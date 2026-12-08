@@ -18,6 +18,26 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  /* Idle: the two arcs travel slowly round the ring, to draw the eye */
+  animation: v3-play-orbit 6s linear infinite;
+}
+
+@keyframes v3-play-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover or focus: the motion holds still while the arcs close the ring */
+.v3-play:hover .v3-play__ring,
+.v3-play:focus-visible .v3-play__ring {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-play__ring {
+    animation: none;
+  }
 }
 
 .v3-play__track,

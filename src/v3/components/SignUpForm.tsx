@@ -4,9 +4,10 @@ import Icon from './Icon';
 import SectionHeading from './SectionHeading';
 
 /**
- * A photo section's heading and sign-up form (Subscribe, Join the waitlist), with its sent
+ * A section's heading and sign-up form (Subscribe, Join the waitlist), with its sent
  * state (Figma 90:8300): once submitted, the heading becomes "Thank you!" with a line of
- * thanks and a RETURN button (On dark, white) that brings the empty form back.
+ * thanks and a RETURN button (On dark, white, over a photo; Primary on a light section)
+ * that brings the empty form back.
  * Nothing is sent anywhere yet.
  */
 export default function SignUpForm({
@@ -16,6 +17,8 @@ export default function SignUpForm({
   thanks,
   titleId,
   formClassName = '',
+  surface = 'dark',
+  serif = false,
   children,
 }: {
   eyebrow: string;
@@ -26,6 +29,10 @@ export default function SignUpForm({
   /** The heading's id, for the section's aria-labelledby */
   titleId: string;
   formClassName?: string;
+  /** Dark over a photo (default), light on a sand section */
+  surface?: 'light' | 'dark';
+  /** Serif headline (Headings serif/h2) */
+  serif?: boolean;
   /** The fields and the submit button */
   children: ReactNode;
 }) {
@@ -55,7 +62,8 @@ export default function SignUpForm({
         <div className="v3-signup__state" ref={thanksRef} key="thanks">
           <SectionHeading
             align="center"
-            surface="dark"
+            surface={surface}
+            serif={serif}
             eyebrow={eyebrow}
             headline={
               <span id={titleId}>
@@ -66,7 +74,7 @@ export default function SignUpForm({
           />
           <button
             type="button"
-            className="btn btn--primary-on-dark"
+            className={`btn ${surface === 'dark' ? 'btn--primary-on-dark' : 'btn--primary'}`}
             onClick={() => {
               moved.current = true;
               setRound((r) => r + 1);
@@ -81,7 +89,8 @@ export default function SignUpForm({
         <div className="v3-signup__state" key={`form-${round}`}>
           <SectionHeading
             align="center"
-            surface="dark"
+            surface={surface}
+            serif={serif}
             eyebrow={eyebrow}
             headline={<span id={titleId}>{headline}</span>}
             description={description}

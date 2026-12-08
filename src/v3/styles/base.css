@@ -67,6 +67,11 @@ select {
   font-weight: 400;
 }
 
+/* Serif headings (Figma: Headings serif/h1…h6): same sizes, Libre Baskerville */
+.type-serif {
+  font-family: var(--font-serif);
+}
+
 /* The accent words of a heading: h1-/h2-italic */
 .type-h1 em,
 .type-h2 em,
@@ -267,6 +272,11 @@ select {
     linear-gradient(var(--paper-wash), var(--paper-wash)),
     url('../assets/home/paper.jpg') center / cover,
     var(--surface);
+}
+
+/* Sections sharing one paper background (.v3-home__paper) leave their own off */
+.v3-home__paper .v3-paper {
+  background: none;
 }
 
 .visually-hidden {

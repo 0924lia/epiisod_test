@@ -1,0 +1,433 @@
+/* White with the Texture/Grain noise (Figma: surface-raised + Texture/Grain) */
+.v3-show {
+  background:
+    url('../assets/home-b/grain.svg') 0 0 / 1440px 700px repeat,
+    var(--surface-raised);
+}
+
+.v3-show {
+  --intro-h: 700px;
+  position: relative;
+  /* clip, not hidden: hidden would stop the intro from pinning (sticky) */
+  overflow-x: clip;
+}
+
+/* Zoom-through: clipped all round, so the photos flying out never cross into the film
+   section above; the spacer is the scroll the intro is held for while they do */
+.v3-show--zoom {
+  overflow: clip;
+  /* The held view is the whole screen (at least 760 tall, so the cards fit), with the
+     photos' 700-tall arrangement kept at its centre (--o) */
+  --intro-h: max(760px, 100vh);
+  --intro-h: max(760px, 100svh);
+  --o: calc((var(--intro-h) - 700px) / 2);
+}
+
+/* Plain white laid over the grain, under everything else; faded in as the rows arrive */
+.v3-show__white {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-raised);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The intro is held only while this stage lasts: itself and the spacer after it */
+.v3-show__stage {
+  position: relative;
+}
+
+.v3-show__zoom {
+  height: 130vh;
+  height: 130svh;
+}
+
+/* The rows, faded in over the intro once the photos have flown out */
+.v3-show__arrive {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.v3-show--zoom .v3-show__cover {
+  padding-top: 0;
+}
+
+.v3-show--zoom .v3-show__tile,
+.v3-show--zoom .v3-show__heading {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .v3-show__zoom {
+    height: 100svh;
+  }
+
+  /* Phones: the held view is the whole screen, so the wrapped rows fit in it */
+  .v3-show.v3-show--zoom {
+    --intro-h: 100svh;
+  }
+
+  .v3-show__arrive .v3-show__mini {
+    margin-bottom: var(--space-48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-show__zoom {
+    display: none;
+  }
+}
+
+/* The rows and partners scroll up over the pinned intro. See-through: the intro's photos
+   and heading have faded by the time the rows reach them */
+.v3-show__cover {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-96);
+  padding-bottom: var(--section-padding);
+}
+
+/* The rows' heading: eyebrow + serif h2, 96 above the rows */
+.v3-show__mini {
+  max-width: calc(100% - 2 * var(--page-margin));
+  margin: 0 auto var(--space-96);
+}
+
+/* Reduced motion: no pinning, so the rows simply follow the intro */
+@media (prefers-reduced-motion: reduce) {
+  .v3-show__intro {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* ---------- Life at EPIISOD: the heading among four photos (156:10165) ---------- */
+.v3-show__intro {
+  /* Pins once it's fully on screen (its bottom at the screen's bottom), as in v1 */
+  position: sticky;
+  top: calc(100vh - var(--intro-h));
+  top: calc(100svh - var(--intro-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  height: var(--intro-h);
+  will-change: transform;
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+.v3-show__heading {
+  position: relative;
+  max-width: 792px;
+}
+
+/* Positions in the 1200 page: from the Figma frame, as shares of its width */
+.v3-show__tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+/* The photo's layers, 20% taller than the frame so the parallax never shows an edge */
+.v3-show__scene {
+  position: absolute;
+  inset: -10% 0;
+  will-change: transform;
+}
+
+.v3-show__tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v3-show__tile .v3-show__ring {
+  /* Wider than the frame by design: lift the global img max-width so it isn't squeezed */
+  max-width: none;
+  object-fit: fill;
+}
+
+.v3-show__tile--a {
+  top: calc(80px + var(--o, 0px));
+  left: calc(var(--page-margin) + 6.5%);
+  width: 204px;
+  height: 224px;
+}
+
+.v3-show__tile--a .v3-show__ring {
+  top: calc(27.5% / 1.2 + 10% / 1.2);
+  left: 5.6%;
+  width: 118.9%;
+  height: calc(108.6% / 1.2);
+  transform: rotate(15.06deg);
+}
+
+.v3-show__tile--b {
+  top: calc(378px + var(--o, 0px));
+  left: var(--page-margin);
+  width: 141px;
+  height: 154px;
+}
+
+.v3-show__tile--c {
+  top: calc(115px + var(--o, 0px));
+  right: calc(var(--page-margin) + 22.25%);
+  width: 141px;
+  height: 154px;
+}
+
+/* The two newer, smaller photos (156:12859, 156:12861), each cropped in on its subject.
+   Crops are the Figma ones, taken into the scene (which is 120% of the frame's height) */
+.v3-show__tile--e {
+  top: calc(455px + var(--o, 0px));
+  left: calc(var(--page-margin) + 23.5%);
+  width: 126px;
+  height: 132px;
+}
+
+.v3-show__tile--e img {
+  top: calc((-28.92% + 10%) / 1.2);
+  left: -17.8%;
+  width: 175.96%;
+  height: calc(209.96% / 1.2);
+  max-width: none;
+  object-fit: fill;
+}
+
+.v3-show__tile--f {
+  top: calc(80px + var(--o, 0px));
+  right: calc(var(--page-margin) + 3.25%);
+  width: 126px;
+  height: 132px;
+}
+
+.v3-show__tile--f img {
+  top: calc((-6.29% + 10%) / 1.2);
+  left: -20.61%;
+  width: 132.14%;
+  height: calc(157.67% / 1.2);
+  max-width: none;
+  object-fit: fill;
+}
+
+/* The two smallest, either side of the heading (156:12909, 156:12911) */
+.v3-show__tile--g {
+  top: calc(151px + var(--o, 0px));
+  left: calc(var(--page-margin) + 40.5%);
+  width: 78px;
+  height: 82px;
+}
+
+.v3-show__tile--h {
+  top: calc(479px + var(--o, 0px));
+  left: calc(var(--page-margin) + 59.5%);
+  width: 78px;
+  height: 82px;
+}
+
+.v3-show__tile--d {
+  top: calc(378px + var(--o, 0px));
+  right: var(--page-margin);
+  width: 204px;
+  height: 222px;
+}
+
+.v3-show__tile--d .v3-show__ring {
+  top: calc(5% / 1.2 + 10% / 1.2);
+  left: -3.3%;
+  width: 128.6%;
+  height: calc(117.7% / 1.2);
+  transform: rotate(-14.93deg);
+}
+
+/* ---------- Wellness / Effort-less living / Comfort-led design cards (180:948) ---------- */
+/* The cards and partners keep the page margins on smaller screens */
+.v3-show__cards,
+.v3-show__partners {
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  padding-inline: var(--page-margin);
+}
+
+/* Three cards side by side, in line (the middle one starts 64 lower and rises into line,
+   LifeShowcase.tsx) */
+.v3-show__cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-24);
+  margin-block: 0;
+  list-style: none;
+}
+
+.v3-show__card {
+  position: relative;
+  display: flex;
+  flex: 0 1 384px;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 384 / 480;
+  padding: var(--space-24);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  will-change: transform;
+}
+
+.v3-show__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 30% black over the photo, under the title */
+.v3-show__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Headings serif/h3-italic, white, centred */
+.v3-show__card-title {
+  position: relative;
+  z-index: 1;
+  font-size: var(--h3-font-size);
+  line-height: var(--h3-line-height);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+  color: var(--on-brand);
+}
+
+/* ---------- Partners (156:10694) ---------- */
+.v3-show__partners {
+  padding-top: var(--space-96);
+}
+
+/* Tablet: smaller tiles, kept clear of the heading */
+@media (max-width: 1023px) {
+  .v3-show,
+  .v3-show.v3-show--zoom {
+    --intro-h: 600px;
+    --o: 0px;
+  }
+
+  .v3-show__heading {
+    max-width: 480px;
+  }
+
+  .v3-show__tile--a {
+    top: 48px;
+    left: var(--page-margin);
+    width: 150px;
+    height: 165px;
+  }
+
+  .v3-show__tile--b {
+    top: auto;
+    bottom: 48px;
+    width: 110px;
+    height: 120px;
+  }
+
+  .v3-show__tile--c {
+    top: 64px;
+    right: var(--page-margin);
+    width: 110px;
+    height: 120px;
+  }
+
+  .v3-show__tile--d {
+    top: auto;
+    bottom: 40px;
+    width: 150px;
+    height: 163px;
+  }
+
+  /* Tablet and mobile keep to the four corner photos */
+  .v3-show__tile--e,
+  .v3-show__tile--f,
+  .v3-show__tile--g,
+  .v3-show__tile--h {
+    display: none;
+  }
+
+  .v3-show__cards {
+    gap: var(--space-16);
+  }
+
+  .v3-show__card {
+    padding: var(--space-16);
+  }
+}
+
+/* Mobile: tiles in the corners; each row wraps, title and block first, photos under */
+@media (max-width: 767px) {
+  .v3-show {
+    --intro-h: 560px;
+  }
+
+  .v3-show__heading {
+    max-width: 300px;
+  }
+
+  .v3-show__tile--a {
+    top: 32px;
+    width: 112px;
+    height: 123px;
+  }
+
+  .v3-show__tile--b {
+    bottom: 40px;
+    width: 84px;
+    height: 92px;
+  }
+
+  .v3-show__tile--c {
+    top: 48px;
+    width: 84px;
+    height: 92px;
+  }
+
+  .v3-show__tile--d {
+    bottom: 24px;
+    width: 112px;
+    height: 122px;
+  }
+
+  /* Phones: the cards in a row that swipes sideways, each settling on a card */
+  .v3-show__cards {
+    justify-content: flex-start;
+    gap: var(--space-12);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
+  }
+
+  .v3-show__cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .v3-show__card {
+    flex: 0 0 240px;
+    scroll-snap-align: start;
+  }
+
+}
+
+/* Phones, zoom-through: the held view is the whole screen (after the tablet rule above) */
+@media (max-width: 767px) {
+  .v3-show.v3-show--zoom {
+    --intro-h: 100svh;
+  }
+}
