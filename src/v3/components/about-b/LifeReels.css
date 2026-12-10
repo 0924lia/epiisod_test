@@ -1,0 +1,330 @@
+/* Sand */
+.v3-reels {
+  overflow-x: clip;
+  background: var(--surface);
+}
+
+.v3-reels__page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-32);
+}
+
+/* Follow us and the four social icons, in brand green */
+.v3-reels__follow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  color: var(--ink-brand);
+}
+
+.v3-reels__follow-title {
+  margin: 0;
+}
+
+.v3-reels__social {
+  display: flex;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-reels__social span {
+  display: flex;
+}
+
+/* Each reel is placed by its distance from the one in the middle (--d): that one is
+   --rw × --rh in a slot 40 wider each side, the rest are the same reel scaled to --k
+   (268 × 482 in Figma), --gap apart */
+.v3-reels__stage {
+  --rw: 334px;
+  --rh: 600px;
+  --k: 0.8024;
+  --pad: 40px;
+  --gap: 32px;
+  --side: calc(var(--rw) * var(--k));
+  --glide: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  width: 100%;
+  height: var(--rh);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.v3-reels__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.v3-reels__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-reels__reel {
+  --x: calc(
+    var(--s) * (var(--rw) / 2 + var(--pad) + var(--gap) + var(--side) / 2) + (var(--n) - 1) * var(--s) * (var(--side) + var(--gap))
+  );
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--rw);
+  height: var(--rh);
+  overflow: hidden;
+  border-radius: 50px;
+  background: var(--surface-raised);
+  opacity: 0.24;
+  cursor: pointer;
+  transform: translateX(calc(-50% + var(--x))) scale(var(--k));
+  transition:
+    transform var(--glide),
+    opacity 600ms ease;
+}
+
+/* The phone shows the current reel, so its copy in the row hides (and fades in again as it
+   slides out to the side) */
+.v3-reels__reel.is-active {
+  opacity: 0;
+  cursor: default;
+  transform: translateX(-50%) scale(1);
+  transition:
+    transform var(--glide),
+    opacity 150ms ease;
+}
+
+.v3-reels__reel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The phone: a black frame that stays in the middle, over whichever reel is there, with
+   the story bars, buttons and Play on it */
+.v3-reels__phone {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: var(--rw);
+  height: var(--rh);
+  overflow: hidden;
+  border: 8px solid var(--ink);
+  border-radius: 50px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.v3-reels__phone button,
+.v3-reels__phone a,
+.v3-reels__video {
+  pointer-events: auto;
+}
+
+/* The screen: black, with depth, so the reels can turn on a cube as wide as the screen */
+.v3-reels__screen {
+  --sw: calc(var(--rw) - 16px);
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  perspective: 1200px;
+}
+
+/* Each face turns about the cube's centre by 90° per step from the current one; those two
+   or more away sit at the back, out of sight */
+.v3-reels__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  transform: translateZ(calc(var(--sw) / -2)) rotateY(calc(clamp(-2, var(--d), 2) * 90deg)) translateZ(calc(var(--sw) / 2));
+  transition: transform var(--glide);
+}
+
+.v3-reels__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Instagram story progress along the top, over a dark fade */
+.v3-reels__progress {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: var(--space-24) var(--space-24) var(--space-48);
+  background: linear-gradient(rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.38) 46.5%, rgba(0, 0, 0, 0));
+  animation: v3-reels-in 600ms ease both;
+}
+
+.v3-reels__progress span {
+  flex: 1 1 0;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.v3-reels__progress span.is-done {
+  background: var(--on-brand);
+}
+
+.v3-reels__progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--on-brand);
+  transform-origin: left;
+  animation: v3-reels-fill 6s linear both;
+}
+
+.v3-reels__stage.is-held .v3-reels__progress i {
+  animation-play-state: paused;
+}
+
+@keyframes v3-reels-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes v3-reels-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The playing reel fills the phone, over its cover; a tap pauses it */
+.v3-reels__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* While playing, the bar is moved along by the video, not the timer */
+.v3-reels__progress i.is-live {
+  animation: none;
+  transform: scaleX(0);
+}
+
+/* Instagram top left, sound top right, under the progress bars */
+.v3-reels__tools {
+  position: absolute;
+  top: calc(var(--space-24) + 5px + var(--space-12));
+  right: var(--space-16);
+  left: var(--space-16);
+  display: flex;
+  justify-content: space-between;
+  animation: v3-reels-in 600ms ease both;
+}
+
+.v3-reels__tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--on-brand);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-reels__tool:hover {
+  background: rgba(0, 0, 0, 0.56);
+}
+
+/* Figma: Play Button, 64 round on a 15% dark tint */
+.v3-reels__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.15);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 200ms ease,
+    scale 300ms var(--ease-in-out);
+  animation: v3-reels-in 600ms ease both;
+}
+
+.v3-reels__play:hover {
+  background: rgba(0, 0, 0, 0.32);
+  scale: 1.08;
+}
+
+.v3-reels__play img {
+  width: 32px;
+  height: 32px;
+}
+
+/* The arrows sit just outside the phone, over the neighbouring reels */
+.v3-reels__arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  background: var(--surface-raised);
+  transform: translate(-50%, -50%);
+}
+
+.v3-reels__arrow:hover:not(:disabled) {
+  background: var(--surface-warm);
+}
+
+.v3-reels__arrow--prev {
+  left: calc(50% - var(--rw) / 2 - var(--pad) - 24px);
+}
+
+.v3-reels__arrow--next {
+  left: calc(50% + var(--rw) / 2 + var(--pad) + 24px);
+}
+
+/* Phones: a smaller phone, closer neighbours */
+@media (max-width: 767px) {
+  .v3-reels__stage {
+    --rw: 240px;
+    --rh: 431px;
+    --pad: 16px;
+    --gap: 16px;
+  }
+
+  .v3-reels__reel,
+  .v3-reels__phone {
+    border-radius: 36px;
+  }
+
+  .v3-reels__phone {
+    border-width: 6px;
+  }
+
+  .v3-reels__screen {
+    --sw: calc(var(--rw) - 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-reels__reel,
+  .v3-reels__face {
+    transition: none;
+  }
+
+  /* No auto-play: the current bar just shows full */
+  .v3-reels__progress i {
+    animation: none;
+  }
+}

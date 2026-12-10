@@ -40,7 +40,7 @@ function Tile({ className, src, ring, cutout }: { className: string; src: string
 /** Figma 180:948: three photo cards, each titled in serif italic over a 30% tint */
 const CARDS = [
   { title: 'Wellness', photo: cardWellness },
-  { title: 'Effort-less living', photo: cardEffortless },
+  { title: 'Effortless living', photo: cardEffortless },
   { title: 'Comfort-led design', photo: cardComfort },
 ];
 /** How far below the line each card waits before it's revealed (px): the middle one 64 lower,
@@ -49,7 +49,7 @@ const SETTLE = [0, 64, 0];
 
 /**
  * EPIISOD 2.0 global-homepage: Life at EPIISOD (156:10165, the heading among eight floating
- * photos), the Wellness / Effort-less living / Comfort-led design cards (180:944) and the
+ * photos), the Wellness / Effortless living / Comfort-led design cards (180:944) and the
  * partners (156:10694), on one white section.
  *
  * The intro is a zoom-through (fly-through): held once it's on screen, the photos fly out

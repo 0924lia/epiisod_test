@@ -1,0 +1,74 @@
+/* White; no bottom padding, the wall is cut off where the next section starts */
+.v3-comfort {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  padding: var(--section-padding) var(--page-margin) 0;
+  background: var(--surface-raised);
+}
+
+/* Figma: 1200 × 502, clipped */
+.v3-comfort__wall {
+  width: 100%;
+  max-width: var(--content-max);
+  height: 502px;
+  margin: 0 auto;
+  /* Cut off at the bottom only: columns that drift up past the top stay whole (the
+     furthest, the cafe, rises 25px, less than the 32 gap to the heading) */
+  clip-path: inset(-40px 0 0 0);
+}
+
+.v3-comfort__cols {
+  display: flex;
+  gap: var(--space-24);
+}
+
+.v3-comfort__col {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-comfort__card {
+  flex: none;
+  height: var(--h);
+}
+
+.v3-comfort__title {
+  font-weight: 400;
+}
+
+/* Phones: the columns scroll sideways, each 220 wide, shorter cards */
+@media (max-width: 767px) {
+  .v3-comfort__wall {
+    height: 420px;
+    margin-inline: calc(-1 * var(--page-margin));
+    width: auto;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+
+  .v3-comfort__wall::-webkit-scrollbar {
+    display: none;
+  }
+
+  .v3-comfort__cols {
+    width: max-content;
+    padding-inline: var(--page-margin);
+    gap: var(--space-16);
+  }
+
+  .v3-comfort__col {
+    flex: 0 0 220px;
+    gap: var(--space-16);
+  }
+
+  .v3-comfort__card {
+    height: calc(var(--h) * 0.8);
+  }
+}

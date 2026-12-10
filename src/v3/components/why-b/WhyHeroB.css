@@ -1,0 +1,141 @@
+/* Sand with the Texture/Grain noise, under the light nav; 700 tall at desktop */
+.v3-whyb-hero {
+  margin-top: var(--header-height);
+  padding: 40px var(--page-margin) 85px;
+  overflow: hidden;
+  background:
+    url('../../assets/home-b/grain.svg') 0 0 / 1440px 700px repeat,
+    var(--surface);
+}
+
+.v3-whyb-hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-48);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.v3-whyb-hero__text {
+  display: flex;
+  flex: 0 1 588px;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* Figma: 588 × 530 with the photos and labels placed on it; kept in proportion */
+.v3-whyb-hero__collage {
+  position: relative;
+  flex: 0 1 588px;
+  aspect-ratio: 588 / 530;
+}
+
+.v3-whyb-hero__photo {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.v3-whyb-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v3-whyb-hero__photo--wellness {
+  left: 0;
+  top: calc(48 / 530 * 100%);
+  width: calc(302 / 588 * 100%);
+  height: calc(410 / 530 * 100%);
+}
+
+.v3-whyb-hero__photo--effortless {
+  left: calc(350 / 588 * 100%);
+  top: 0;
+  width: calc(192 / 588 * 100%);
+  height: calc(308 / 530 * 100%);
+}
+
+.v3-whyb-hero__photo--comfort {
+  left: calc(384 / 588 * 100%);
+  top: calc(350 / 530 * 100%);
+  width: calc(204 / 588 * 100%);
+  height: calc(180 / 530 * 100%);
+}
+
+/* The pillar labels: serif italic h5 on a white, green or mahogany chip */
+.v3-whyb-hero__tag {
+  position: absolute;
+  z-index: 1;
+  padding: 5px var(--space-24);
+  border-radius: var(--radius-card);
+  font-family: var(--font-serif);
+  font-size: var(--h5-font-size);
+  font-style: italic;
+  line-height: var(--h5-line-height);
+  white-space: nowrap;
+}
+
+.v3-whyb-hero__tag--wellness {
+  left: calc(206 / 588 * 100%);
+  top: calc(116 / 530 * 100%);
+  background: var(--surface-raised);
+  color: var(--ink-brand);
+}
+
+.v3-whyb-hero__tag--effortless {
+  left: calc(405 / 588 * 100%);
+  top: calc(234 / 530 * 100%);
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+.v3-whyb-hero__tag--comfort {
+  left: calc(313 / 588 * 100%);
+  top: calc(473 / 530 * 100%);
+  background: var(--surface-deep);
+  color: var(--on-brand);
+}
+
+@media (max-width: 1023px) {
+  .v3-whyb-hero {
+    padding-block: 40px 96px;
+  }
+
+  .v3-whyb-hero__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 64px;
+  }
+
+  .v3-whyb-hero__text {
+    flex: none;
+  }
+
+  .v3-whyb-hero__collage {
+    flex: none;
+    width: 100%;
+    max-width: 588px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-whyb-hero__tag {
+    padding: 3px var(--space-12);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* Keep the right-hand labels inside the screen */
+  .v3-whyb-hero__tag--effortless {
+    left: auto;
+    right: -4px;
+  }
+
+  .v3-whyb-hero__tag--comfort {
+    left: auto;
+    right: calc(124 / 588 * 100%);
+  }
+}

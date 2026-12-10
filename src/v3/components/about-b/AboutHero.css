@@ -1,0 +1,10 @@
+/* The Why EPIISOD hero (WhyHeroB.css) with this page's taller collage; 700 tall at desktop */
+.v3-about-hero__collage {
+  aspect-ratio: 588 / 604;
+}
+
+@media (min-width: 1024px) {
+  .v3-about-hero {
+    padding-block: 48px;
+  }
+}

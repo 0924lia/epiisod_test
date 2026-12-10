@@ -12,3 +12,6 @@ cloudflared
 .DS_Store
 .vercel
 .env*.local
+
+# Original reel exports; the site uses the web-sized copies in about-b/
+src/v3/assets/about-b/reels/

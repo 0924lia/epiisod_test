@@ -13,7 +13,7 @@ import { EMPTY_SEARCH } from '../components/searchFields';
  * Homepage, version B (Figma EPIISOD 2.0: global-homepage, 148:9913), to compare with the
  * current one at /v3. Serif headings throughout: the jumping-students hero, photo-card
  * locations, the film as an inset card, Life at EPIISOD with floating photos and the
- * Wellness / Effort-less living / Comfort-led design rows, partners, the light subscribe,
+ * Wellness / Effortless living / Comfort-led design rows, partners, the light subscribe,
  * the closing statement with the gold token, and the footer with the E mark.
  */
 export default function HomePageB() {

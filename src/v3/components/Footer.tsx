@@ -4,12 +4,18 @@ import Icon from './Icon';
 import type { IconName } from './Icon';
 import './Footer.css';
 
-type Link = { label: string; href?: string; soon?: boolean };
+/** bHref: where it goes from version B (the E-mark footer), where that has its own page */
+type Link = { label: string; href?: string; bHref?: string; soon?: boolean };
 
 const COLUMNS: { title: string; links: Link[] }[] = [
   {
     title: 'Life @ epiisod',
-    links: [{ label: 'Why EPIISOD', href: '/v3/why-epiisod' }, { label: 'Blogs' }, { label: 'About Us' }, { label: 'Promotions' }],
+    links: [
+      { label: 'Why EPIISOD', href: '/v3/why-epiisod', bHref: '/v3/home-b/why-epiisod' },
+      { label: 'Blogs' },
+      { label: 'About Us', bHref: '/v3/home-b/about' },
+      { label: 'Promotions' },
+    ],
   },
   {
     title: 'Locations',
@@ -58,7 +64,12 @@ export default function Footer({ variant = 'wordmark' }: { variant?: 'wordmark' 
           </div>
         ) : (
           <div className="v3-footer__brand">
-            <a href="/v3" className="v3-footer__logo" aria-label="EPIISOD home" style={{ '--logo': `url("${logo}")` } as React.CSSProperties} />
+            <a
+              href="/v3"
+              className="v3-footer__logo"
+              aria-label="EPIISOD home"
+              style={{ '--logo': `url("${logo}")` } as React.CSSProperties}
+            />
             <p className="type-statement v3-footer__statement">
               Elevated Living for <em>Every Chapter</em>
             </p>
@@ -70,23 +81,26 @@ export default function Footer({ variant = 'wordmark' }: { variant?: 'wordmark' 
             <div key={col.title} className="v3-footer__col">
               <p className="type-nav v3-footer__title">{col.title}</p>
               <ul>
-                {col.links.map((link) => (
-                  <li key={link.label} className="v3-footer__item">
-                    {link.href ? (
-                      <a className="v3-footer__link" href={link.href}>
-                        {link.label}
-                      </a>
-                    ) : (
-                      <span className="v3-footer__link is-unlinked">{link.label}</span>
-                    )}
-                    {link.soon && (
-                      <span className="v3-footer__soon">
-                        <Icon name="paintBrush" size={12} />
-                        SOON!
-                      </span>
-                    )}
-                  </li>
-                ))}
+                {col.links.map((link) => {
+                  const href = variant === 'mark' ? (link.bHref ?? link.href) : link.href;
+                  return (
+                    <li key={link.label} className="v3-footer__item">
+                      {href ? (
+                        <a className="v3-footer__link" href={href}>
+                          {link.label}
+                        </a>
+                      ) : (
+                        <span className="v3-footer__link is-unlinked">{link.label}</span>
+                      )}
+                      {link.soon && (
+                        <span className="v3-footer__soon">
+                          <Icon name="paintBrush" size={12} />
+                          SOON!
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

@@ -1,0 +1,202 @@
+/* Sand; 148 above (Figma), so the comfort wall above has room to end */
+.v3-stories {
+  padding-top: 148px;
+  overflow-x: clip;
+  background: var(--surface);
+}
+
+.v3-stories__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+/* Each item is placed by its distance from the open one in the middle: the open card is
+   --fw wide, the photos --sw, all --gap apart */
+.v3-stories__stage {
+  --fw: 588px;
+  --fh: 300px;
+  --sw: 164px;
+  --sh: 250px;
+  --gap: 24px;
+  --photo: 282px;
+  /* The open photo's width inside the border */
+  --pw: calc(var(--photo) - 4px);
+  position: relative;
+  height: var(--fh);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.v3-stories__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.v3-stories__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-stories__item {
+  --x: calc(var(--s) * (var(--fw) / 2 + var(--gap) + var(--sw) / 2) + (var(--n) - 1) * var(--s) * (var(--sw) + var(--gap)));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--sw);
+  height: var(--sh);
+  overflow: hidden;
+  border: 4px solid var(--on-brand);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  cursor: pointer;
+  transform: translate(calc(-50% + var(--x)), -50%);
+  /* One smooth glide that settles gently (no slow start, no snap at the end) */
+  --glide: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition:
+    transform var(--glide),
+    width var(--glide),
+    height var(--glide);
+}
+
+.v3-stories__item.is-active {
+  width: var(--fw);
+  height: var(--fh);
+  cursor: default;
+}
+
+/* Fixed widths at both ends (not a % of the card, which is itself resizing), so the
+   photo only ever grows or shrinks, never overshoots */
+.v3-stories__photo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--sw) - 8px);
+  overflow: hidden;
+  transition: width var(--glide);
+}
+
+/* A 20% tint on the closed photos */
+.v3-stories__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  transition: opacity 500ms ease;
+}
+
+/* The image keeps its open size and stays centred, so opening and closing just reveal
+   more or less of it instead of rescaling it every frame */
+.v3-stories__photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--pw);
+  height: calc(var(--fh) - 8px);
+  max-width: none;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+.v3-stories__item.is-active .v3-stories__photo {
+  width: var(--pw);
+}
+
+.v3-stories__item.is-active .v3-stories__photo::after {
+  opacity: 0;
+}
+
+/* The speech tail pointing from the name into the photo (Figma: Rectangle 4) */
+.v3-stories__tail {
+  position: absolute;
+  top: 212px;
+  left: calc(var(--photo) - 27px);
+  width: 35px;
+  height: 35px;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* Review and name: fade in once the card has opened, out at once when it closes */
+.v3-stories__body {
+  position: absolute;
+  inset: 32px var(--space-24) 44px calc(var(--photo) + var(--space-24) - 4px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(var(--fw) - var(--photo) - 2 * var(--space-24) - 4px);
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 250ms ease,
+    visibility 0s 250ms;
+}
+
+.v3-stories__item.is-active .v3-stories__tail,
+.v3-stories__item.is-active .v3-stories__body {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 500ms ease 300ms,
+    visibility 0s;
+}
+
+.v3-stories__review {
+  margin: 0;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 24px;
+}
+
+.v3-stories__body footer p {
+  margin: 0;
+}
+
+.v3-stories__name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--ink-accent);
+}
+
+.v3-stories__uni {
+  color: var(--ink-muted);
+}
+
+/* Phones: a narrower open card with a narrower photo, smaller photos either side */
+@media (max-width: 767px) {
+  .v3-stories {
+    padding-top: 96px;
+  }
+
+  .v3-stories__stage {
+    --fw: min(342px, calc(100vw - 2 * var(--page-margin)));
+    --fh: 340px;
+    --sw: 120px;
+    --sh: 190px;
+    --gap: 16px;
+    --photo: calc(var(--fw) * 0.4);
+    --pw: var(--photo);
+  }
+
+  .v3-stories__tail {
+    display: none;
+  }
+
+  .v3-stories__body {
+    inset: var(--space-16) var(--space-16) var(--space-16) calc(var(--photo) + var(--space-16));
+    width: auto;
+  }
+
+  .v3-stories__review {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-stories__item,
+  .v3-stories__photo {
+    transition: none;
+  }
+}

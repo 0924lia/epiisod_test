@@ -1,0 +1,75 @@
+.v3-wellness {
+  overflow-x: clip;
+  background: var(--surface-raised);
+}
+
+.v3-wellness__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+/* Each card is placed by its distance from the current one (--d), which sits at the
+   page's left edge; the row runs on past both sides of the screen */
+.v3-wellness__stage {
+  --card: 384px;
+  --gap: 24px;
+  position: relative;
+  height: var(--card);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.v3-wellness__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.v3-wellness__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* (scoped to the stage so it beats .v3-photo-card's position) */
+.v3-wellness__stage .v3-wellness__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card);
+  height: var(--card);
+  transform: translateX(calc(var(--d) * (var(--card) + var(--gap))));
+  transition: transform 800ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.v3-wellness__title {
+  font-size: var(--h3-font-size);
+  line-height: var(--h3-line-height);
+}
+
+@media (max-width: 1023px) {
+  .v3-wellness__stage {
+    --card: 300px;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-wellness__page {
+    gap: var(--space-48);
+  }
+
+  .v3-wellness__stage {
+    --card: 260px;
+    --gap: 16px;
+  }
+
+  /* The current card sits in the middle of the screen, its neighbours peeking either side */
+  .v3-wellness__stage .v3-wellness__card {
+    left: calc(50% - var(--card) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-wellness__card {
+    transition: none;
+  }
+}

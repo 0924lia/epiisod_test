@@ -16,10 +16,10 @@
    section above; the spacer is the scroll the intro is held for while they do */
 .v3-show--zoom {
   overflow: clip;
-  /* The held view is the whole screen (at least 760 tall, so the cards fit), with the
-     photos' 700-tall arrangement kept at its centre (--o) */
-  --intro-h: max(760px, 100vh);
-  --intro-h: max(760px, 100svh);
+  /* The held view is the whole screen, with the photos' 700-tall arrangement kept at its
+     centre (--o) */
+  --intro-h: max(600px, 100vh);
+  --intro-h: max(600px, 100svh);
   --o: calc((var(--intro-h) - 700px) / 2);
 }
 
@@ -71,10 +71,6 @@
   .v3-show.v3-show--zoom {
     --intro-h: 100svh;
   }
-
-  .v3-show__arrive .v3-show__mini {
-    margin-bottom: var(--space-48);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,10 +88,10 @@
   padding-bottom: var(--section-padding);
 }
 
-/* The rows' heading: eyebrow + serif h2, 96 above the rows */
+/* The cards' heading: eyebrow + serif h2, 32 above the cards */
 .v3-show__mini {
   max-width: calc(100% - 2 * var(--page-margin));
-  margin: 0 auto var(--space-96);
+  margin: 0 auto var(--space-32);
 }
 
 /* Reduced motion: no pinning, so the rows simply follow the intro */
@@ -248,7 +244,7 @@
   transform: rotate(-14.93deg);
 }
 
-/* ---------- Wellness / Effort-less living / Comfort-led design cards (180:948) ---------- */
+/* ---------- Wellness / Effortless living / Comfort-led design cards (180:948) ---------- */
 /* The cards and partners keep the page margins on smaller screens */
 .v3-show__cards,
 .v3-show__partners {

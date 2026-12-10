@@ -1,0 +1,49 @@
+.v3-story-card {
+  background: var(--surface);
+}
+
+/* Figma: 1200 × 426, card radius, the photo under two 40% black tints */
+.v3-story-card__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 426px;
+  padding: var(--space-48) var(--space-24);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.v3-story-card__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.64);
+}
+
+/* Figma's crop: 158% of the card's height, the lower part showing */
+.v3-story-card__photo {
+  position: absolute;
+  top: -51.21%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 158.45%;
+  object-fit: cover;
+}
+
+.v3-story-card__card .section-heading {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .v3-story-card__card {
+    min-height: 400px;
+  }
+
+  .v3-story-card__photo {
+    top: -10%;
+    height: 120%;
+  }
+}
