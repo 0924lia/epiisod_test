@@ -10,16 +10,25 @@ import LoginModal from "./LoginModal";
 import "./Nav.css";
 
 type MenuKey = "life" | "location" | "contact";
-type PageLink = { title: string; text: string; href?: string };
+/** bHref: where it goes on version B (/v3/home-b), which has its own pages */
+type PageLink = { title: string; text: string; href?: string; bHref?: string };
+
+/** Version B's pages live under /v3/home-b; the nav links to that version's own pages */
+const isVersionB = () => window.location.pathname.startsWith("/v3/home-b");
 
 const LIFE: PageLink[] = [
   {
     title: "Why EPIISOD",
     text: "Design-led homes where your story find its place.",
     href: "/v3/why-epiisod",
+    bHref: "/v3/home-b/why-epiisod",
   },
   { title: "Blogs", text: "Stories, guides and tips for city living." },
-  { title: "About us", text: "Who we are and what we believe in." },
+  {
+    title: "About us",
+    text: "Who we are and what we believe in.",
+    bHref: "/v3/home-b/about",
+  },
   {
     title: "Promotions",
     text: "Limited-time deals giving more value for your stay.",
@@ -78,7 +87,8 @@ export function SoonPill() {
 }
 
 /** Figma: Navigation Link (title + one-line description; Hover: white card). Pages not designed yet aren't linked. */
-function NavLink({ title, text, href }: PageLink) {
+function NavLink({ title, text, href: aHref, bHref }: PageLink) {
+  const href = isVersionB() ? (bHref ?? aHref) : aHref;
   const content = (
     <>
       <span className="v3-menu__title">{title}</span>
@@ -407,7 +417,7 @@ export default function Nav({
             </ul>
 
             <a
-              href="/v3"
+              href={isVersionB() ? "/v3/home-b" : "/v3"}
               className="v3-nav__logo"
               aria-label="EPIISOD home"
               onMouseEnter={() => setOpen(null)}

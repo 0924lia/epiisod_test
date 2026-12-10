@@ -113,7 +113,7 @@ export default function FooterLogo() {
 
   return (
     <div ref={bandRef} className="v3-flogo">
-      <a href="/v3" className="v3-flogo__link" aria-label="EPIISOD home">
+      <a href="/v3/home-b" className="v3-flogo__link" aria-label="EPIISOD home">
         {/* Animated: the emblem's lobes (live paths) and the wordmark's letters */}
         <span className="v3-flogo__wordmark" aria-hidden>
           {WORDMARK.map((part, i) => (
