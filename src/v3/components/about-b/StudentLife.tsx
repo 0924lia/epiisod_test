@@ -9,15 +9,15 @@ import PillarHeading from '../why-b/PillarHeading';
 import './StudentLife.css';
 
 const CARDS = [
-  { title: 'Location', image: location },
-  { title: 'Wellness', image: wellness },
-  { title: 'People', image: people },
-  { title: 'Design', image: design },
+  { eyebrow: 'Location', lead: 'Where', rest: 'you’ll be', image: location },
+  { eyebrow: 'Wellness', lead: 'How', rest: 'you’ll feel', image: wellness },
+  { eyebrow: 'People', lead: 'Who', rest: 'you’ll meet', image: people },
+  { eyebrow: 'Design', lead: 'How', rest: 'you’ll live', image: design },
 ];
 
 /**
- * Figma: About (version B), Our story (222:12400). "Built around student life." and its
- * description, over four photo cards (Location, Wellness, People, Design) with every
+ * Figma: About (version B), Our story (225:13064). "Built around student life" and its
+ * description, over four photo cards (an eyebrow, then "Where you'll be" and so on) with every
  * second card set 64 lower. The cards rise in one after another as they scroll into view.
  */
 export default function StudentLife() {
@@ -47,7 +47,7 @@ export default function StudentLife() {
           eyebrow="Our story"
           headline={
             <>
-              Built around <em>student life.</em>
+              Built around <em>student life</em>
             </>
           }
           description="EPIISOD began with one question: what does a student actually need from a home? Where we build, how we design and who we bring together all come back to the answer."
@@ -55,9 +55,16 @@ export default function StudentLife() {
 
         <ul className="v3-student-life__grid">
           {CARDS.map((c) => (
-            <li key={c.title} className="v3-photo-card v3-student-life__card">
+            <li key={c.eyebrow} className="v3-photo-card v3-student-life__card">
               <FillImg src={c.image} />
-              <h3 className="v3-photo-card__title v3-student-life__title">{c.title}</h3>
+              <div className="v3-student-life__text">
+                <p className="type-eyebrow">{c.eyebrow}</p>
+                <h3 className="v3-student-life__title">
+                  {c.lead}
+                  <br />
+                  {c.rest}
+                </h3>
+              </div>
             </li>
           ))}
         </ul>
