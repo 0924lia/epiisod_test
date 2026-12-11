@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import Dropdown from '../Dropdown';
 import Icon from '../Icon';
 import SectionHeading from '../SectionHeading';
 import RoomCard from './RoomCard';
@@ -47,20 +48,14 @@ function Field({
   options: { value: string; label: string }[];
   onChange: (v: string) => void;
 }) {
+  const id = useId();
   return (
-    <label className="v3-field">
-      <span className="type-eyebrow v3-field__label">{label}</span>
-      <span className="v3-field__control">
-        <select value={value} onChange={(e) => onChange(e.target.value)}>
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <Icon name="caretDown" />
+    <div className="v3-field">
+      <span className="type-eyebrow v3-field__label" id={id}>
+        {label}
       </span>
-    </label>
+      <Dropdown className="v3-field__control" labelledBy={id} value={value} options={options} onChange={onChange} />
+    </div>
   );
 }
 

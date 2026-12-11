@@ -48,12 +48,12 @@
 }
 
 /* Figma: Search field, Surface=Solid (sand field, hairline) */
-.v3-select--solid select {
+.v3-select--solid .v3-dd__button {
   border-color: var(--hairline);
   background: var(--surface);
 }
 
-.v3-select--solid select:hover {
+.v3-select--solid .v3-dd__button:hover {
   background: var(--surface-raised);
 }
 

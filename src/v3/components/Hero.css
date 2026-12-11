@@ -72,24 +72,24 @@
 }
 
 /* Figma: Search field, Surface=Glass dark */
-.v3-search .v3-select select {
+.v3-search .v3-select .v3-dd__button {
   border-color: var(--border-glass-dark);
   background: var(--surface-glass-dark-field);
   color: var(--on-brand);
 }
 
-.v3-search .v3-select select:hover {
+.v3-search .v3-select .v3-dd__button:hover {
   background: rgba(0, 0, 0, 0.4);
+}
+
+/* Open on the dark glass: a white edge (the green would disappear into it) */
+.v3-search .v3-select.is-open .v3-dd__button {
+  border-color: var(--on-brand);
 }
 
 /* FIND A ROOM: Primary green with the glass-dark edge, so it sits in the panel */
 .v3-search__submit {
   border-color: var(--border-glass-dark);
-}
-
-/* The native option list opens on a light ground: keep its text readable */
-.v3-search .v3-select option {
-  color: var(--ink);
 }
 
 .v3-search__field {
@@ -100,13 +100,7 @@
   min-width: 0;
 }
 
-.v3-select {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.v3-select select {
+.v3-select .v3-dd__button {
   width: 100%;
   height: 40px;
   padding: 0 36px 0 var(--space-16);
@@ -120,11 +114,15 @@
   cursor: pointer;
 }
 
-.v3-select select:hover {
+.v3-select .v3-dd__button:hover {
   background: var(--surface-raised);
 }
 
-.v3-select .icon {
+.v3-select.is-open .v3-dd__button {
+  border-color: var(--ink-brand);
+}
+
+.v3-select .v3-dd__chevron {
   position: absolute;
   right: var(--space-12);
   pointer-events: none;

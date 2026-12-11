@@ -45,6 +45,7 @@ const CONTACT: PageLink[] = [
   {
     title: "Contact us",
     text: "Questions about rooms or tours? Get in touch.",
+    bHref: "/v3/home-b/contact",
   },
   { title: "FAQs", text: "Quick answers on leases, pricing and moving in." },
 ];

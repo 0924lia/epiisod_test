@@ -93,7 +93,7 @@ const citiesOf = (c: Country) => [...new Set(c.properties.map((p) => p.city))];
  * a plain label over the city tags (ALL in
  * mahogany); white cards (Card, Style=Contained, Image=Square) with the city, the name in
  * serif italic and VIEW PROPERTY →, or, for those not open yet, a dimmed photo with a
- * COMING SOON tag and COMING SOON in grey.
+ * COMING SOON tag and MORE DETAILS COMING SOON in grey.
  */
 export default function Locations({ variant = 'plain' }: { variant?: 'plain' | 'contained' }) {
   const contained = variant === 'contained';
@@ -278,7 +278,7 @@ export default function Locations({ variant = 'plain' }: { variant?: 'plain' | '
                       <h4 className="type-h4 type-serif v3-loc__card-name">{p.name}</h4>
                     </div>
                     {p.soon ? (
-                      <span className="v3-loc__card-soon">Coming soon</span>
+                      <span className="v3-loc__card-soon">More details coming soon</span>
                     ) : p.href ? (
                       <a className="v3-loc__card-link" href={p.href}>
                         View property

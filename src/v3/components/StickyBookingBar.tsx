@@ -1,3 +1,4 @@
+import Dropdown from './Dropdown';
 import Icon from './Icon';
 import { SEARCH_FIELDS } from './searchFields';
 import type { SearchValues } from './searchFields';
@@ -24,20 +25,16 @@ export default function StickyBookingBar({ visible, search, onSearchChange }: Pr
         <p className="v3-booking__message">Find your room</p>
         <div className="v3-booking__fields">
           {SEARCH_FIELDS.map((field) => (
-            <label key={field.key} className={`v3-select v3-select--solid${TABLET_KEYS.includes(field.key) ? '' : ' v3-booking__desktop-only'}`}>
-              <span className="visually-hidden">{field.label}</span>
-              <select
-                value={search[field.key]}
-                tabIndex={visible ? 0 : -1}
-                onChange={(e) => onSearchChange({ ...search, [field.key]: e.target.value })}
-              >
-                <option value="">{field.all}</option>
-                {field.options.map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
-              <Icon name="caretDown" />
-            </label>
+            <Dropdown
+              key={field.key}
+              className={`v3-select v3-select--solid${TABLET_KEYS.includes(field.key) ? '' : ' v3-booking__desktop-only'}`}
+              placement="up"
+              label={field.label}
+              tabIndex={visible ? 0 : -1}
+              value={search[field.key]}
+              options={[{ value: '', label: field.all }, ...field.options]}
+              onChange={(v) => onSearchChange({ ...search, [field.key]: v })}
+            />
           ))}
         </div>
         {/* Search results aren't designed yet; does nothing for now */}

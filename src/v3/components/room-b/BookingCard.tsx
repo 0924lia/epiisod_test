@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Dropdown from '../Dropdown';
 import Icon, { type IconName } from '../Icon';
 import { PROPERTY, type Room } from '../property/propertyData';
 import DateField from './DateField';
@@ -38,24 +39,18 @@ function Select({
       </label>
       <div className="v3-bookfield__field">
         <Icon name={icon} size={16} />
-        <select
+        <Dropdown
           id={id}
+          className="v3-bookfield__dd"
+          chevronClassName="v3-bookfield__chevron"
+          chevronSize={16}
+          placeholder={placeholder}
           value={value}
-          required
-          aria-invalid={error || undefined}
-          aria-describedby={helper || error ? `${id}-helper` : undefined}
-          onChange={(e) => onChange(e.target.value)}
-        >
-          <option value="" disabled>
-            {placeholder}
-          </option>
-          {options.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
-        <Icon name="caretDown" size={16} className="v3-bookfield__chevron" />
+          options={options}
+          onChange={onChange}
+          describedBy={helper || error ? `${id}-helper` : undefined}
+          invalid={error}
+        />
       </div>
       {(helper || error) && (
         <p className="v3-bookfield__helper" id={`${id}-helper`}>

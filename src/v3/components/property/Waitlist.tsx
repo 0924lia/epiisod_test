@@ -1,5 +1,6 @@
 import lounge from '../../assets/property/waitlist.jpg';
-import Icon from '../Icon';
+import { useState } from 'react';
+import Dropdown from '../Dropdown';
 import SignUpForm from '../SignUpForm';
 import { PROPERTY, ROOMS } from './propertyData';
 import '../Subscribe.css';
@@ -15,6 +16,7 @@ import { useVersionB } from './variant';
  */
 export default function Waitlist() {
   const b = useVersionB();
+  const [room, setRoom] = useState('');
   return (
     <section id="waitlist" className="v3-subscribe v3-waitlist v3-section" aria-labelledby="v3-waitlist-title">
       <div className="v3-subscribe__bg" aria-hidden>
@@ -52,22 +54,16 @@ export default function Waitlist() {
             autoComplete="email"
             required
           />
-          <label className="visually-hidden" htmlFor="v3-wait-room">
-            Preferred room
-          </label>
-          <span className="v3-waitlist__select">
-            <select id="v3-wait-room" className="v3-input" name="room" defaultValue="">
-              <option value="" disabled>
-                Preferred room
-              </option>
-              {ROOMS.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-            <Icon name="caretDown" size={20} />
-          </span>
+          <Dropdown
+            className="v3-waitlist__select"
+            buttonClassName="v3-input"
+            name="room"
+            label="Preferred room"
+            placeholder="Preferred room"
+            value={room}
+            options={ROOMS.map((r) => ({ value: r.id, label: r.name }))}
+            onChange={setRoom}
+          />
           <button type="submit" className="btn btn--primary v3-subscribe__submit">
             Submit
           </button>

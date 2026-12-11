@@ -27,7 +27,7 @@ const COLUMNS: { title: string; links: Link[] }[] = [
       { label: 'Stirling', soon: true },
     ],
   },
-  { title: 'Contact', links: [{ label: 'Contact Us' }, { label: 'FAQs' }] },
+  { title: 'Contact', links: [{ label: 'Contact Us', bHref: '/v3/home-b/contact' }, { label: 'FAQs' }] },
   {
     title: 'Policies & Support',
     links: [
@@ -149,7 +149,7 @@ function SimpleFooter() {
           </ul>
         </nav>
         <p className="v3-footer__link v3-footer__help">
-          Need help? <span className="v3-footer__contact is-unlinked">Contact us</span>.
+          Need help? <a className="v3-footer__contact" href="/v3/home-b/contact">Contact us</a>.
         </p>
       </div>
     </footer>

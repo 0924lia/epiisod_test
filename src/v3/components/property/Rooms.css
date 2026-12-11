@@ -34,13 +34,7 @@
   color: var(--ink-muted);
 }
 
-.v3-field__control {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.v3-field__control select {
+.v3-field__control .v3-dd__button {
   width: 100%;
   height: 40px;
   padding: 0 40px 0 var(--space-16);
@@ -53,16 +47,20 @@
   cursor: pointer;
 }
 
-.v3-field__control select:hover {
+.v3-field__control .v3-dd__button:hover {
   border-color: var(--border-strong);
 }
 
-.v3-field__control select:focus-visible {
+.v3-field__control .v3-dd__button:focus-visible {
   outline: none;
   border: 2px solid var(--ink-brand);
 }
 
-.v3-field__control .icon {
+.v3-field__control.is-open .v3-dd__button {
+  border-color: var(--ink-brand);
+}
+
+.v3-field__control .v3-dd__chevron {
   position: absolute;
   right: var(--space-12);
   pointer-events: none;

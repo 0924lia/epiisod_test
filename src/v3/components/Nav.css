@@ -172,7 +172,7 @@
   color: var(--ink-muted);
 }
 
-/* Figma: Menu item (Hover: Beige Linen; Selected: green + check) */
+/* Figma: Menu item (Hover: the sand surface, kept quiet; Selected: green + check) */
 .v3-dropdown__item {
   display: flex;
   align-items: center;
@@ -185,7 +185,7 @@
 }
 
 .v3-dropdown__item:hover {
-  background: var(--surface-warm);
+  background: var(--surface);
 }
 
 .v3-dropdown__item.is-selected {

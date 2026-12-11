@@ -3,7 +3,7 @@ import { gsap, useGSAP } from '../../lib/smoothScroll';
 // Figma: the hero photo is the same image as the Life @ EPIISOD reading tile
 import hero from '../assets/home/life-reading.jpg';
 import heroJump from '../assets/home-b/hero-jump.jpg';
-import Icon from './Icon';
+import Dropdown from './Dropdown';
 import { SEARCH_FIELDS } from './searchFields';
 import type { SearchValues } from './searchFields';
 import './Hero.css';
@@ -108,18 +108,18 @@ const Hero = forwardRef<HTMLElement, Props>(function Hero({ search, onSearchChan
         {/* Figma: Search bar, Surface=Glass dark; FIND A ROOM is Primary with a glass edge */}
         <form className="v3-search" id="v3-search" onSubmit={(e) => e.preventDefault()} aria-label="Find a room">
           {SEARCH_FIELDS.map((field) => (
-            <label key={field.key} className="v3-search__field">
-              <span className="type-eyebrow">{field.label}</span>
-              <span className="v3-select">
-                <select value={search[field.key]} onChange={(e) => onSearchChange({ ...search, [field.key]: e.target.value })}>
-                  <option value="">{field.all}</option>
-                  {field.options.map((o) => (
-                    <option key={o}>{o}</option>
-                  ))}
-                </select>
-                <Icon name="caretDown" />
+            <div key={field.key} className="v3-search__field">
+              <span className="type-eyebrow" id={`v3-search-${field.key}`}>
+                {field.label}
               </span>
-            </label>
+              <Dropdown
+                className="v3-select"
+                labelledBy={`v3-search-${field.key}`}
+                value={search[field.key]}
+                options={[{ value: '', label: field.all }, ...field.options]}
+                onChange={(v) => onSearchChange({ ...search, [field.key]: v })}
+              />
+            </div>
           ))}
           {/* Leads to the search results page once it's designed; does nothing yet */}
           <button type="submit" className="btn btn--sm btn--primary v3-search__submit">

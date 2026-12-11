@@ -16,29 +16,13 @@
   min-width: 0;
 }
 
-/* Preferred room: the Input with a trailing chevron */
-.v3-waitlist__select {
-  position: relative;
-  display: flex;
-  align-items: center;
+/* Preferred room: the Input with a trailing chevron; open, the green border */
+.v3-waitlist__select .v3-dd__button {
+  gap: var(--space-8);
 }
 
-.v3-waitlist__select select {
-  padding-right: 48px;
-  appearance: none;
-  cursor: pointer;
-}
-
-/* The placeholder option shows muted, like the inputs' placeholders */
-.v3-waitlist__select select:has(option[value='']:checked) {
-  color: var(--ink-muted);
-}
-
-.v3-waitlist__select .icon {
-  position: absolute;
-  right: var(--space-16);
-  color: var(--ink);
-  pointer-events: none;
+.v3-waitlist__select.is-open .v3-dd__button {
+  border-color: var(--ink-brand);
 }
 
 @media (max-width: 767px) {
