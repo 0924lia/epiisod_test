@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import logoMark from "../assets/icons/logo-mark.svg";
 import menuLife from "../assets/home/menu-life.jpg";
 import menuLocations from "../assets/home/loc-macquarie-park.jpg";
+import menuBedford from "../assets/home/loc-bedford.jpg";
 import menuContact from "../assets/home/menu-contact.jpg";
 import { setScrollLocked } from "../../lib/smoothScroll";
 import Icon from "./Icon";
@@ -81,6 +82,51 @@ const MENUS: { key: MenuKey; label: string }[] = [
   { key: "contact", label: "Contact" },
 ];
 
+/** Version B (Figma 00 Navigation, 238:24475): Location first */
+const menus = () => (isVersionB() ? [MENUS[1], MENUS[0], MENUS[2]] : MENUS);
+
+/** Version B's Location menu: the open properties as cards, then what's coming */
+const B_PLACES: { name: string; place: string; href?: string; image: string; position?: string }[] = [
+  { name: "Macquarie Park", place: "Sydney, AU", href: "/v3/home-b/locations/macquarie-park", image: menuLocations },
+  { name: "Bedford", place: "Melbourne, AU", image: menuBedford, position: "center 27%" },
+];
+const B_SOON = ["MacKenzie, Melbourne", "Fairway, Perth", "Stirling, Perth"];
+
+/**
+ * Figma: Location mega menu (238:23257). MACQUARIE PARK and BEDFORD, each with its city
+ * (a white card on hover), side by side over "COMING SOON: …".
+ */
+function LocationCards({ onPoint }: { onPoint?: (i: number) => void }) {
+  return (
+    <div className="v3-menu__locations is-cards">
+      {/* Pointing at a property shows its photo; leaving them goes back to the first */}
+      <div className="v3-menu__places" onMouseLeave={() => onPoint?.(0)}>
+        {B_PLACES.map((p, i) => {
+          const point = { onMouseEnter: () => onPoint?.(i), onFocus: () => onPoint?.(i) };
+          const content = (
+            <>
+              <span className="v3-menu__title">{p.name}</span>
+              <span className="type-eyebrow v3-menu__place-city">{p.place}</span>
+            </>
+          );
+          return p.href ? (
+            <a key={p.name} className="v3-menu__link v3-menu__place" href={p.href} {...point}>
+              {content}
+            </a>
+          ) : (
+            <span key={p.name} className="v3-menu__link v3-menu__place is-unlinked" {...point}>
+              {content}
+            </span>
+          );
+        })}
+      </div>
+      <p className="type-eyebrow v3-menu__coming">
+        <strong>Coming soon</strong>: {B_SOON.join(" | ")}
+      </p>
+    </div>
+  );
+}
+
 /** Figma: Pill, Accent, Size XS ("SOON!") */
 export function SoonPill() {
   return (
@@ -111,7 +157,9 @@ function NavLink({ title, text, href: aHref, bHref }: PageLink) {
 
 function MegaMenu({ menu }: { menu: MenuKey }) {
   const [country, setCountry] = useState(0);
-  const image = IMAGES[menu];
+  const [place, setPlace] = useState(0);
+  const cards = menu === "location" && isVersionB();
+  const image = cards ? B_PLACES[place].image : IMAGES[menu];
 
   return (
     <div
@@ -136,13 +184,21 @@ function MegaMenu({ menu }: { menu: MenuKey }) {
           </div>
         )}
 
-        {menu === "location" && (
-          <div className="v3-menu__locations">
-            <LocationLinks country={country} setCountry={setCountry} />
-          </div>
-        )}
+        {menu === "location" &&
+          (isVersionB() ? (
+            <LocationCards onPoint={setPlace} />
+          ) : (
+            <div className="v3-menu__locations">
+              <LocationLinks country={country} setCountry={setCountry} />
+            </div>
+          ))}
 
-        <img className="v3-menu__image" src={image} alt="" />
+        <img
+          className="v3-menu__image"
+          src={image}
+          alt=""
+          style={cards && B_PLACES[place].position ? { objectPosition: B_PLACES[place].position } : undefined}
+        />
       </div>
     </div>
   );
@@ -219,7 +275,7 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="v3-panel v3-paper" id="v3-menu-panel">
-      {MENUS.map((m) => {
+      {menus().map((m) => {
         const open = section === m.key;
         return (
           <div
@@ -241,9 +297,12 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
                   LIFE.map((l) => <NavLink key={l.title} {...l} />)}
                 {m.key === "contact" &&
                   CONTACT.map((l) => <NavLink key={l.title} {...l} />)}
-                {m.key === "location" && (
-                  <LocationLinks country={country} setCountry={setCountry} />
-                )}
+                {m.key === "location" &&
+                  (isVersionB() ? (
+                    <LocationCards />
+                  ) : (
+                    <LocationLinks country={country} setCountry={setCountry} />
+                  ))}
                 <img className="v3-panel__image" src={IMAGES[m.key]} alt="" />
               </div>
             )}
@@ -405,7 +464,7 @@ export default function Nav({
         <div className="v3-nav__bar">
           <nav className="v3-nav__inner" aria-label="Main">
             <ul className="v3-nav__links">
-              {MENUS.map((m) => (
+              {menus().map((m) => (
                 <li key={m.key} onMouseEnter={() => setOpen(m.key)}>
                   <button
                     type="button"

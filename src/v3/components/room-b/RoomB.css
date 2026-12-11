@@ -734,6 +734,144 @@ button.v3-subnav__item {
   color: var(--ink-error);
 }
 
+/* Check-in: the field opens a month calendar under it */
+.v3-datefield__button {
+  width: 100%;
+  height: 100%;
+  padding: 0 36px 0 40px;
+  overflow: hidden;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.v3-datefield__button:focus {
+  outline: none;
+}
+
+.v3-datefield.is-open .v3-bookfield__field {
+  border-color: var(--surface-brand);
+}
+
+.v3-datefield.is-open .v3-bookfield__chevron {
+  transform: rotate(180deg);
+}
+
+.v3-datefield__calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16) var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-datefield__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.v3-datefield__month {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+}
+
+.v3-datefield__nav {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.v3-datefield__nav:hover:not(:disabled) {
+  background: var(--surface-warm);
+}
+
+.v3-datefield__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.v3-datefield__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v3-datefield__row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.v3-datefield__weekday {
+  padding: var(--space-4) 0;
+  color: var(--ink-muted);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  text-align: center;
+}
+
+.v3-datefield__day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--body-sm-font-size);
+  cursor: pointer;
+}
+
+.v3-datefield__day:hover:not(:disabled):not(.is-selected) {
+  background: var(--surface-warm);
+}
+
+.v3-datefield__day:focus-visible {
+  outline: 2px solid var(--surface-brand);
+  outline-offset: -2px;
+}
+
+.v3-datefield__day.is-today {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v3-datefield__day.is-selected {
+  background: var(--surface-brand);
+  color: var(--on-brand);
+  font-weight: 700;
+}
+
+.v3-datefield__day:disabled {
+  color: var(--ink-disabled);
+  opacity: 0.5;
+  cursor: default;
+}
+
 /* The offers: EXCLUSIVE OFFER and the count, then each offer (the lead one outlined in lemon) */
 .v3-book__offer {
   display: flex;

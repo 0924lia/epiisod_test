@@ -144,7 +144,6 @@ export const SHORT_STAY = 'Short stay (12+ weeks)';
 /** Short stays are only offered on the Signature and Aspect Studios */
 export const SHORT_STAY_ROOMS = ['signature', 'aspect'];
 export const termsFor = (room: Room) => (SHORT_STAY_ROOMS.includes(room.id) ? [...LEASES, SHORT_STAY] : LEASES);
-export const CHECK_INS = ['Jan 3, 2027', 'Feb 14, 2027', 'Mar 7, 2027', 'Jul 4, 2027'];
 
 /** An offer as the booking panel shows it: a line under its title, and the points in its details */
 export type RoomOffer = Offer & { summary: string; points: string[] };

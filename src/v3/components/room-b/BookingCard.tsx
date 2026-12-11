@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon, { type IconName } from '../Icon';
 import { PROPERTY, type Room } from '../property/propertyData';
+import DateField from './DateField';
 import RoomModal from './RoomModal';
-import { CHECK_INS, offersFor, termsFor, viewsOf, type RoomOffer, type ViewId } from './roomDetails';
+import { offersFor, termsFor, viewsOf, type RoomOffer, type ViewId } from './roomDetails';
 
-const money = (n: number) => `${PROPERTY.currency} ${Math.round(n).toLocaleString('en-AU')}`;
+/** Whole dollars, written XXX.00 as on the room cards */
+const money = (n: number) => `${PROPERTY.currency} ${Math.round(n).toLocaleString('en-AU', { minimumFractionDigits: 2 })}`;
 
 /** Figma: Select (Design System 32:10), size S with a leading icon; a native select underneath */
 function Select({
@@ -138,12 +140,10 @@ export default function BookingCard({ room }: { room: Room }) {
               onChange={setTerm}
               error={tried && missing.term}
             />
-            <Select
+            <DateField
               id="room-checkin"
               label="Check-in date"
-              icon="calendar"
               placeholder="Choose your check-in date"
-              options={CHECK_INS}
               value={checkIn}
               onChange={setCheckIn}
               error={tried && missing.checkIn}

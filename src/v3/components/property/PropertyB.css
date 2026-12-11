@@ -223,3 +223,65 @@
 .v3-propertyb .v3-room--list .v3-room__promo.is-direct-debit {
   align-self: flex-end;
 }
+
+/* ---------- Find your space (Figma 230:19169) ---------- */
+/* The search: price range and term only (room type is the chips), Reset over FIND A ROOM */
+.v3-propertyb .v3-rooms__form {
+  flex: 0 1 790px;
+}
+
+/* Room type: ROOM TYPE then the chips, in a sand box with a hairline (16 in, 8 on the right) */
+.v3-propertyb .v3-rooms__quick {
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.v3-propertyb .v3-rooms__quick-label {
+  margin-right: 14px;
+  color: var(--ink);
+  font-size: var(--eyebrow-font-size);
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.v3-propertyb .v3-rooms__chip:not(.is-active) {
+  border-color: var(--hairline);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.v3-propertyb .v3-rooms__chip:not(.is-active):hover {
+  border-color: var(--border-strong);
+}
+
+/* The cards 24 under the controls */
+.v3-propertyb .v3-rooms__list {
+  margin-top: var(--space-24);
+}
+
+/* The chips 28 tall with their border, as in Figma */
+.v3-propertyb .v3-rooms__quick .v3-rooms__chip {
+  padding-block: 3px;
+}
+
+/* Reset: Text/nav, green */
+.v3-propertyb .v3-rooms__reset {
+  color: var(--ink-brand);
+  font-size: var(--nav-font-size);
+  line-height: var(--nav-line-height);
+  letter-spacing: var(--nav-letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Grid / List and Sort: the same sand box and hairline as the room type (Figma 230:19185, 230:19190) */
+.v3-propertyb .v3-rooms__view-controls .v3-segment {
+  border-color: var(--hairline);
+  background: var(--surface);
+}

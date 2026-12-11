@@ -130,12 +130,15 @@ export default function Rooms() {
               setFilters(draft);
             }}
           >
-            <Field
-              label="Room types"
-              value={draft.type}
-              options={TYPE_OPTIONS}
-              onChange={(v) => setDraft({ ...draft, type: v as Filters['type'] })}
-            />
+            {/* Version B: room type is chosen with the chips below instead */}
+            {!b && (
+              <Field
+                label="Room types"
+                value={draft.type}
+                options={TYPE_OPTIONS}
+                onChange={(v) => setDraft({ ...draft, type: v as Filters['type'] })}
+              />
+            )}
             <Field
               label="Price range"
               value={draft.price}
@@ -242,6 +245,12 @@ export default function Rooms() {
           </div>
 
           <div className="v3-rooms__quick" role="group" aria-label="Room type">
+            {/* Version B: labelled, in its own sand box (Figma 238:10817) */}
+            {b && (
+              <span className="v3-rooms__quick-label" aria-hidden>
+                Room type
+              </span>
+            )}
             {(['all', 'Studio', 'Shared'] as const).map((t) => (
               <button
                 key={t}
