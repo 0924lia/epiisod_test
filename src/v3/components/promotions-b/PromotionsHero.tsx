@@ -1,7 +1,7 @@
 import hero from '../../assets/promotions-b/hero.jpg';
 import Icon from '../Icon';
 import FillImg from '../why-b/FillImg';
-import { KIND, featuredOffer } from './offerData';
+import { KIND, featuredOffer, offerHref } from './offerData';
 import './Promotions.css';
 
 /**
@@ -46,7 +46,9 @@ export default function PromotionsHero() {
               <p className="type-body-lg v3-promo-featured__description">{offer.description}</p>
             </div>
             <div className="v3-promo-featured__actions">
-              <span className="btn btn--secondary is-unlinked">Learn more</span>
+              <a className="btn btn--secondary" href={offerHref(offer)}>
+                Learn more
+              </a>
               <span className="btn btn--primary is-unlinked">Book a room</span>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import Icon from '../Icon';
 import SectionHeading from '../SectionHeading';
 import FillImg from '../why-b/FillImg';
-import { KIND, OFFERS } from './offerData';
+import { KIND, OFFERS, offerHref } from './offerData';
 import './Promotions.css';
 
 /**
@@ -27,19 +27,23 @@ export default function Offers() {
             const kind = KIND[o.kind];
             return (
               <li key={o.title} className="v3-offer">
-                <div className="v3-offer__image">
+                {/* The photo opens the offer too (LEARN MORE is the link for keyboards and screen readers) */}
+                <a className="v3-offer__image" href={offerHref(o)} tabIndex={-1} aria-hidden>
                   <FillImg src={o.image} position={o.position} />
                   <span className={`pill v3-offer__tag is-${kind.tone}`}>
                     <Icon name={kind.icon} size={16} />
                     {kind.label.toUpperCase()}
                   </span>
-                </div>
+                </a>
                 <div className="v3-offer__body">
                   <div className="v3-offer__text">
                     <h3 className="type-serif v3-offer__title">{o.title}</h3>
                     <p className="type-body v3-offer__description">{o.description}</p>
                   </div>
-                  <span className="v3-offer__more is-unlinked">Learn more</span>
+                  <a className="v3-offer__more" href={offerHref(o)}>
+                    Learn more
+                    <span className="visually-hidden">: {o.title}</span>
+                  </a>
                 </div>
               </li>
             );

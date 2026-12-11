@@ -69,6 +69,7 @@
 
 .v3-offer__image {
   position: relative;
+  display: block;
   height: 240px;
   overflow: hidden;
   border-radius: var(--radius-card);
@@ -323,5 +324,190 @@
 
   .v3-promo-featured__actions .btn {
     flex: 1 1 0;
+  }
+}
+
+/* ---------- An offer's page (Figma: epiisod-promotions-details, 238:9590) ---------- */
+/* LEARN MORE on the cards: a link now */
+a.v3-offer__more {
+  text-decoration: none;
+}
+
+a.v3-offer__more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hero: 48 above and below; the text beside the 588 × 360 photo, 64 apart */
+.v3-promodetail-hero {
+  padding-block: var(--space-48);
+}
+
+.v3-promodetail-hero__inner {
+  display: flex;
+  gap: var(--space-64);
+}
+
+.v3-promodetail-hero__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+  min-width: 0;
+}
+
+.v3-promodetail-hero .v3-breadcrumbs ol {
+  min-height: 16px;
+}
+
+.v3-promodetail-hero__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-16);
+}
+
+.v3-promodetail-hero__copy h1 {
+  max-width: 880px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.v3-promodetail-hero__copy p {
+  max-width: 640px;
+  margin: 0;
+}
+
+.v3-promodetail-hero__photo {
+  position: relative;
+  flex: none;
+  width: 588px;
+  height: 360px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+/* The details: a 792 column on white, 64 between the parts, beside the contents (as on a
+   blog post: 64 in from the column, in view as the page scrolls) */
+.v3-promodetail {
+  background: var(--surface-raised);
+}
+
+.v3-promodetail__page {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.v3-promodetail__main {
+  display: flex;
+  flex: 0 1 792px;
+  flex-direction: column;
+  gap: var(--space-64);
+  min-width: 0;
+}
+
+.v3-promodetail__aside {
+  position: sticky;
+  top: var(--space-32);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+  min-width: 0;
+  padding-left: var(--space-64);
+  transition: top 300ms var(--ease-in-out);
+}
+
+body:has(.v3-nav:not(.is-hidden)) .v3-promodetail__aside {
+  top: calc(var(--header-height) + var(--space-32));
+}
+
+.v3-promodetail__aside .v3-article__contents {
+  align-self: stretch;
+}
+
+.v3-promodetail__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-promodetail__part h2 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.v3-promodetail__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.v3-promodetail__body p {
+  margin: 0;
+}
+
+.v3-promodetail__body ul,
+.v3-promodetail__body ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding-left: var(--space-24);
+}
+
+.v3-promodetail__body ul {
+  list-style: disc;
+}
+
+.v3-promodetail__body ol {
+  list-style: decimal;
+}
+
+/* A step's own list, under its name */
+.v3-promodetail__body li ul {
+  margin-top: var(--space-8);
+  gap: var(--space-4);
+}
+
+.v3-promodetail__body strong {
+  font-weight: 700;
+}
+
+.v3-promodetail-missing {
+  margin-top: var(--header-height);
+}
+
+.v3-promodetail-missing .v3-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+@media (max-width: 1023px) {
+  .v3-promodetail-hero__inner {
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  .v3-promodetail-hero__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 588 / 360;
+  }
+
+  /* The details full width; the hero's BOOK A ROOM stands in for the contents */
+  .v3-promodetail__main {
+    flex: 1;
+    gap: var(--space-48);
+  }
+
+  .v3-promodetail__aside {
+    display: none;
   }
 }

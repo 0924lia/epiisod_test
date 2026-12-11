@@ -144,7 +144,7 @@ export const CHECK_INS = ['Jan 3, 2027', 'Feb 14, 2027', 'Mar 7, 2027', 'Jul 4, 
 /** An offer as the booking panel shows it: a line under its title, and the points in its details */
 export type RoomOffer = Offer & { summary: string; points: string[] };
 
-/** Placeholders, per offer, in the booking panel's order (Direct Debit first) */
+/** Per offer, in the booking panel's order (Direct Debit first): from the live site's offer pages */
 const ROOM_OFFERS: { title: string; summary: string; points: string[] }[] = [
   {
     title: 'Save 3% with Direct Debit',
@@ -159,25 +159,37 @@ const ROOM_OFFERS: { title: string; summary: string; points: string[] }[] = [
     title: 'Save Up to $40/week on Your Commute',
     summary: 'Transport allowance for students',
     points: [
-      'Up to $40 a week towards getting to campus',
-      'For students travelling by public transport',
-      'Ask the team about it at booking',
+      '$20 per week for commuting 10–15 km to your institution by public transport',
+      '$40 per week for commuting more than 15 km',
+      'For 48- or 52-week leases, moving in before 31 March 2027',
     ],
   },
   {
     title: 'Pay in Full, Save $500',
     summary: 'On 48- and 52-week leases',
-    points: ['$500 rebate when you pay your rent in full', 'For a 48-week or 52-week lease', 'Choose to pay in full at booking'],
+    points: [
+      '$500 rebate when you pay your rent in full',
+      'For a 48-week or 52-week lease',
+      'For a limited time, subject to room availability',
+    ],
   },
   {
     title: 'Refer a Friend - Double the Joy, $600 in Rewards!',
     summary: '$300 rent credit each',
-    points: ['$300 rent credit for you', '$300 rent credit for your friend', 'Credited once your friend moves in'],
+    points: [
+      '$300 rent credit for you and $300 for your friend',
+      'Your friend signs a 48- or 52-week lease and is new to EPIISOD',
+      'Credited once your friend moves in',
+    ],
   },
   {
     title: 'Limited Time Free Weeks Offer',
     summary: 'Up to 2 weeks free rent',
-    points: ['2 weeks free rent on a 52-week lease', '1 week free rent on a 48-, 44- or 24-week lease', 'For a limited time only'],
+    points: [
+      '2 weeks free rent on a 52-week lease',
+      '1 week free rent on a 48-, 44- or 24-week lease',
+      'Free weeks are applied at the end of the lease term',
+    ],
   },
 ];
 

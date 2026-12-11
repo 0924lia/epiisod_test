@@ -10,6 +10,7 @@ import AboutPageB from './pages/AboutPageB';
 import BlogPageB from './pages/BlogPageB';
 import BlogPostPageB from './pages/BlogPostPageB';
 import PromotionsPageB from './pages/PromotionsPageB';
+import PromoDetailPageB from './pages/PromoDetailPageB';
 import PropertyPageB from './pages/PropertyPageB';
 import RoomPageB from './pages/RoomPageB';
 
@@ -29,13 +30,15 @@ const PAGES: Record<string, () => JSX.Element> = {
 /** Version 3's pages (new brand), under /v3; any other /v3 path shows the homepage. */
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '');
-  // Blog posts: /v3/home-b/blogs/<post>; rooms: /v3/home-b/locations/macquarie-park/rooms/<room>
+  // Blog posts: /v3/home-b/blogs/<post>; offers: /v3/home-b/promotions/<offer>; rooms: /v3/home-b/locations/macquarie-park/rooms/<room>
   const Page =
     PAGES[path] ??
     (path.startsWith('/v3/home-b/blogs/')
       ? BlogPostPageB
-      : path.startsWith('/v3/home-b/locations/macquarie-park/rooms/')
-        ? RoomPageB
-        : HomePage);
+      : path.startsWith('/v3/home-b/promotions/')
+        ? PromoDetailPageB
+        : path.startsWith('/v3/home-b/locations/macquarie-park/rooms/')
+          ? RoomPageB
+          : HomePage);
   return <Page />;
 }

@@ -88,3 +88,17 @@ export function featuredOffer(): Offer | undefined {
   if (pick === 'off' || pick === 'none') return undefined;
   return OFFERS[Number(pick) - 1] ?? FEATURED_OFFER;
 }
+
+/** An offer's address: its title, lower case, with hyphens */
+export function offerSlug(offer: Offer) {
+  return offer.title
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/\$/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export const offerHref = (offer: Offer) => `/v3/home-b/promotions/${offerSlug(offer)}`;
+
+export const findOffer = (slug: string) => OFFERS.find((o) => offerSlug(o) === slug);
