@@ -108,8 +108,7 @@ export const ROOMS: Room[] = [
     tag: OFFER,
     options: 'Garden / Urban / Pool / City',
     size: '11.8 sqm',
-    description:
-      'Five private ensuite bedrooms around a generous kitchen and living hall, made for sharing meals and meeting people.',
+    description: 'Five private ensuite bedrooms around a generous kitchen and living hall, made for sharing meals and meeting people.',
     features: ['Five ensuite bedrooms', 'Shared living hall', 'Floor-to-ceiling windows', 'Study desk'],
     available: true,
   },
@@ -123,8 +122,7 @@ export const ROOMS: Room[] = [
     price: 740,
     options: 'Garden / Urban / Pool / City',
     size: '15.8 sqm',
-    description:
-      'Our most sought-after room: a well-planned private studio with refined finishes, ample storage and a large window.',
+    description: 'Our most sought-after room: a well-planned private studio with refined finishes, ample storage and a large window.',
     features: ['Solid timber finishes', 'Under-bed storage', 'Large window', 'Study desk'],
     available: true,
   },
@@ -137,8 +135,7 @@ export const ROOMS: Room[] = [
     floorPlan: planSignatureFlex,
     price: 742,
     size: '15.5 sqm',
-    description:
-      'A take on the Signature Studio with a more traditional square layout, leaving you room to style it your own way.',
+    description: 'A take on the Signature Studio with a more traditional square layout, leaving you room to style it your own way.',
     features: ['Square layout', 'Flexible space', 'Large window', 'Study desk'],
     available: true,
   },
@@ -152,8 +149,7 @@ export const ROOMS: Room[] = [
     price: 745,
     options: 'Garden / Urban / Pool / City',
     size: '18.0 sqm',
-    description:
-      'On the corners of each floor, with natural light on two sides, cross-ventilation and a little more space.',
+    description: 'On the corners of each floor, with natural light on two sides, cross-ventilation and a little more space.',
     features: ['Corner position', 'Cross-ventilation', 'Under-bed storage', 'Study desk'],
     available: true,
   },
@@ -167,8 +163,7 @@ export const ROOMS: Room[] = [
     price: 857,
     options: 'Garden / Pool',
     size: '20.5 sqm',
-    description:
-      'Modern and inclusive, with generous circulation space and an accessible ensuite: a personal retreat to settle into.',
+    description: 'Modern and inclusive, with generous circulation space and an accessible ensuite: a personal retreat to settle into.',
     features: ['Inclusive design', 'Accessible ensuite', 'Large window', 'Study desk'],
     available: true,
   },
@@ -181,8 +176,7 @@ export const ROOMS: Room[] = [
     floorPlan: planPremier,
     price: 893,
     size: '31.1 sqm',
-    description:
-      'Our most expansive layout, with bespoke furnishings, exceptional finishes and a larger bathroom with accessibility aids.',
+    description: 'Our most expansive layout, with bespoke furnishings, exceptional finishes and a larger bathroom with accessibility aids.',
     features: ['Most expansive layout', 'Bespoke furnishings', 'Larger bathroom', 'Study desk'],
     available: true,
   },
@@ -195,8 +189,7 @@ export const ROOMS: Room[] = [
     floorPlan: planEmpowered,
     price: 908,
     size: '25.6 sqm',
-    description:
-      'One of our widest floor plans, with enabled accessibility throughout and calm, inward garden views.',
+    description: 'One of our widest floor plans, with enabled accessibility throughout and calm, inward garden views.',
     features: ['Wide floor plan', 'Accessible throughout', 'Garden views', 'Study desk'],
     available: true,
   },
@@ -310,7 +303,6 @@ export const AMENITY_GROUPS: { name: string; items: Amenity[] }[] = [
     ],
   },
 ];
-
 
 /* ---------- Promotions ---------- */
 

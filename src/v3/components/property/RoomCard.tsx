@@ -2,8 +2,7 @@ import { useState } from 'react';
 import Icon from '../Icon';
 import { PROPERTY, type Room } from './propertyData';
 
-const money = (n: number) =>
-  `${PROPERTY.currency} ${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const money = (n: number) => `${PROPERTY.currency} ${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 /** Pricing: "From AU$ 740.00 wk / person", or the standard price struck through with the saving, then the sale price */
 function Pricing({ room, layout }: { room: Room; layout: 'grid' | 'list' }) {
@@ -43,7 +42,16 @@ function Tag({ room }: { room: Room }) {
  * switch) beside the name and price, size and views, a two-line description and feature
  * pills; no buttons, the whole card opens the room.
  */
-export default function RoomCard({ room, layout }: { room: Room; layout: 'grid' | 'list' }) {
+export default function RoomCard({ room, layout, href }: { room: Room; layout: 'grid' | 'list'; href?: string }) {
+  // Version B: the name links to the room's page, and the link covers the whole card
+  const name = href ? (
+    <a className="v3-room__link" href={href}>
+      {room.name}
+    </a>
+  ) : (
+    room.name
+  );
+
   const [plan, setPlan] = useState(false);
 
   if (layout === 'grid') {
@@ -56,7 +64,7 @@ export default function RoomCard({ room, layout }: { room: Room; layout: 'grid' 
         <div className="v3-room__body">
           <div className="v3-room__text">
             <p className="type-eyebrow v3-room__category">{room.category}</p>
-            <h3 className="type-h4 v3-room__name">{room.name}</h3>
+            <h3 className="type-h4 v3-room__name">{name}</h3>
             {room.options && <p className="v3-room__options">{room.options}</p>}
           </div>
           <Pricing room={room} layout="grid" />
@@ -85,7 +93,7 @@ export default function RoomCard({ room, layout }: { room: Room; layout: 'grid' 
         <div className="v3-room__header">
           <div className="v3-room__text">
             <p className="type-eyebrow v3-room__category">{room.category}</p>
-            <h3 className="type-h4 v3-room__name">{room.name}</h3>
+            <h3 className="type-h4 v3-room__name">{name}</h3>
           </div>
           <Pricing room={room} layout="list" />
         </div>

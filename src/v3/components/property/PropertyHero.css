@@ -212,11 +212,9 @@
     gap: var(--space-8);
     padding: var(--space-4);
   }
-
 }
 
 @media (max-width: 767px) {
-
   /* The section bar runs edge to edge and scrolls sideways */
   .v3-phero__slot {
     width: calc(100% + 2 * var(--page-margin));
@@ -231,7 +229,6 @@
   .v3-subnav.is-pinned {
     padding: 0 var(--space-16);
   }
-
 
   .v3-phero__ctas .btn {
     width: 100%;

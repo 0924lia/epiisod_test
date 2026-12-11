@@ -1,0 +1,204 @@
+/*
+ * The property page, version B (Figma 230:19106, with /v3/home-b): the same sections with
+ * serif headings and a few lighter controls. Everything is scoped to .v3-propertyb so the
+ * original page at /v3/locations/… is untouched.
+ */
+
+/* Amenities: the photo caption in Headings serif/h6 */
+.v3-propertyb .v3-amenities__caption {
+  font-family: var(--font-serif);
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+}
+
+/* Rooms: Grid / List with their labels (Text/nav), beige when on */
+.v3-propertyb .v3-segment.has-labels button {
+  display: inline-flex;
+  gap: var(--space-4);
+  align-items: center;
+  width: auto;
+  padding: 0 var(--space-12) 0 var(--space-8);
+  color: var(--ink);
+  font-size: var(--nav-font-size);
+  line-height: var(--nav-line-height);
+  letter-spacing: var(--nav-letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.v3-propertyb .v3-segment button.is-active {
+  background: var(--surface-warm);
+}
+
+.v3-propertyb .v3-rooms__sort-button {
+  font-size: var(--nav-font-size);
+  line-height: var(--nav-line-height);
+  letter-spacing: var(--nav-letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* The chosen room type: mahogany */
+.v3-propertyb .v3-rooms__chip.is-active {
+  border-color: var(--ink-accent);
+  background: var(--surface-deep);
+  color: var(--on-brand);
+}
+
+/* Room names in Headings serif/h5, ink */
+.v3-propertyb .v3-room__name {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-line-height);
+  letter-spacing: var(--h5-letter-spacing);
+  font-weight: 400;
+}
+
+/* Promotions: titles in Headings serif/h6, LEARN MORE as a text button */
+.v3-propertyb .v3-promo__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+  letter-spacing: var(--h6-letter-spacing);
+  font-weight: 400;
+}
+
+.v3-propertyb .v3-promo__more {
+  align-self: flex-start;
+  color: var(--ink-brand);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* FAQs: "EPIISOD" in deep green, "Macquarie Park?" in brand-green italic */
+.v3-propertyb .v3-faqs__brand {
+  color: var(--ink-success);
+}
+
+.v3-propertyb .v3-faqs__accent em {
+  color: var(--ink-brand);
+}
+
+/* ---------- Spacing, sizes and corners from the home-b frame (230:19106) ---------- */
+
+/* Amenities: 32 between the heading, the two rows of groups and the button */
+.v3-propertyb .v3-amenities__copy {
+  gap: var(--space-32);
+}
+
+.v3-propertyb .v3-amenities__groups {
+  row-gap: var(--space-32);
+}
+
+/* Room cards (grid): 394 tall, the photo edge to edge under the card's own 16 corners,
+   a 212 body padded 16 with the price at the foot */
+.v3-propertyb .v3-room--grid .v3-room__image {
+  border-radius: 0;
+}
+
+.v3-propertyb .v3-room--grid .v3-room__body {
+  gap: var(--space-8);
+  min-height: 212px;
+  padding: var(--space-16);
+}
+
+/* Promotions: 148 above the heading, the cards 18 clear of the heading and controls,
+   a 200 photo edge to edge and the body straight below it */
+.v3-propertyb .v3-promos {
+  padding-top: 148px;
+}
+
+.v3-propertyb .v3-promos__stage {
+  height: 426px;
+  margin: calc(var(--space-48) + 18px) 0;
+}
+
+.v3-propertyb .v3-promo__image {
+  height: 200px;
+  margin-bottom: 0;
+}
+
+.v3-propertyb .v3-promo__body {
+  border-radius: 0;
+}
+
+/* FAQs: each question 88 tall (16 above and below a 40 row padded 8), 32 apart */
+.v3-propertyb .v3-accordion {
+  padding: var(--space-16) 0 15px; /* + the 1px rule = 16, as in Figma */
+}
+
+.v3-propertyb .v3-accordion__header {
+  margin-bottom: 0;
+}
+
+.v3-propertyb .v3-accordion.is-open .v3-accordion__header {
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 767px) {
+  .v3-propertyb .v3-promos {
+    padding-top: var(--section-padding);
+  }
+
+  .v3-propertyb .v3-promos__stage {
+    height: 400px;
+    margin: var(--space-32) 0;
+  }
+}
+
+/* An open answer: the item's own 16 below is enough */
+.v3-propertyb .v3-accordion__answer {
+  padding-bottom: var(--space-8);
+}
+
+/* Amenities: Photos | 3D Facade (Figma 230:19159): white with a hairline, the chosen one
+   in beige with ink text rather than green */
+.v3-propertyb #amenities .v3-switch button {
+  color: var(--ink);
+}
+
+.v3-propertyb #amenities .v3-switch button:hover:not(.is-active) {
+  background: var(--surface);
+}
+
+.v3-propertyb #amenities .v3-switch button.is-active {
+  background: var(--surface-warm);
+  color: var(--ink);
+}
+
+/* Room cards open the room's page: the name's link covers the card, the Photo | Floor plan
+   switch stays clickable above it */
+.v3-propertyb .v3-room {
+  position: relative;
+}
+
+.v3-propertyb .v3-room__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v3-propertyb .v3-room__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.v3-propertyb .v3-room__link:focus-visible {
+  outline: none;
+}
+
+.v3-propertyb .v3-room:has(.v3-room__link:focus-visible) {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
+}
+
+.v3-propertyb .v3-room__switch {
+  z-index: 2;
+}

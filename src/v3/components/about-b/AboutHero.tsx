@@ -40,9 +40,12 @@ export default function AboutHero() {
           .from('.v3-whyb-hero__photo', { y: 48, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.1);
 
         gsap.utils.toArray<HTMLElement>('[data-rate]').forEach((el) => {
+          // yPercent, not y: the rise-in on load animates y, and sharing it would leave this
+          // tween starting (and returning to) wherever the rise-in was when it was made
           gsap.to(el, {
-            y: -Number(el.dataset.rate),
+            yPercent: () => (-Number(el.dataset.rate) / el.offsetHeight) * 100,
             ease: 'none',
+            invalidateOnRefresh: true,
             scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
           });
         });

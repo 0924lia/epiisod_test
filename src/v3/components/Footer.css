@@ -248,3 +248,72 @@ ul.v3-footer__social {
   background: linear-gradient(var(--surface), rgba(242, 240, 239, 0));
   pointer-events: none;
 }
+
+/* ---------- Simple (Figma 235:30927): one line, 32 above and below, a hairline on top ---------- */
+.v3-footer--simple {
+  padding: var(--space-32) var(--page-margin);
+  border-top: 1px solid var(--hairline);
+}
+
+.v3-footer__line {
+  position: relative;
+  display: flex;
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  align-items: center;
+  gap: var(--space-96);
+}
+
+.v3-footer__copy,
+.v3-footer__help {
+  flex: 1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.v3-footer__help {
+  text-align: right;
+}
+
+.v3-footer__contact {
+  color: var(--ink-brand);
+  font-weight: 700;
+}
+
+.v3-footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8) var(--space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .v3-footer__line {
+    flex-direction: column;
+    gap: var(--space-16);
+    text-align: center;
+  }
+
+  .v3-footer__help {
+    text-align: center;
+  }
+
+  /* The links first, then help, then the copyright */
+  .v3-footer__line nav {
+    order: -1;
+  }
+
+  .v3-footer__copy {
+    order: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-footer__policies {
+    gap: var(--space-8) var(--space-24);
+  }
+}

@@ -4,6 +4,7 @@ import PlaceMap, { type MapPlace } from './PlaceMap';
 import { CATEGORIES, PROPERTY, type PlaceCategory } from './propertyData';
 import { PLACES } from './places';
 import './Location.css';
+import { useVersionB } from './variant';
 
 /** Walking pace for the "min. walk" estimates (m per minute) */
 const WALK = 80;
@@ -36,7 +37,14 @@ const CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.id, c])) as Record<
 /** Every place with its id, distance and category details, nearest first */
 const ALL: MapPlace[] = PLACES.map((p, i) => {
   const m = metres(PROPERTY.center, p);
-  return { ...p, id: String(i), metres: m, distance: distanceLabel(m), icon: CATEGORY[p.category].icon, categoryLabel: CATEGORY[p.category].label };
+  return {
+    ...p,
+    id: String(i),
+    metres: m,
+    distance: distanceLabel(m),
+    icon: CATEGORY[p.category].icon,
+    categoryLabel: CATEGORY[p.category].label,
+  };
 }).sort((a, b) => a.metres - b.metres);
 
 /**
@@ -102,6 +110,7 @@ function useDragScroll(ref: React.RefObject<HTMLElement>) {
  * or on the map, lights its marker and opens its card with directions.
  */
 export default function Location() {
+  const b = useVersionB();
   const [category, setCategory] = useState<PlaceCategory | 'all'>('all');
   const [query, setQuery] = useState('');
   const [radius, setRadius] = useState(Infinity);
@@ -144,7 +153,7 @@ export default function Location() {
   return (
     <section id="location" className="v3-location" aria-labelledby="v3-location-title">
       <div className="v3-page v3-location__head">
-        <h2 id="v3-location-title" className="type-h2">
+        <h2 id="v3-location-title" className={`type-h2${b ? ' type-serif' : ''}`}>
           Location
         </h2>
         <p className="type-body-lg v3-location__address">

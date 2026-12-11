@@ -38,6 +38,8 @@
   --surface-deep: var(--mahogany);
   --surface-accent: var(--lemon-yellow);
   --surface-error: var(--error-50);
+  /* Caution (offers in the booking card) */
+  --surface-caution: #fef9f1;
   --surface-glass-dark: rgba(0, 0, 0, 0.4);
   --surface-glass-light: rgba(255, 255, 255, 0.56);
   --surface-glass-light-field: rgba(255, 255, 255, 0.64);
@@ -65,6 +67,7 @@
   --hairline: var(--stone-200);
   --border-strong: var(--stone-400);
   --border-error: var(--error-700);
+  --border-caution: #edae42;
   --border-glass-light: rgba(255, 255, 255, 0.72);
   --border-glass-dark: rgba(255, 255, 255, 0.32);
 
@@ -131,6 +134,7 @@
   --button-sm-letter-spacing: 1.68px;
   --button-xs-font-size: 12px;
   --button-xs-line-height: 16px;
+  --button-xs-letter-spacing: 1.68px;
 
   /* ---------- Motion ---------- */
   --ease-in-out: cubic-bezier(0.75, 0, 0.25, 1);

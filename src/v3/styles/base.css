@@ -88,6 +88,12 @@ select {
   color: var(--ink-highlight);
 }
 
+.type-h3 {
+  font-size: var(--h3-font-size);
+  line-height: var(--h3-line-height);
+  font-weight: 400;
+}
+
 .type-h4 {
   font-size: var(--h4-font-size);
   line-height: var(--h4-line-height);
@@ -178,6 +184,15 @@ select {
   font-size: var(--button-sm-font-size);
   line-height: var(--button-sm-line-height);
   letter-spacing: var(--button-sm-letter-spacing);
+}
+
+/* XS: 32 tall, for compact actions such as filter panels */
+.btn--xs {
+  height: 32px;
+  padding: 0 var(--space-16);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  letter-spacing: var(--button-xs-letter-spacing);
 }
 
 .btn--lg {

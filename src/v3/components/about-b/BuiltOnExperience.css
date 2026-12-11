@@ -1,7 +1,7 @@
 /* Sand with the grain */
 .v3-built {
   background:
-    url('../../assets/home-b/grain.svg') 0 0 / 1440px 700px repeat,
+    url('../../assets/home-b/grain-sand.svg') 0 0 / 1440px 700px repeat,
     var(--surface);
 }
 
@@ -15,6 +15,12 @@
 .v3-built__gallery {
   flex: 0 1 588px;
   height: 600px;
+}
+
+/* The photos just cross-fade here, without the slow zoom the gallery has elsewhere */
+.v3-built__gallery .v3-fade-gallery__slide {
+  scale: 1;
+  transition: opacity 900ms ease;
 }
 
 .v3-built__text {

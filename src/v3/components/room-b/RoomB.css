@@ -1,0 +1,1426 @@
+/*
+ * Room details, version B (Figma EPIISOD 2.0: epiisod-life@epiisod-property-detail, 231:20917).
+ * The room (792 wide at desktop) on sand, beside the booking panel: a white column from 24
+ * past the room to the window's right edge, the panel in it kept in view as the page scrolls.
+ */
+
+.v3-roomb {
+  /* Under the fixed nav */
+  margin-top: var(--header-height);
+  padding-top: var(--space-16);
+  overflow-x: clip;
+  /* Sand, then white from where the booking column starts (the page's right edge less 384) */
+  --book-col: 384px;
+  background: linear-gradient(
+    90deg,
+    var(--surface) calc(50% + min(var(--content-max) / 2, 50% - var(--page-margin)) - var(--book-col)),
+    var(--surface-raised) 0
+  );
+}
+
+.v3-roomb__page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--book-col);
+  column-gap: var(--space-24);
+  align-items: start;
+}
+
+.v3-roomb__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  min-width: 0;
+}
+
+/* Each part: eyebrow, then its content, closed by a hairline */
+.v3-roomb__block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+  padding-bottom: var(--space-48);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.v3-roomb__block > * {
+  width: 100%;
+}
+
+.v3-roomb__eyebrow {
+  margin: 0;
+  color: var(--ink-accent);
+  font-weight: 400;
+}
+
+.v3-roomb__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.v3-roomb p,
+.v3-roomb h1,
+.v3-roomb h2,
+.v3-roomb h3,
+.v3-roomb h4 {
+  margin: 0;
+}
+
+/* ---------- Section bar (the property page's, light), 16 under the main bar ---------- */
+/* The sticky top of both columns: 16 under the main bar, or 16 from the top while it's hidden */
+.v3-roomb {
+  --room-top: var(--space-16);
+  /* The booking panel: flush under the main bar, or at the window's top while it's hidden */
+  --book-top: 0px;
+}
+
+body:has(.v3-nav:not(.is-hidden)) .v3-roomb {
+  --room-top: calc(var(--header-height) + var(--space-16));
+  --book-top: var(--header-height);
+}
+
+.v3-subnav.v3-roomb__subnav {
+  position: sticky;
+  top: var(--room-top);
+  z-index: 40;
+  /* 24 above the breadcrumbs (the column's gap is 48) */
+  margin-bottom: calc(-1 * var(--space-24));
+  /* In step with the main bar sliding away and back (Nav.css) */
+  transition: top 400ms var(--ease-in-out);
+}
+
+/* Stuck, the 16 above it is filled, so the room doesn't show through between the bars */
+.v3-roomb__subnav::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--space-16);
+  background: var(--surface);
+}
+
+/* The bar hugs its items, centred over the room (676 at desktop) */
+.v3-roomb__subnav .v3-subnav__list {
+  justify-content: flex-start;
+  gap: var(--space-16);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+
+/* Stuck as the page scrolls: white, so it stands off the sand and the room under it */
+.v3-roomb__subnav .v3-subnav__list {
+  transition: background-color 200ms ease;
+}
+
+.v3-roomb__subnav.is-stuck .v3-subnav__list {
+  background: var(--surface-raised);
+}
+
+button.v3-subnav__item {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Breadcrumbs (as on the blog post) ---------- */
+.v3-roomb .v3-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.v3-roomb .v3-breadcrumbs li + li::before {
+  content: '/';
+  margin: 0 var(--space-8);
+}
+
+.v3-roomb .v3-breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v3-roomb .v3-breadcrumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v3-roomb .v3-breadcrumbs [aria-current] {
+  color: var(--ink-brand);
+}
+
+/* ---------- Photos: one large, four small; the last opens them all ---------- */
+.v3-roomb__gallery {
+  display: grid;
+  grid-template-columns: 440fr 163.5fr 163.5fr;
+  grid-template-rows: 144px 144px;
+  gap: 12px;
+}
+
+.v3-roomb__photo {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+  cursor: zoom-in;
+}
+
+.v3-roomb__photo.is-main {
+  grid-row: span 2;
+}
+
+.v3-roomb__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out, ease);
+}
+
+.v3-roomb__photo:hover img {
+  transform: scale(1.03);
+}
+
+.v3-roomb__photo:focus-visible {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
+}
+
+/* The last tile: darkened, with SEE ALL */
+.v3-roomb__photo:nth-child(5) {
+  cursor: pointer;
+}
+
+.v3-roomb__photo:nth-child(5)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--surface-glass-dark-field);
+}
+
+.v3-roomb__seeall {
+  position: absolute;
+  bottom: 8.57%;
+  left: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 32px;
+  padding: 0 var(--space-12);
+  border: 2px solid var(--border-glass-dark);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  background-clip: padding-box;
+  color: var(--on-accent);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  letter-spacing: var(--button-xs-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ---------- Overview row: eyebrow, then FLOORPLAN · VIRTUAL TOUR · SHARE ---------- */
+.v3-roomb__overview {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-24);
+}
+
+.v3-roomb__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+}
+
+/* Text button, Brand, S, with an icon on the left */
+.v3-roomb__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-brand);
+  font: inherit;
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.v3-roomb__action:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Name, subtitle and size ---------- */
+.v3-roomb__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.v3-roomb__title {
+  color: var(--ink-heading);
+}
+
+.v3-roomb__subtitle {
+  text-transform: uppercase;
+}
+
+.v3-roomb__size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--ink-brand);
+  font-size: var(--button-font-size);
+  line-height: var(--button-line-height);
+  letter-spacing: var(--button-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.v3-roomb__disclaimer {
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 20px;
+  font-style: italic;
+}
+
+/* ---------- What's included ---------- */
+.v3-roomb__included {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+.v3-roomb__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.v3-roomb__group .type-h5 {
+  color: var(--ink);
+  font-weight: 400;
+  text-transform: none;
+}
+
+.v3-roomb__views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-roomb__view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-roomb__view img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  margin-bottom: var(--space-8);
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.v3-roomb__view-title {
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+  font-weight: 400;
+}
+
+.v3-roomb__amenities {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-roomb__amenities-title {
+  font-weight: 400;
+}
+
+.v3-roomb__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pill, Neutral, M, with an icon */
+.v3-roomb__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-24) var(--space-4) var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- Floor plan ---------- */
+.v3-roomb__plan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 360px;
+  padding: 48px 72px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-roomb__plan img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* The square icon buttons on the plan and map */
+.v3-roomb__expand,
+.v3-roomb__mapfull {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--on-accent);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-roomb__expand:hover,
+.v3-roomb__mapfull:hover {
+  background: var(--surface-warm);
+}
+
+.v3-roomb__plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-24);
+}
+
+/* ---------- Location ---------- */
+.v3-roomb__address {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.v3-roomb__map {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  isolation: isolate;
+}
+
+/* Figma (232:24093): positions from the map's outer edge, so 1 less inside its border.
+   Bottom right: the expand button 12 above the zoom column, which sits 16 in */
+.v3-roomb__mapfull {
+  top: auto;
+  right: 16px;
+  bottom: calc(15px + 138px + 12px);
+  width: 54px;
+  height: 54px;
+  border-color: var(--border-strong);
+}
+
+/* The zoom column (PlaceMap's controls), under the expand button and lined up with it:
+   54 wide, 4 around and between the buttons, the middle one ruled above and below */
+.v3-roomb__map .v3-placemap .leaflet-top.leaflet-right {
+  top: auto;
+  right: 16px;
+  bottom: 15px;
+}
+
+.v3-roomb__map .v3-mapctl,
+.v3-roommodal.is-map .v3-mapctl {
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-color: var(--border-strong);
+  border-radius: var(--radius-card);
+}
+
+.v3-roomb__map .v3-mapctl button,
+.v3-roommodal.is-map .v3-mapctl button {
+  border-bottom: 0;
+}
+
+.v3-roomb__map .v3-mapctl button:nth-child(2),
+.v3-roommodal.is-map .v3-mapctl button:nth-child(2) {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* The chips run along the top, scrolling sideways past the map's edge */
+.v3-roomb__chips {
+  position: absolute;
+  top: 31px;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-12);
+  /* The first chip 36 in, as in Figma */
+  padding: 4px 32px 4px 35px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.v3-roomb__chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- FAQs (the last part of the room column) ---------- */
+/* The last accordion's hairline closes it */
+.v3-roomb__block.v3-roomfaqs {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.v3-roomfaqs__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.v3-roomfaqs__title {
+  font-size: var(--h4-font-size);
+  line-height: var(--h4-line-height);
+  letter-spacing: var(--h4-letter-spacing);
+  font-weight: 400;
+}
+
+.v3-roomfaqs__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Compact, 72 closed: 8 above and below the 8-padded question row, hairline included */
+.v3-roomfaqs .v3-accordion {
+  /* 7 under, as the hairline sits inside the 72 in Figma */
+  padding: var(--space-8) 0 7px;
+}
+
+.v3-roomfaqs .v3-accordion__question {
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+}
+
+/* Closed: the plus on its own, no ring; open keeps the filled minus */
+.v3-roomfaqs .v3-accordion:not(.is-open) .v3-accordion__icon {
+  border-color: transparent;
+}
+
+.v3-roomfaqs .v3-accordion h4 {
+  margin: 0;
+  font: inherit;
+}
+
+.v3-roomfaqs .v3-accordion__header {
+  margin-bottom: 0;
+}
+
+.v3-roomfaqs .v3-accordion__answer {
+  padding: var(--space-8) 64px var(--space-8) var(--space-8);
+  color: var(--ink);
+}
+
+/* ---------- The booking panel: in the white column, in view as the page scrolls ---------- */
+.v3-roomb__aside {
+  position: relative;
+  z-index: 41;
+  align-self: stretch;
+  /* The section's full height: from its top, so the panel starts flush under the main bar,
+     to its foot, so the panel stays put until the room's content has all gone by */
+  margin-top: calc(-1 * var(--space-16));
+  margin-bottom: calc(-1 * var(--section-padding));
+}
+
+/* No taller than the window: the form scrolls, the price and BOOK stay at its foot */
+.v3-book {
+  position: sticky;
+  top: var(--book-top);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - var(--book-top));
+  padding: var(--space-32) 0 0 var(--space-32);
+  text-align: left;
+  /* Moves up with the main bar as it slides away, and back down with it */
+  transition:
+    top 400ms var(--ease-in-out),
+    max-height 400ms var(--ease-in-out);
+}
+
+.v3-book__head {
+  flex: none;
+  /* 8 here and 24 inside the scrolling part: 32 to the fields at rest, and the form scrolls
+     up to 8 under the title */
+  margin-bottom: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v3-book__title {
+  flex: 1;
+  color: var(--ink-brand);
+  font-family: var(--font-serif);
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+  font-weight: 400;
+}
+
+.v3-book__required {
+  color: var(--ink-muted);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  white-space: nowrap;
+}
+
+.v3-book__required span {
+  color: var(--ink-error);
+}
+
+.v3-book__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Select, S, with a leading icon (Design System 32:10) */
+.v3-bookfield {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-bookfield__label {
+  display: flex;
+  gap: 2px;
+  color: var(--ink-muted);
+  font-size: var(--eyebrow-font-size);
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.v3-bookfield__required {
+  color: var(--ink-error);
+}
+
+.v3-bookfield__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  transition: border-color 200ms ease;
+}
+
+.v3-bookfield__field:hover {
+  border-color: var(--border-strong);
+}
+
+.v3-bookfield__field:focus-within {
+  border-color: var(--surface-brand);
+}
+
+.v3-bookfield__field > .icon:first-child {
+  position: absolute;
+  left: var(--space-16);
+  pointer-events: none;
+}
+
+.v3-bookfield__chevron {
+  position: absolute;
+  right: var(--space-12);
+  pointer-events: none;
+}
+
+.v3-bookfield select {
+  width: 100%;
+  height: 100%;
+  padding: 0 36px 0 40px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+}
+
+.v3-bookfield select:focus {
+  outline: none;
+}
+
+.v3-bookfield.has-value .v3-bookfield__field {
+  color: var(--ink);
+}
+
+.v3-bookfield__helper {
+  color: var(--ink-muted);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+}
+
+.v3-bookfield.is-error .v3-bookfield__field {
+  border-color: var(--border-error);
+}
+
+.v3-bookfield.is-error .v3-bookfield__helper {
+  color: var(--ink-error);
+}
+
+/* The offers: EXCLUSIVE OFFER and the count, then each offer (the lead one outlined in lemon) */
+.v3-book__offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  /* Contained: a cream card holding the heading, the note and the offers */
+  padding: var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-caution);
+}
+
+/* The fields and offers: one scrolling column between the title and the foot */
+.v3-book__scroll {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--space-32);
+  min-height: 0;
+  /* 24 over the fields (see the title), and 16 under the offers when scrolled to the end */
+  padding: var(--space-24) 0 var(--space-16);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.v3-book__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.v3-book__scroll > * {
+  flex: none;
+}
+
+.v3-book__offer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.v3-book__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--ink-brand);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.v3-book__count {
+  color: var(--ink-muted);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.v3-book__offer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-book__promo {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  column-gap: var(--space-8);
+  align-items: center;
+  width: 100%;
+  padding: 12px 8px 12px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease;
+}
+
+.v3-book__promo:hover {
+  border-color: var(--border-strong);
+}
+
+.v3-book__promo.is-lead {
+  /* 2 wide, the same size outside */
+  padding: 11px 7px 11px 11px;
+  border: 2px solid var(--ink-highlight);
+}
+
+/* The check and the chevron centred on the whole offer (title and line together) */
+.v3-book__promo-icon,
+.v3-book__promo-go {
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.v3-book__promo-icon {
+  grid-column: 1;
+  color: var(--ink-brand);
+}
+
+.v3-book__promo-go {
+  grid-column: 3;
+  color: var(--ink-muted);
+}
+
+.v3-book__promo-title {
+  color: var(--ink-accent);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.v3-book__promo-line {
+  grid-column: 2;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The price, BOOK and the note: always in view */
+.v3-book__foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16) 0 var(--space-24);
+  background: var(--surface-raised);
+  transition: box-shadow 200ms ease;
+}
+
+/* The one shadow on the site (by design): lifts the price over the form while there's more of
+   it below; gone once the form is scrolled to its end (or fits) */
+.v3-book__foot.has-more {
+  box-shadow: 0 -12px 24px -16px rgba(0, 0, 0, 0.2);
+}
+
+.v3-book__note {
+  color: var(--ink-disabled);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+}
+
+/* FROM [3% OFF]  AU$ 740 (struck), then the price and BOOK */
+/* FROM and the Direct Debit pill, then the price with the standard one struck beside it */
+.v3-book__pricing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.v3-book__from {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.v3-book__from-label {
+  font-size: var(--nav-font-size);
+  line-height: var(--nav-line-height);
+  letter-spacing: var(--nav-letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.v3-book__off {
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 3px 11px;
+  border: 1px solid var(--border-caution);
+  border-radius: var(--radius-pill);
+  background: var(--surface-caution);
+  color: var(--on-accent);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.v3-book__was {
+  flex: 1;
+  color: var(--ink-error);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.v3-book__total {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.v3-book__submit {
+  width: 100%;
+}
+
+.v3-book__price {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-4);
+  white-space: nowrap;
+}
+
+.v3-book__price strong {
+  color: var(--ink-brand);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.v3-book__price span {
+  color: var(--ink-muted);
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+}
+
+/* ---------- Modals: offers, and the expanded map ---------- */
+.v3-roommodal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.56);
+  animation: v3-lightbox-in 250ms ease both;
+}
+
+.v3-roommodal__card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  padding: var(--space-48);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+}
+
+.v3-roommodal__close {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--icon);
+  cursor: pointer;
+}
+
+.v3-roommodal__close:hover {
+  background: var(--surface-warm);
+}
+
+/* The map (Figma: location pop-up 235:30991): 1200 × 624, the property page's map inside it
+   (the finder 24 in, the chips beside it, the zoom column bottom right) */
+.v3-roommodal.is-map .v3-roommodal__card {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--content-max);
+  height: min(624px, calc(100svh - 160px));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--surface-raised);
+}
+
+/* Close: a glass circle at the window's top right, outside the map */
+.v3-roommodal.is-map .v3-roommodal__close {
+  position: fixed;
+  top: var(--space-16);
+  right: var(--space-16);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-glass-light);
+  background: rgba(0, 0, 0, 0.36);
+  color: var(--on-brand);
+}
+
+.v3-roommodal.is-map .v3-roommodal__close:hover {
+  background: rgba(0, 0, 0, 0.56);
+}
+
+.v3-roommodal.is-map .v3-location {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+
+.v3-roommodal.is-map .v3-location__head {
+  display: none;
+}
+
+.v3-roommodal.is-map .v3-location__map {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.v3-roommodal.is-map .v3-location__overlay {
+  inset: var(--space-24);
+  max-width: none;
+  margin: 0;
+}
+
+.v3-roommodal.is-map .v3-finder {
+  top: 0;
+  max-height: 100%;
+}
+
+/* The chips 10 down (level with the finder's heading), running to the map's right edge */
+.v3-roommodal.is-map .v3-location__chips {
+  top: 10px;
+  right: calc(-1 * var(--space-24));
+  padding-right: var(--space-24);
+}
+
+.v3-roommodal.is-map .v3-placemap .leaflet-top.leaflet-right {
+  top: auto;
+  right: var(--space-24);
+  bottom: var(--space-24);
+}
+
+/* Back to the room: 17 above the zoom column */
+.v3-roomb__mapshrink {
+  position: absolute;
+  right: var(--space-24);
+  bottom: calc(24px + 138px + 17px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+
+.v3-roomb__mapshrink:hover {
+  background: var(--surface-warm);
+}
+
+/* The floor plan (Figma: floor plan pop-up 235:32862): 1200 wide, on sand */
+.v3-roommodal__card.v3-planmodal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  max-width: var(--content-max);
+  padding: var(--space-64) var(--space-48) var(--space-48);
+}
+
+.v3-planmodal__plan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(501px, calc(100svh - 260px));
+  padding: var(--space-48) 96px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  cursor: zoom-in;
+}
+
+.v3-planmodal__plan img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 300ms var(--ease-in-out);
+}
+
+.v3-planmodal__plan.is-zoomed {
+  cursor: zoom-out;
+}
+
+.v3-planmodal__plan.is-zoomed img {
+  transform: scale(2);
+  transition-property: transform;
+}
+
+.v3-planmodal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-24);
+}
+
+/* An offer's details (Figma: promo 235:26849): 843 wide */
+.v3-roommodal__card.v3-promomodal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  max-width: 843px;
+  padding: var(--space-32) var(--space-48);
+}
+
+.v3-promomodal__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-right: var(--space-32);
+}
+
+.v3-promomodal__head .type-eyebrow {
+  color: var(--ink-muted);
+}
+
+.v3-promomodal__head .type-h4 {
+  color: var(--ink-heading);
+  font-weight: 400;
+}
+
+.v3-promomodal__card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-promomodal__card img {
+  flex: none;
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.v3-promomodal__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  color: var(--ink);
+}
+
+.v3-promomodal__title {
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-line-height);
+  letter-spacing: var(--h5-letter-spacing);
+  font-weight: 400;
+}
+
+.v3-promomodal__points {
+  margin: 0;
+  padding-left: var(--space-24);
+  list-style: disc;
+}
+
+/* ---------- Lightbox ---------- */
+.v3-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-24);
+  padding: 80px var(--page-margin) var(--space-32);
+  background: rgba(0, 0, 0, 0.88);
+  animation: v3-lightbox-in 200ms ease;
+}
+
+@keyframes v3-lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.v3-lightbox__stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.v3-lightbox__stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius-card);
+  object-fit: contain;
+}
+
+.v3-lightbox.is-plan .v3-lightbox__stage img {
+  padding: var(--space-32);
+  background: var(--surface);
+}
+
+.v3-lightbox__close {
+  position: absolute;
+  top: var(--space-24);
+  right: var(--space-24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--border-glass-dark);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--on-brand);
+  cursor: pointer;
+}
+
+.v3-lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  color: var(--on-brand);
+}
+
+.v3-lightbox .v3-arrow {
+  border-color: var(--border-glass-dark);
+  color: var(--on-brand);
+}
+
+.v3-lightbox .v3-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1023px) {
+  .v3-roomb__page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-48);
+  }
+
+  /* All sand: the booking card follows the room */
+  .v3-roomb {
+    background: var(--surface);
+  }
+
+  .v3-roomb__aside {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* Below the room: a white card, no longer stuck, every offer showing */
+  .v3-book {
+    position: static;
+    max-height: none;
+    padding: var(--space-24);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    background: var(--surface-raised);
+  }
+
+  .v3-book__scroll {
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  /* Nothing scrolls under it here, so no shadow */
+  .v3-book__foot {
+    padding-bottom: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-roomb__gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 110px 110px;
+  }
+
+  .v3-roomb__photo.is-main {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .v3-roomb__overview {
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .v3-roomb__views {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .v3-roomb__view img {
+    height: 220px;
+  }
+
+  .v3-roomb__plan {
+    height: 240px;
+    padding: var(--space-24);
+  }
+
+  .v3-roomb__map {
+    height: 420px;
+  }
+
+  .v3-roomb__chips {
+    padding: 4px var(--space-16);
+  }
+
+  .v3-roomb__pill {
+    white-space: normal;
+  }
+
+  .v3-roommodal {
+    padding: var(--space-12);
+  }
+
+  .v3-roommodal__card {
+    padding: var(--space-32) var(--space-16) var(--space-24);
+  }
+
+  /* Room above for the close */
+  .v3-roommodal.is-map .v3-roommodal__card {
+    height: calc(100svh - 96px);
+    margin-top: 72px;
+  }
+
+  .v3-roommodal.is-map .v3-location__overlay {
+    inset: var(--space-12);
+  }
+
+  .v3-roommodal.is-map .v3-location__chips {
+    right: calc(-1 * var(--space-12));
+    padding-right: var(--space-12);
+  }
+
+  .v3-roommodal__card.v3-promomodal {
+    padding: var(--space-32) var(--space-16) var(--space-24);
+  }
+
+  .v3-roommodal__card.v3-planmodal {
+    padding: var(--space-64) var(--space-16) var(--space-24);
+  }
+
+  .v3-planmodal__plan {
+    height: min(360px, calc(100svh - 240px));
+    padding: var(--space-16);
+  }
+
+  .v3-promomodal__card {
+    flex-direction: column;
+  }
+
+  .v3-promomodal__card img {
+    width: 100%;
+    height: 180px;
+  }
+}

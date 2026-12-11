@@ -1,0 +1,1211 @@
+/* ---------- Avatar + Name (S, Ink) ---------- */
+.v3-author {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.v3-author__avatar {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+}
+
+.v3-author__name {
+  color: var(--ink);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- Hero: sand with the grain, under the light nav ---------- */
+.v3-blog-hero {
+  margin-top: var(--header-height);
+  padding: var(--space-32) var(--page-margin) var(--space-64);
+  background:
+    url('../../assets/home-b/grain-sand.svg') 0 0 / 1440px 700px repeat,
+    var(--surface);
+}
+
+.v3-blog-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+.v3-blog-hero__title {
+  margin: 0;
+  color: var(--ink);
+}
+
+.v3-blog-hero__title em {
+  color: var(--ink-brand);
+}
+
+/* The text and its buttons on the left, the 486 × 360 photo on the right */
+.v3-blog-hero__featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 486px;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-32) var(--space-64);
+}
+
+.v3-blog-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-width: 0;
+  animation: v3-blog-fade 450ms ease-out both;
+}
+
+.v3-blog-hero__text .v3-author {
+  margin-top: var(--space-16);
+}
+
+.v3-blog-hero__meta,
+.v3-blog-card__meta {
+  display: flex;
+  gap: var(--space-12);
+  margin: 0;
+}
+
+.v3-blog-hero__meta {
+  color: var(--ink);
+}
+
+.v3-blog-hero__headline {
+  max-width: 880px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.v3-blog-hero__description {
+  display: -webkit-box;
+  max-width: 640px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.v3-blog-hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.v3-blog-hero__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.v3-blog-hero__counter {
+  width: 60px;
+  margin: 0;
+  color: var(--ink-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-blog-hero__photo {
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  height: 360px;
+}
+
+/* The photos cross-fade */
+.v3-blog-hero__slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+
+.v3-blog-hero__slide.is-active {
+  opacity: 1;
+}
+
+/* Figma: Feature Badge, white with a hairline stroke, over the photo's top edge, 48 in from the right */
+.v3-blog-hero__badge {
+  position: absolute;
+  z-index: 1;
+  top: -19px;
+  right: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 23px; /* 5 × 24 inside the 1px hairline stroke, so it stays 38 tall */
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--ink-brand);
+  font-family: var(--font-serif);
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-line-height);
+  font-style: italic;
+  letter-spacing: var(--h1-letter-spacing);
+  white-space: nowrap;
+}
+
+/* The hero text: a plain fade as one post gives way to the next, nothing moving */
+@keyframes v3-blog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes v3-blog-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* ---------- Good reads: white ---------- */
+.v3-blog-list {
+  padding-top: var(--space-48);
+  background: var(--surface-raised);
+}
+
+.v3-blog-list__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.v3-blog-list__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding-bottom: var(--space-32);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.v3-blog-list__heading {
+  flex: 1 1 0;
+}
+
+.v3-blog-list__heading .section-heading__eyebrow {
+  color: var(--ink-muted);
+}
+
+#v3-blog-list-title:focus {
+  outline: none;
+}
+
+/* Figma: Input (search), 320 × 48 pill */
+.v3-blog-search {
+  display: flex;
+  flex: 0 0 320px;
+  align-items: center;
+  gap: var(--space-8);
+  height: 48px;
+  padding: 0 var(--space-16) 0 var(--space-24);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  transition: border-color 200ms ease;
+}
+
+.v3-blog-search:hover {
+  border-color: var(--border-strong);
+}
+
+.v3-blog-search:focus-within {
+  border-color: var(--ink-brand);
+  outline: 1px solid var(--ink-brand);
+  outline-offset: -2px;
+}
+
+.v3-blog-search input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: var(--body-line-height);
+}
+
+.v3-blog-search input::placeholder {
+  color: var(--ink-muted);
+}
+
+.v3-blog-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.v3-blog-list__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+/* ---------- Filters ---------- */
+.v3-blog-filters {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-48);
+  min-width: 0;
+  padding: var(--space-32) 0;
+}
+
+/* Desktop: the filters stay in view while the posts scroll past, at the top of the window
+   while the nav is tucked away and just under it when it comes back */
+@media (min-width: 1024px) {
+  .v3-blog-filters {
+    position: sticky;
+    top: 0;
+    transition: top 300ms var(--ease-in-out);
+  }
+
+  body:has(.v3-nav:not(.is-hidden)) .v3-blog-filters {
+    top: var(--header-height);
+  }
+}
+
+/* Audience: its title over the tags */
+.v3-blog-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.v3-blog-filters__title {
+  margin: 0;
+  color: var(--ink);
+}
+
+.v3-blog-filters__audience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Figma: Tag, pill-sm: mahogany when chosen, outlined otherwise */
+.v3-blog-tag {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.v3-blog-tag:hover:not(.is-active) {
+  background: var(--surface-warm);
+}
+
+.v3-blog-tag.is-active {
+  border-color: var(--surface-deep);
+  background: var(--surface-deep);
+  color: var(--on-brand);
+}
+
+.v3-blog-filters__categories {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.v3-blog-filters__label {
+  float: left; /* so the legend sits in the flow and the gap applies */
+  width: 100%;
+  margin: 0 0 var(--space-24);
+  padding: 0;
+  color: var(--ink);
+}
+
+.v3-blog-filters__boxes {
+  display: flex;
+  clear: both;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+/* Figma: Checkbox, 20 box with 4 corners; ticked in EPIISOD Green */
+.v3-blog-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 320px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.v3-blog-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.v3-blog-check__box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--on-brand);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.v3-blog-check__box .icon {
+  opacity: 0;
+}
+
+.v3-blog-check:hover .v3-blog-check__box {
+  border-color: var(--ink-brand);
+}
+
+.v3-blog-check input:checked + .v3-blog-check__box {
+  border-color: var(--surface-brand);
+  background: var(--surface-brand);
+}
+
+.v3-blog-check input:checked + .v3-blog-check__box .icon {
+  opacity: 1;
+}
+
+.v3-blog-check input:focus-visible + .v3-blog-check__box {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
+}
+
+.v3-blog-check .type-body {
+  margin: 0;
+}
+
+/* How many posts it has, quieter than the name */
+.v3-blog-check__count {
+  color: var(--ink-disabled);
+}
+
+.v3-blog-filters__actions {
+  display: flex;
+  gap: var(--space-12);
+  animation: v3-blog-fade 300ms ease-out both;
+}
+
+.v3-blog-filters__actions .btn--secondary,
+.v3-blog-list__empty .btn--secondary {
+  background: none;
+}
+
+.v3-blog-filters__actions .btn--secondary:hover,
+.v3-blog-list__empty .btn--secondary:hover {
+  background: var(--surface-warm);
+}
+
+/* ---------- Posts ---------- */
+.v3-blog-list__results {
+  display: flex;
+  flex: 0 1 792px;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-64);
+  min-width: 0;
+}
+
+.v3-blog-list__posts {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-blog-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  padding: var(--space-32) 0;
+  border-bottom: 1px solid var(--hairline);
+  animation: v3-blog-in 500ms ease both;
+}
+
+.v3-blog-card__image {
+  position: relative;
+  flex: none;
+  width: 180px;
+  height: 180px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+}
+
+.v3-blog-card__image .v3-fill-img {
+  transition: scale 900ms var(--ease-in-out);
+}
+
+.v3-blog-card:hover .v3-blog-card__image .v3-fill-img {
+  scale: 1.05;
+}
+
+/* Figma: Pill, Success, M */
+.v3-blog-card__category {
+  position: absolute;
+  top: var(--space-16);
+  left: var(--space-16);
+  background: #f2fcf8;
+  color: var(--ink-success);
+}
+
+.v3-blog-card__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.v3-blog-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-blog-card__meta {
+  color: var(--ink-muted);
+}
+
+.v3-blog-card__title {
+  margin: 0;
+  color: var(--ink);
+  /* Headings serif/h5 (the shared .type-h5 is the bold sans uppercase one) */
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-line-height);
+  letter-spacing: var(--h5-letter-spacing);
+  font-weight: 400;
+}
+
+/* The title links to the post; its hit area covers the whole card */
+.v3-blog-card,
+.v3-related-card {
+  position: relative;
+}
+
+.v3-blog-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v3-blog-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.v3-blog-link:focus-visible {
+  outline: none;
+}
+
+.v3-blog-link:focus-visible::after {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 4px;
+  border-radius: var(--radius-card);
+}
+
+.v3-blog-card:hover .v3-blog-card__read,
+.v3-related-card:hover .v3-blog-card__read {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.v3-blog-card__description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.v3-blog-card__ctas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+/* Figma: Text button, Action, Brand, S */
+.v3-blog-card__read {
+  color: var(--ink-brand);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.v3-blog-list__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  width: 100%;
+  padding: var(--space-32) 0;
+}
+
+.v3-blog-list__empty p {
+  margin: 0;
+}
+
+/* ---------- Pagination (Desktop): arrows around up to seven 48 round pages ---------- */
+.v3-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.v3-pagination__pages {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-pagination__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-pagination__item:hover:not(.is-current):not(.is-gap) {
+  background: var(--surface-warm);
+}
+
+.v3-pagination__item.is-current {
+  background: var(--surface-brand);
+  color: var(--on-brand);
+  cursor: default;
+}
+
+.v3-pagination__item.is-gap {
+  cursor: default;
+}
+
+.v3-pagination__status {
+  display: none;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+}
+
+/* ---------- Blog post: the article and, beside it, contents and share ---------- */
+.v3-article {
+  margin-top: var(--header-height);
+  padding-top: var(--space-32);
+  background: var(--surface-raised);
+}
+
+.v3-article__page {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+  padding-bottom: var(--space-96);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.v3-article__main {
+  display: flex;
+  flex: 0 1 792px;
+  flex-direction: column;
+  gap: var(--space-64);
+  min-width: 0;
+}
+
+.v3-article__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.v3-article__cover {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+}
+
+.v3-article__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+/* Breadcrumbs: pill-sm, muted, the current page in green */
+.v3-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+  font-size: var(--button-xs-font-size);
+  line-height: var(--button-xs-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.v3-breadcrumbs li + li::before {
+  content: '/';
+  margin: 0 var(--space-8);
+  color: var(--ink-muted);
+}
+
+.v3-breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v3-breadcrumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v3-breadcrumbs [aria-current] {
+  color: var(--ink-brand);
+}
+
+/* Audience (Pill, Outline) and category (Pill, Accent), the date on the right */
+.v3-article__tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  align-self: stretch;
+}
+
+.v3-article__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin: 0;
+}
+
+.v3-article__pill {
+  border: 1px solid var(--hairline);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.v3-article__pill.is-accent {
+  border-color: var(--surface-accent);
+  background: var(--surface-accent);
+  color: var(--on-accent);
+}
+
+.v3-article__date {
+  margin: 0;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.v3-article__title {
+  max-width: 880px;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Each section and the photo are blocks of the article, 64 apart */
+.v3-article__part {
+  display: contents;
+}
+
+.v3-article__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  color: var(--ink);
+}
+
+.v3-article__section p {
+  margin: 0;
+}
+
+.v3-article__section p + p {
+  margin-top: calc(var(--body-line-height) - var(--space-8)); /* a blank line between paragraphs */
+}
+
+.v3-article__heading {
+  margin: 0;
+  font-weight: 400;
+  scroll-margin-top: 120px;
+}
+
+.v3-article__photo {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+}
+
+/* Beside the article, 64 in, kept in view as it scrolls (under the nav when it shows) */
+.v3-article__aside {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-32);
+  min-width: 0;
+  padding: var(--space-64) 0 0 var(--space-64);
+  transition: top 300ms var(--ease-in-out);
+}
+
+body:has(.v3-nav:not(.is-hidden)) .v3-article__aside {
+  top: var(--header-height);
+}
+
+.v3-article__label {
+  margin: 0;
+  color: var(--ink-brand);
+}
+
+.v3-article__contents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-bottom: var(--space-32);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* The bar on the left fills as you read */
+.v3-article__toc {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.v3-article__track {
+  position: relative;
+  flex: none;
+  width: 3px;
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.v3-article__track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--surface-brand);
+  transform: scaleY(var(--read, 0));
+  transform-origin: top;
+  transition: transform 150ms linear;
+}
+
+.v3-article__toc ol {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Headings serif/h6, muted; the section you're in in h6-italic green */
+.v3-article__toc-item {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+  font-size: var(--h6-font-size);
+  line-height: var(--h6-line-height);
+  text-align: left;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.v3-article__toc-item:hover {
+  color: var(--ink);
+}
+
+.v3-article__toc-item.is-current {
+  color: var(--ink-brand);
+  font-style: italic;
+}
+
+.v3-article__share {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.v3-article__social {
+  display: flex;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-article__share-link {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-brand);
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+a.v3-article__share-link:hover,
+button.v3-article__share-link:hover {
+  opacity: 0.7;
+}
+
+.v3-article__copied {
+  min-height: 20px;
+  margin: 0;
+  color: var(--ink-brand);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.v3-article__copied.is-shown {
+  opacity: 1;
+}
+
+.v3-article__missing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  padding-bottom: var(--space-96);
+}
+
+.v3-article__missing h1 {
+  margin: 0;
+}
+
+/* ---------- Related blogs: three plain cards ---------- */
+.v3-related {
+  padding-top: 0;
+  background: var(--surface-raised);
+}
+
+.v3-related__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+.v3-related__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-related-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.v3-related-card__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+}
+
+.v3-related-card__image .v3-fill-img {
+  transition: scale 900ms var(--ease-in-out);
+}
+
+.v3-related-card:hover .v3-related-card__image .v3-fill-img {
+  scale: 1.05;
+}
+
+/* Figma: Pill, Outline: white with a hairline stroke */
+.v3-related-card__category {
+  position: absolute;
+  top: var(--space-16);
+  left: var(--space-16);
+  border: 1px solid var(--hairline);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.v3-related-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.v3-related-card__description {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ---------- Tablets: the filters above the posts ---------- */
+@media (max-width: 1023px) {
+  .v3-blog-hero__featured {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: var(--space-32);
+  }
+
+  .v3-blog-hero__photo {
+    grid-row: 1;
+    grid-column: 1;
+    height: auto;
+    aspect-ratio: 486 / 360;
+  }
+
+  .v3-blog-list__body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v3-blog-filters {
+    flex: none;
+    gap: var(--space-24);
+    padding: var(--space-8) 0 0;
+  }
+
+  .v3-blog-filters__label {
+    margin-bottom: var(--space-16);
+  }
+
+  .v3-blog-filters__group {
+    gap: var(--space-16);
+  }
+
+  .v3-blog-filters__boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--space-12) var(--space-24);
+  }
+
+  .v3-blog-list__results {
+    flex: none;
+  }
+
+  /* The post: share under the article, no contents */
+  .v3-article__page {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-48);
+  }
+
+  .v3-article__main {
+    flex: none;
+  }
+
+  .v3-article__aside {
+    position: static;
+    padding: 0;
+  }
+
+  .v3-article__contents {
+    display: none;
+  }
+
+  .v3-related__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .v3-related-card:nth-child(3) {
+    display: none;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  .v3-blog-hero {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-48);
+  }
+
+  .v3-blog-hero__inner {
+    gap: var(--space-32);
+  }
+
+  .v3-blog-hero__headline {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .v3-blog-hero__description {
+    font-size: var(--body-font-size);
+    line-height: var(--body-line-height);
+    -webkit-line-clamp: 3;
+  }
+
+  .v3-blog-hero__badge {
+    right: var(--space-16);
+    padding: 3px 15px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .v3-blog-hero__badge img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .v3-blog-list__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v3-blog-search {
+    flex: none;
+  }
+
+  .v3-blog-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+    padding: var(--space-24) 0;
+  }
+
+  .v3-blog-card__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 342 / 240;
+  }
+
+  .v3-blog-card__body {
+    gap: var(--space-24);
+  }
+
+  .v3-blog-card__meta {
+    gap: var(--space-8);
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  /* Figma: Pagination, Mobile: Previous · Page 2 of 12 · Next */
+  .v3-pagination {
+    gap: var(--space-24);
+  }
+
+  .v3-pagination__pages {
+    display: none;
+  }
+
+  .v3-pagination__status {
+    display: block;
+  }
+
+  .v3-blog-filters__actions .btn {
+    flex: 1 1 0;
+  }
+
+  .v3-article__cover {
+    height: auto;
+    aspect-ratio: 342 / 240;
+  }
+
+  .v3-article__photo {
+    height: auto;
+    aspect-ratio: 342 / 200;
+  }
+
+  .v3-article__main {
+    gap: var(--space-48);
+  }
+
+  .v3-article__page {
+    padding-bottom: var(--space-64);
+  }
+
+  .v3-related__page {
+    gap: var(--space-32);
+  }
+
+  .v3-related__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-48);
+  }
+
+  .v3-related-card:nth-child(3) {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-blog-hero__text,
+  .v3-blog-filters__actions,
+  .v3-blog-card {
+    animation: none;
+  }
+
+  .v3-blog-hero__slide {
+    transition: none;
+  }
+}

@@ -54,7 +54,40 @@ import shoppingBag from '../assets/icons/shopping-bag.svg';
 import sortAscending from '../assets/icons/sort-ascending.svg';
 import squaresFour from '../assets/icons/squares-four.svg';
 import tour360 from '../assets/icons/tour-360.svg';
+import link from '../assets/icons/link.svg';
+import threads from '../assets/icons/social-threads.svg';
+import x from '../assets/icons/social-x.svg';
+import discord from '../assets/icons/social-discord.svg';
+import sparkle from '../assets/icons/sparkle.svg';
+import tag from '../assets/icons/tag.svg';
+import timer from '../assets/icons/timer.svg';
 
+// Room details (version B): the room's actions, booking fields and amenities
+import floorplan from '../assets/icons/floorplan.svg';
+import share from '../assets/icons/share.svg';
+import seeAll from '../assets/icons/see-all.svg';
+import calendar from '../assets/icons/calendar.svg';
+import calendarBlank from '../assets/icons/calendar-blank.svg';
+import window from '../assets/icons/window.svg';
+import download from '../assets/icons/download.svg';
+import expand from '../assets/icons/expand.svg';
+import amenityBed from '../assets/icons/amenity-bed.svg';
+import amenityStorage from '../assets/icons/amenity-storage.svg';
+import amenityDesk from '../assets/icons/amenity-desk.svg';
+import amenityMicrowave from '../assets/icons/amenity-microwave.svg';
+import amenityFridge from '../assets/icons/amenity-fridge.svg';
+import amenityCooktop from '../assets/icons/amenity-cooktop.svg';
+import amenityRangehood from '../assets/icons/amenity-rangehood.svg';
+import amenityKettle from '../assets/icons/amenity-kettle.svg';
+import amenityRicecooker from '../assets/icons/amenity-ricecooker.svg';
+import amenityToaster from '../assets/icons/amenity-toaster.svg';
+import amenityTv from '../assets/icons/amenity-tv.svg';
+import amenityAircon from '../assets/icons/amenity-aircon.svg';
+import amenityWifi from '../assets/icons/amenity-wifi.svg';
+import amenityDoor from '../assets/icons/amenity-door.svg';
+import checkCircle from '../assets/icons/check-circle.svg';
+import sealCheck from '../assets/icons/seal-check.svg';
+import collapse from '../assets/icons/arrows-in.svg';
 /** Phosphor icons and social marks from the design system (Figma: Icons page). */
 const ICONS = {
   envelope,
@@ -112,6 +145,38 @@ const ICONS = {
   sortAscending,
   squaresFour,
   tour360,
+  link,
+  threads,
+  x,
+  discord,
+  sparkle,
+  tag,
+  timer,
+  floorplan,
+  share,
+  seeAll,
+  calendar,
+  calendarBlank,
+  window,
+  download,
+  expand,
+  amenityBed,
+  amenityStorage,
+  amenityDesk,
+  amenityMicrowave,
+  amenityFridge,
+  amenityCooktop,
+  amenityRangehood,
+  amenityKettle,
+  amenityRicecooker,
+  amenityToaster,
+  amenityTv,
+  amenityAircon,
+  amenityWifi,
+  amenityDoor,
+  checkCircle,
+  sealCheck,
+  collapse,
 };
 
 export type IconName = keyof typeof ICONS;

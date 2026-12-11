@@ -4,6 +4,7 @@ import Icon from '../Icon';
 import type { NavMode } from '../Nav';
 import { PROPERTY } from './propertyData';
 import './PropertyHero.css';
+import { useVersionB } from './variant';
 
 /** The page's sections, in order, for the section navigation */
 export const SECTIONS = [
@@ -31,6 +32,7 @@ export function goToSection(id: string) {
  * and back down under it when it returns.
  */
 const PropertyHero = forwardRef<HTMLElement, { navMode: NavMode }>(function PropertyHero({ navMode }, ref) {
+  const b = useVersionB();
   const slotRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -116,11 +118,11 @@ const PropertyHero = forwardRef<HTMLElement, { navMode: NavMode }>(function Prop
 
       <div className="v3-phero__content" ref={contentRef}>
         <div className="v3-phero__text">
-          <p className="type-eyebrow">{PROPERTY.country}</p>
-          <h1 id="v3-phero-title" className="type-h1">
+          {!b && <p className="type-eyebrow">{PROPERTY.country}</p>}
+          <h1 id="v3-phero-title" className={`type-h1${b ? ' type-serif' : ''}`}>
             {PROPERTY.brand} <em>{PROPERTY.place}</em>
           </h1>
-          <p className="type-body-lg">{PROPERTY.street}</p>
+          <p className="type-body-lg">{b ? `${PROPERTY.street}, ${PROPERTY.city}, ${PROPERTY.country}` : PROPERTY.street}</p>
         </div>
         <div className="v3-phero__ctas">
           <a

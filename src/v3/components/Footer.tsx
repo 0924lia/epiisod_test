@@ -12,15 +12,15 @@ const COLUMNS: { title: string; links: Link[] }[] = [
     title: 'Life @ epiisod',
     links: [
       { label: 'Why EPIISOD', href: '/v3/why-epiisod', bHref: '/v3/home-b/why-epiisod' },
-      { label: 'Blogs' },
+      { label: 'Blogs', bHref: '/v3/home-b/blogs' },
       { label: 'About Us', bHref: '/v3/home-b/about' },
-      { label: 'Promotions' },
+      { label: 'Promotions', bHref: '/v3/home-b/promotions' },
     ],
   },
   {
     title: 'Locations',
     links: [
-      { label: 'Macquarie Park', href: '/v3/locations/macquarie-park' },
+      { label: 'Macquarie Park', href: '/v3/locations/macquarie-park', bHref: '/v3/home-b/locations/macquarie-park' },
       { label: 'Bedford' },
       { label: 'MacKenzie', soon: true },
       { label: 'Fairway', soon: true },
@@ -51,7 +51,8 @@ const SOCIAL: { name: IconName; label: string }[] = [
  * Links to pages not designed yet render as plain labels.
  */
 /** mark (Figma 156:11579): the 156px E mark centred, opening into the wordmark as in v2 (FooterLogo) */
-export default function Footer({ variant = 'wordmark' }: { variant?: 'wordmark' | 'mark' }) {
+export default function Footer({ variant = 'wordmark' }: { variant?: 'wordmark' | 'mark' | 'simple' }) {
+  if (variant === 'simple') return <SimpleFooter />;
   return (
     <footer className="v3-footer v3-paper">
       <div className="v3-footer__leaf" aria-hidden />
@@ -122,6 +123,34 @@ export default function Footer({ variant = 'wordmark' }: { variant?: 'wordmark' 
             <span className="btn btn--lg btn--primary v3-footer__tour is-unlinked">Book a tour</span>
           </div>
         </nav>
+      </div>
+    </footer>
+  );
+}
+
+/**
+ * simple (Figma 235:30927): one line on the paper under a hairline: the copyright, the
+ * policies in the middle and "Need help? Contact us." For pages that are mostly a task (a room).
+ */
+function SimpleFooter() {
+  const policies = COLUMNS.find((c) => c.title === 'Policies & Support')!.links;
+  return (
+    <footer className="v3-footer v3-footer--simple v3-paper">
+      <div className="v3-footer__leaf" aria-hidden />
+      <div className="v3-page v3-footer__line">
+        <p className="v3-footer__link v3-footer__copy">© {new Date().getFullYear()} EPIISOD</p>
+        <nav aria-label="Policies">
+          <ul className="v3-footer__policies">
+            {policies.map((link) => (
+              <li key={link.label}>
+                <span className="v3-footer__link is-unlinked">{link.label}</span>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p className="v3-footer__link v3-footer__help">
+          Need help? <span className="v3-footer__contact is-unlinked">Contact us</span>.
+        </p>
       </div>
     </footer>
   );

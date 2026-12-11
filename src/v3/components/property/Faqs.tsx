@@ -4,6 +4,7 @@ import SectionHeading from '../SectionHeading';
 import { FAQS } from './faqContent';
 import { PROPERTY } from './propertyData';
 import './Faqs.css';
+import { useVersionB } from './variant';
 
 /**
  * Figma: FAQs (77:10601). The heading with CONTACT US and VIEW ALL FAQS beside a column of
@@ -11,6 +12,7 @@ import './Faqs.css';
  * independently of the others.
  */
 export default function Faqs() {
+  const b = useVersionB();
   const [open, setOpen] = useState<Set<number>>(new Set());
   const toggle = (i: number) =>
     setOpen((o) => {
@@ -24,17 +26,24 @@ export default function Faqs() {
     <section id="faqs" className="v3-faqs v3-section" aria-labelledby="v3-faqs-title">
       <div className="v3-page v3-faqs__page">
         <SectionHeading
+          serif={b}
           className="v3-faqs__heading"
           eyebrow="FAQs"
           headline={
             <span id="v3-faqs-title">
               Got questions about{' '}
-              <span className="v3-faqs__accent">
-                <em>
-                  {PROPERTY.brand} {PROPERTY.place}
-                </em>
-                ?
-              </span>
+              {b ? (
+                <span className="v3-faqs__accent">
+                  <span className="v3-faqs__brand">{PROPERTY.brand}</span> <em>{PROPERTY.place}?</em>
+                </span>
+              ) : (
+                <span className="v3-faqs__accent">
+                  <em>
+                    {PROPERTY.brand} {PROPERTY.place}
+                  </em>
+                  ?
+                </span>
+              )}
             </span>
           }
           description="General things you need to know before you move in."

@@ -3,6 +3,7 @@ import { CarouselControls, useCarouselGestures, useLoop } from '../LoopCarousel'
 import { goToSection } from './PropertyHero';
 import { PROMOS } from './propertyData';
 import './Promotions.css';
+import { useVersionB } from './variant';
 
 /**
  * The promotions twice over: with five, the cards two from the middle show at the screen's
@@ -19,6 +20,7 @@ const SLIDES = [...PROMOS, ...PROMOS];
  * card zooms its photo in slightly.
  */
 export default function Promotions() {
+  const b = useVersionB();
   const { active, step, offsets, styleOf, swipe } = useLoop(SLIDES.length, 2);
   const stageRef = useRef<HTMLDivElement>(null);
   useCarouselGestures(stageRef, step);
@@ -27,21 +29,23 @@ export default function Promotions() {
     <section id="promos" className="v3-promos v3-section v3-paper" aria-labelledby="v3-promos-title">
       <div className="v3-page">
         <div className="v3-promos__head">
-          <h2 id="v3-promos-title" className="type-h2">
+          <h2 id="v3-promos-title" className={`type-h2${b ? ' type-serif' : ''}`}>
             Latest <em>promotions</em>
           </h2>
           <div className="v3-promos__ctas">
             <span className="btn btn--primary is-unlinked">Book a tour</span>
-            <a
-              href="#rooms"
-              className="btn btn--secondary"
-              onClick={(e) => {
-                e.preventDefault();
-                goToSection('rooms');
-              }}
-            >
-              Find a room
-            </a>
+            {!b && (
+              <a
+                href="#rooms"
+                className="btn btn--secondary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  goToSection('rooms');
+                }}
+              >
+                Find a room
+              </a>
+            )}
           </div>
         </div>
 
@@ -54,10 +58,10 @@ export default function Promotions() {
                 </div>
                 <div className="v3-promo__body">
                   <div className="v3-promo__text">
-                    <h3 className="type-h4">{p.title}</h3>
+                    <h3 className={b ? 'type-serif v3-promo__title' : 'type-h4'}>{p.title}</h3>
                     <p className="type-body">{p.text}</p>
                   </div>
-                  <span className="btn btn--secondary btn--sm is-unlinked">Learn more</span>
+                  <span className={b ? 'v3-promo__more is-unlinked' : 'btn btn--secondary btn--sm is-unlinked'}>Learn more</span>
                 </div>
               </li>
             ))}

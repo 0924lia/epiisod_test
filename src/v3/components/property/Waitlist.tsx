@@ -4,6 +4,7 @@ import SignUpForm from '../SignUpForm';
 import { PROPERTY, ROOMS } from './propertyData';
 import '../Subscribe.css';
 import './Waitlist.css';
+import { useVersionB } from './variant';
 
 /**
  * Figma: Join the waitlist (77:10912; sent 90:8300). "All rooms booked? Join our waitlist"
@@ -13,6 +14,7 @@ import './Waitlist.css';
  * shares its styles.
  */
 export default function Waitlist() {
+  const b = useVersionB();
   return (
     <section id="waitlist" className="v3-subscribe v3-waitlist v3-section" aria-labelledby="v3-waitlist-title">
       <div className="v3-subscribe__bg" aria-hidden>
@@ -22,6 +24,7 @@ export default function Waitlist() {
       <div className="v3-page v3-subscribe__page">
         {/* Figma: 79:9229, a 2 × 2 grid: name, email / preferred room, SUBMIT */}
         <SignUpForm
+          serif={b}
           titleId="v3-waitlist-title"
           formClassName="v3-waitlist__form"
           eyebrow="Join the waitlist"

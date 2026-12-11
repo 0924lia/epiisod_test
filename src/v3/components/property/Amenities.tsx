@@ -3,6 +3,7 @@ import Icon from '../Icon';
 import SectionHeading from '../SectionHeading';
 import { AMENITY_GROUPS, FACADE, PROPERTY } from './propertyData';
 import './Amenities.css';
+import { useVersionB } from './variant';
 
 // three.js is big: only load the viewer when someone opens the 3D facade
 const BuildingViewer = lazy(() => import('./BuildingViewer'));
@@ -22,6 +23,7 @@ type Mode = 'photos' | '3d';
  * (in 3D, starting from the whole facade).
  */
 export default function Amenities() {
+  const b = useVersionB();
   const [mode, setMode] = useState<Mode>('photos');
   /** The amenity chosen (-1: none yet; Photos shows the first, 3D the whole facade) */
   const [chosen, setChosen] = useState(-1);
@@ -55,6 +57,7 @@ export default function Amenities() {
       <div className="v3-page v3-amenities__page">
         <div className="v3-amenities__copy">
           <SectionHeading
+            serif={b}
             eyebrow="Amenities"
             headline={
               <span id="v3-amenities-title">
@@ -160,7 +163,12 @@ export default function Amenities() {
 
           {/* Figma: Switch (Photos | 3D Facade) */}
           <div className="v3-switch" role="group" aria-label="Show">
-            <button type="button" className={mode === 'photos' ? 'is-active' : ''} aria-pressed={mode === 'photos'} onClick={() => setMode('photos')}>
+            <button
+              type="button"
+              className={mode === 'photos' ? 'is-active' : ''}
+              aria-pressed={mode === 'photos'}
+              onClick={() => setMode('photos')}
+            >
               <Icon name="image" />
               Photos
             </button>

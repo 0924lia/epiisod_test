@@ -38,9 +38,12 @@ export default function WhyHeroB() {
 
         // Each piece drifts up at its own rate while the hero scrolls out (depth)
         gsap.utils.toArray<HTMLElement>('[data-rate]').forEach((el) => {
+          // yPercent, not y: the rise-in on load animates y, and sharing it would leave this
+          // tween starting (and returning to) wherever the rise-in was when it was made
           gsap.to(el, {
-            y: -Number(el.dataset.rate),
+            yPercent: () => (-Number(el.dataset.rate) / el.offsetHeight) * 100,
             ease: 'none',
+            invalidateOnRefresh: true,
             scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
           });
         });

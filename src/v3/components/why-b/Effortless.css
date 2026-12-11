@@ -3,7 +3,7 @@
   position: relative;
   overflow: hidden;
   background:
-    url('../../assets/home-b/grain.svg') 0 0 / 1440px 700px repeat,
+    url('../../assets/home-b/grain-sand.svg') 0 0 / 1440px 700px repeat,
     var(--surface);
 }
 

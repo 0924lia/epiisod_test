@@ -23,7 +23,11 @@ const LIFE: PageLink[] = [
     href: "/v3/why-epiisod",
     bHref: "/v3/home-b/why-epiisod",
   },
-  { title: "Blogs", text: "Stories, guides and tips for city living." },
+  {
+    title: "Blogs",
+    text: "Stories, guides and tips for city living.",
+    bHref: "/v3/home-b/blogs",
+  },
   {
     title: "About us",
     text: "Who we are and what we believe in.",
@@ -32,6 +36,7 @@ const LIFE: PageLink[] = [
   {
     title: "Promotions",
     text: "Limited-time deals giving more value for your stay.",
+    bHref: "/v3/home-b/promotions",
   },
 ];
 
@@ -49,7 +54,7 @@ const COUNTRIES = [
     cities: [
       {
         city: "Sydney",
-        properties: [{ name: "Macquarie Park", href: "/v3/locations/macquarie-park" }],
+        properties: [{ name: "Macquarie Park", href: "/v3/locations/macquarie-park", bHref: "/v3/home-b/locations/macquarie-park" }],
       },
       {
         city: "Melbourne",
@@ -181,7 +186,7 @@ function LocationLinks({
               "href" in p && p.href ? (
                 <a
                   key={p.name}
-                  href={p.href}
+                  href={isVersionB() && "bHref" in p && p.bHref ? p.bHref : p.href}
                   className="v3-menu__link v3-menu__link--property"
                 >
                   <span className="v3-menu__title">{p.name}</span>

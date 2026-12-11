@@ -7,4 +7,10 @@
   .v3-about-hero {
     padding-block: 48px;
   }
+
+  /* The whole collage stays in the window, with the same 48 above and below it: on
+     shorter screens it scales down (in proportion) rather than running off the bottom */
+  .v3-about-hero__collage {
+    max-width: max(400px, calc((100svh - var(--header-height) - 96px) * 588 / 604));
+  }
 }

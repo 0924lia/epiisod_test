@@ -1,0 +1,327 @@
+/* ---------- Hero: sand with the grain, under the light nav ---------- */
+.v3-promo-hero {
+  margin-top: var(--header-height);
+  padding: var(--space-96) var(--page-margin);
+  background:
+    url('../../assets/home-b/grain-sand.svg') 0 0 / 1440px 700px repeat,
+    var(--surface);
+}
+
+.v3-promo-hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-48);
+}
+
+.v3-promo-hero__text {
+  display: flex;
+  flex: 0 1 588px;
+  flex-direction: column;
+  gap: var(--space-16);
+  color: var(--ink);
+}
+
+.v3-promo-hero__text > * {
+  margin: 0;
+}
+
+/* Figma: 510 × 294 */
+.v3-promo-hero__photo {
+  flex: 0 1 510px;
+  aspect-ratio: 510 / 294;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-promo-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Offers: white, three to a row ---------- */
+.v3-offers {
+  background: var(--surface-raised);
+}
+
+.v3-offers__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+}
+
+.v3-offers__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-64) var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.v3-offer__image {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+}
+
+.v3-offer__image .v3-fill-img {
+  transition: scale 900ms var(--ease-in-out);
+}
+
+.v3-offer:hover .v3-offer__image .v3-fill-img {
+  scale: 1.05;
+}
+
+/* Figma: Pill M with an icon: Brand, Accent or Outline */
+.v3-offer__tag {
+  position: absolute;
+  top: var(--space-16);
+  left: var(--space-16);
+  border: 1px solid transparent;
+}
+
+.v3-offer__tag.is-brand {
+  background: var(--surface-brand);
+  color: var(--on-brand);
+}
+
+.v3-offer__tag.is-accent {
+  background: var(--surface-accent);
+  color: var(--on-accent);
+}
+
+.v3-offer__tag.is-outline {
+  border-color: var(--hairline);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.v3-offer__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.v3-offer__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  color: var(--ink);
+}
+
+/* Headings serif/h5 */
+.v3-offer__title {
+  margin: 0;
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-line-height);
+  letter-spacing: var(--h5-letter-spacing);
+  font-weight: 400;
+}
+
+.v3-offer__description {
+  margin: 0;
+}
+
+/* Figma: Text button, Action, Brand, S */
+.v3-offer__more {
+  color: var(--ink-brand);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- Tablets: two to a row, the hero photo under the text ---------- */
+@media (max-width: 1023px) {
+  .v3-promo-hero {
+    padding-block: var(--space-64);
+  }
+
+  .v3-promo-hero__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .v3-promo-hero__text,
+  .v3-promo-hero__photo {
+    flex: none;
+  }
+
+  .v3-offers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-48) var(--space-24);
+  }
+}
+
+/* ---------- Phones: one to a row ---------- */
+@media (max-width: 767px) {
+  .v3-promo-hero {
+    padding-block: var(--space-48);
+  }
+
+  .v3-promo-hero__inner {
+    gap: var(--space-32);
+  }
+
+  .v3-offers__page {
+    gap: var(--space-32);
+  }
+
+  .v3-offers__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-48);
+  }
+
+  .v3-offer__image {
+    height: auto;
+    aspect-ratio: 342 / 214;
+  }
+}
+
+/* The "write your story" card leads straight into the subscribe section (both sand) */
+.v3-promob .v3-story-card {
+  padding-bottom: 0;
+}
+
+/* ---------- Hero with a featured offer (Figma 230:19032) ---------- */
+.v3-promo-hero.is-featured {
+  padding: var(--space-32) var(--page-margin) var(--space-64);
+}
+
+.v3-promo-hero__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.v3-promo-hero__title {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* The offer on the left, vertically centred against its 486 × 360 photo */
+.v3-promo-featured {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-64);
+}
+
+.v3-promo-featured__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-64);
+  min-width: 0;
+}
+
+.v3-promo-featured__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  color: var(--ink);
+}
+
+.v3-promo-featured__copy > * {
+  max-width: 880px;
+  margin: 0;
+}
+
+.v3-promo-featured__description {
+  display: -webkit-box;
+  max-width: 640px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.v3-promo-featured__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.v3-promo-featured__photo {
+  position: relative;
+  flex: 0 1 486px;
+  height: 360px;
+}
+
+.v3-promo-featured__image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-warm);
+}
+
+/* Figma: Feature Badge, white with a hairline stroke, over the photo's top edge, 32 in from the right */
+.v3-promo-featured__badge {
+  position: absolute;
+  z-index: 1;
+  top: -19px;
+  right: var(--space-32);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 23px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  color: var(--ink-brand);
+  font-family: var(--font-serif);
+  font-size: var(--h5-font-size);
+  line-height: var(--h5-line-height);
+  font-style: italic;
+  letter-spacing: var(--h1-letter-spacing);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .v3-promo-featured {
+    flex-direction: column-reverse;
+    gap: var(--space-48);
+  }
+
+  .v3-promo-featured__photo {
+    flex: none;
+    height: auto;
+    aspect-ratio: 486 / 360;
+  }
+
+  .v3-promo-featured__text {
+    gap: var(--space-32);
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-promo-hero.is-featured {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-48);
+  }
+
+  .v3-promo-featured__badge {
+    right: var(--space-16);
+    padding: 3px 15px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .v3-promo-featured__actions .btn {
+    flex: 1 1 0;
+  }
+}

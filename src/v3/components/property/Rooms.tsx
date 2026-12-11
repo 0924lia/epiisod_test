@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../Icon';
 import SectionHeading from '../SectionHeading';
 import RoomCard from './RoomCard';
+import { roomHref } from '../room-b/roomDetails';
 import { ROOMS, type RoomType } from './propertyData';
 import './Rooms.css';
+import { useVersionB } from './variant';
 
 type Filters = { type: RoomType | 'all'; price: string; term: string };
 
@@ -69,6 +71,7 @@ function Field({
  * quick filter. Rooms show as a 4-up grid of cards or as list rows.
  */
 export default function Rooms() {
+  const b = useVersionB();
   const [draft, setDraft] = useState<Filters>(ALL);
   const [filters, setFilters] = useState<Filters>(ALL);
   const [view, setView] = useState<'grid' | 'list'>('grid');
@@ -93,11 +96,7 @@ export default function Rooms() {
   const rooms = useMemo(() => {
     const [, lo, hi] = PRICE_OPTIONS.find(([l]) => l === filters.price) ?? PRICE_OPTIONS[0];
     const list = ROOMS.filter(
-      (r) =>
-        (filters.type === 'all' || r.type === filters.type) &&
-        r.price >= lo &&
-        r.price <= hi &&
-        (!availableOnly || r.available),
+      (r) => (filters.type === 'all' || r.type === filters.type) && r.price >= lo && r.price <= hi && (!availableOnly || r.available),
     );
     if (sort === 'asc') list.sort((a, b) => a.price - b.price);
     if (sort === 'desc') list.sort((a, b) => b.price - a.price);
@@ -115,6 +114,7 @@ export default function Rooms() {
       <div className="v3-page">
         <div className="v3-rooms__head">
           <SectionHeading
+            serif={b}
             eyebrow="Rooms"
             headline={
               <span id="v3-rooms-title">
@@ -169,12 +169,26 @@ export default function Rooms() {
 
         <div className="v3-rooms__controls">
           <div className="v3-rooms__view-controls">
-            <div className="v3-segment" role="group" aria-label="View">
-              <button type="button" className={view === 'grid' ? 'is-active' : ''} aria-pressed={view === 'grid'} aria-label="Grid view" onClick={() => setView('grid')}>
+            <div className={`v3-segment${b ? ' has-labels' : ''}`} role="group" aria-label="View">
+              <button
+                type="button"
+                className={view === 'grid' ? 'is-active' : ''}
+                aria-pressed={view === 'grid'}
+                aria-label="Grid view"
+                onClick={() => setView('grid')}
+              >
                 <Icon name="squaresFour" size={24} />
+                {b && 'Grid'}
               </button>
-              <button type="button" className={view === 'list' ? 'is-active' : ''} aria-pressed={view === 'list'} aria-label="List view" onClick={() => setView('list')}>
+              <button
+                type="button"
+                className={view === 'list' ? 'is-active' : ''}
+                aria-pressed={view === 'list'}
+                aria-label="List view"
+                onClick={() => setView('list')}
+              >
                 <Icon name="listBullets" size={24} />
+                {b && 'List'}
               </button>
             </div>
 
@@ -245,7 +259,7 @@ export default function Rooms() {
           <ul className={`v3-rooms__list is-${view}`}>
             {rooms.map((r) => (
               <li key={r.id}>
-                <RoomCard room={r} layout={view} />
+                <RoomCard room={r} layout={view} href={b ? roomHref(r) : undefined} />
               </li>
             ))}
           </ul>

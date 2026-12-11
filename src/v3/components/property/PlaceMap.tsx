@@ -22,9 +22,11 @@ const PLACE_ZOOM = 16;
  * wheel event with Ctrl held. A plain wheel or two-finger scroll is left to scroll the page.
  */
 // Leaflet's typings don't declare the handler class, though it's there at runtime
-const WheelZoom = (L.Map as unknown as {
-  ScrollWheelZoom: typeof L.Handler & { prototype: { _onWheelScroll: (e: WheelEvent) => void } };
-}).ScrollWheelZoom;
+const WheelZoom = (
+  L.Map as unknown as {
+    ScrollWheelZoom: typeof L.Handler & { prototype: { _onWheelScroll: (e: WheelEvent) => void } };
+  }
+).ScrollWheelZoom;
 const PinchZoom = WheelZoom.extend({
   _onWheelScroll(this: unknown, e: WheelEvent) {
     if (!e.ctrlKey) return;
