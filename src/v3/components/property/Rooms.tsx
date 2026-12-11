@@ -23,8 +23,9 @@ const PRICE_OPTIONS: [string, number, number][] = [
   ['Over AU$ 850', 850.01, Infinity],
 ];
 
-// Lease terms don't change the rooms on offer yet (every room has every term)
-const TERM_OPTIONS = ['All terms', '51 weeks', '43 weeks', 'Short stay (12+ weeks)'];
+// The lease lengths the offers are written for, and the short stay (Signature and Aspect
+// Studios only). Lease terms don't change the rooms on offer yet
+const TERM_OPTIONS = ['All terms', '52 weeks', '48 weeks', '44 weeks', '24 weeks', 'Short stay (12+ weeks)'];
 
 const SORTS = [
   { id: 'none', label: 'Recommended' },

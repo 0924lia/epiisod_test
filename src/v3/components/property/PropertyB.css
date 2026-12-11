@@ -202,3 +202,24 @@
 .v3-propertyb .v3-room__switch {
   z-index: 2;
 }
+
+/* Figma (Room card 230:20819): the saving on its own line, "3% OFF WITH DIRECT DEBIT" in a cream
+   pill with a tag, between the standard price and the sale price */
+.v3-propertyb .v3-room__promo.is-direct-debit {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-4);
+  margin: 0;
+  /* 24 tall with its border, as in Figma */
+  padding: 3px 11px;
+  border-color: var(--border-caution);
+  background: var(--surface-caution);
+  color: var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.v3-propertyb .v3-room--list .v3-room__promo.is-direct-debit {
+  align-self: flex-end;
+}

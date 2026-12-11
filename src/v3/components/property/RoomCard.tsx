@@ -1,19 +1,30 @@
 import { useState } from 'react';
 import Icon from '../Icon';
 import { PROPERTY, type Room } from './propertyData';
+import { useVersionB } from './variant';
 
 const money = (n: number) => `${PROPERTY.currency} ${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 /** Pricing: "From AU$ 740.00 wk / person", or the standard price struck through with the saving, then the sale price */
 function Pricing({ room, layout }: { room: Room; layout: 'grid' | 'list' }) {
+  const b = useVersionB();
   const off = room.was ? Math.round((1 - room.price / room.was) * 100) : 0;
   return (
     <div className={`v3-room__pricing${room.was ? ' is-discounted' : ''}`}>
       {room.was ? (
-        <p className="v3-room__standard">
-          From <s>{money(room.was)}</s>
-          {off > 0 && <span className="v3-room__promo">{off}% OFF</span>}
-        </p>
+        <>
+          <p className="v3-room__standard">
+            From <s>{money(room.was)}</s>
+            {off > 0 && !b && <span className="v3-room__promo">{off}% OFF</span>}
+          </p>
+          {/* Version B: the saving named, on its own line (Pill, Caution, S, with a tag) */}
+          {off > 0 && b && (
+            <p className="v3-room__promo is-direct-debit">
+              <Icon name="tag" size={14} />
+              {off}% off with Direct Debit
+            </p>
+          )}
+        </>
       ) : (
         layout === 'list' && <p className="v3-room__standard">From</p>
       )}
@@ -53,6 +64,7 @@ export default function RoomCard({ room, layout, href }: { room: Room; layout: '
   );
 
   const [plan, setPlan] = useState(false);
+  const b = useVersionB();
 
   if (layout === 'grid') {
     return (
@@ -65,7 +77,8 @@ export default function RoomCard({ room, layout, href }: { room: Room; layout: '
           <div className="v3-room__text">
             <p className="type-eyebrow v3-room__category">{room.category}</p>
             <h3 className="type-h4 v3-room__name">{name}</h3>
-            {room.options && <p className="v3-room__options">{room.options}</p>}
+            {/* Version B: a discounted card gives the views' line to the saving */}
+            {room.options && !(b && room.was) && <p className="v3-room__options">{room.options}</p>}
           </div>
           <Pricing room={room} layout="grid" />
         </div>

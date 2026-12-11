@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Icon, { type IconName } from '../Icon';
 import { PROPERTY, type Room } from '../property/propertyData';
 import RoomModal from './RoomModal';
-import { CHECK_INS, TERMS, offersFor, viewsOf, type RoomOffer, type ViewId } from './roomDetails';
+import { CHECK_INS, offersFor, termsFor, viewsOf, type RoomOffer, type ViewId } from './roomDetails';
 
 const money = (n: number) => `${PROPERTY.currency} ${Math.round(n).toLocaleString('en-AU')}`;
 
@@ -133,7 +133,7 @@ export default function BookingCard({ room }: { room: Room }) {
               label="Term"
               icon="calendarBlank"
               placeholder="Choose term"
-              options={TERMS}
+              options={termsFor(room)}
               value={term}
               onChange={setTerm}
               error={tried && missing.term}
