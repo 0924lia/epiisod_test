@@ -67,12 +67,12 @@
   outline-offset: 2px;
 }
 
-/* The questions on a white card (12 / 24 padding), 32 between them; the last without a rule */
+/* The questions on a white card (12 / 24 padding), 4 between them; the last without a rule */
 .v3-faqsb__list {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-32);
+  gap: var(--space-4);
   min-width: 0;
   margin: 0;
   padding: var(--space-12) var(--space-24);
@@ -128,6 +128,5 @@
 
   .v3-faqsb__list {
     padding: var(--space-4) var(--space-16);
-    gap: var(--space-16);
   }
 }
