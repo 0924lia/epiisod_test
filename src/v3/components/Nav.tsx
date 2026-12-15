@@ -47,7 +47,7 @@ const CONTACT: PageLink[] = [
     text: "Questions about rooms or tours? Get in touch.",
     bHref: "/v3/home-b/contact",
   },
-  { title: "FAQs", text: "Quick answers on leases, pricing and moving in." },
+  { title: "FAQs", text: "Quick answers on leases, pricing and moving in.", bHref: "/v3/home-b/faqs" },
 ];
 
 const COUNTRIES = [

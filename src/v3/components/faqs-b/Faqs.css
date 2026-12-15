@@ -1,0 +1,133 @@
+/* ---------- Figma: FAQs (version B), Hero (250:11733) ---------- */
+/* Sand with the grain; 48 above, 64 below */
+.v3-faqsb {
+  margin-top: var(--header-height);
+  padding: var(--space-48) var(--page-margin) var(--space-64);
+  background:
+    url('../../assets/home-b/grain-sand.svg') 0 0 / 1440px 700px repeat,
+    var(--surface);
+}
+
+/* The heading and tags (486) beside the questions, 24 apart */
+.v3-faqsb__page {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.v3-faqsb__side {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex: 0 0 486px;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.v3-faqsb__side h1 {
+  margin: 0;
+}
+
+/* Category tags: white pills on a hairline (Pill, Neutral, M); the chosen one a mahogany Tag */
+.v3-faqsb__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.v3-faqsb__tag {
+  padding: var(--space-4) var(--space-16);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.v3-faqsb__tag:hover {
+  border-color: var(--border-strong);
+}
+
+.v3-faqsb__tag.is-active {
+  border-color: var(--ink-accent);
+  background: var(--surface-deep);
+  color: var(--on-brand);
+}
+
+.v3-faqsb__tag:focus-visible {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
+}
+
+/* The questions on a white card (12 / 24 padding), 32 between them; the last without a rule */
+.v3-faqsb__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-32);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  list-style: none;
+}
+
+.v3-faqsb__list .v3-accordion {
+  padding-top: var(--space-16);
+}
+
+.v3-faqsb__list .v3-accordion:last-child {
+  border-bottom: 0;
+}
+
+.v3-faqsb__list .v3-accordion h2 {
+  margin: 0;
+  font: inherit;
+}
+
+/* The page under it: the story card on sand, then the light sign-up */
+.v3-faqsb-page .v3-story-card {
+  padding-bottom: 0;
+}
+
+/* Tablet and phones: the heading and tags over the questions */
+@media (max-width: 1023px) {
+  .v3-faqsb__page {
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  .v3-faqsb__side {
+    position: static;
+    flex: none;
+  }
+
+  .v3-faqsb__list {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-faqsb {
+    padding-top: var(--space-32);
+    padding-bottom: var(--space-48);
+  }
+
+  .v3-faqsb__tags {
+    gap: var(--space-8);
+  }
+
+  .v3-faqsb__list {
+    padding: var(--space-4) var(--space-16);
+    gap: var(--space-16);
+  }
+}

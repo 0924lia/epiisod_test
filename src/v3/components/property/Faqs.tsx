@@ -49,8 +49,20 @@ export default function Faqs() {
           description="General things you need to know before you move in."
           actions={
             <>
-              <span className="btn btn--primary is-unlinked">Contact us</span>
-              <span className="btn btn--secondary is-unlinked">View all FAQs</span>
+              {b ? (
+                <a className="btn btn--primary" href="/v3/home-b/contact">
+                  Contact us
+                </a>
+              ) : (
+                <span className="btn btn--primary is-unlinked">Contact us</span>
+              )}
+              {b ? (
+                <a className="btn btn--secondary" href="/v3/home-b/faqs">
+                  View all FAQs
+                </a>
+              ) : (
+                <span className="btn btn--secondary is-unlinked">View all FAQs</span>
+              )}
             </>
           }
         />

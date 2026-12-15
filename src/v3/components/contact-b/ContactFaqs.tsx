@@ -46,7 +46,11 @@ export default function ContactFaqs() {
             </span>
           }
           description="General things you need to know before you move in."
-          actions={<span className="btn btn--primary is-unlinked">Visit FAQs</span>}
+          actions={
+            <a className="btn btn--primary" href="/v3/home-b/faqs">
+              Visit FAQs
+            </a>
+          }
         />
 
         <ul className="v3-faqs__list v3-contact-faqs__list">

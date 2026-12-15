@@ -27,7 +27,7 @@ const COLUMNS: { title: string; links: Link[] }[] = [
       { label: 'Stirling', soon: true },
     ],
   },
-  { title: 'Contact', links: [{ label: 'Contact Us', bHref: '/v3/home-b/contact' }, { label: 'FAQs' }] },
+  { title: 'Contact', links: [{ label: 'Contact Us', bHref: '/v3/home-b/contact' }, { label: 'FAQs', bHref: '/v3/home-b/faqs' }] },
   {
     title: 'Policies & Support',
     links: [
