@@ -4,6 +4,9 @@ import Icon from '../Icon';
 import type { NavMode } from '../Nav';
 import { PROPERTY } from './propertyData';
 import './PropertyHero.css';
+import GalleryModal from './GalleryModal';
+import TourModal from './TourModal';
+import VideoModal from './VideoModal';
 import { useVersionB } from './variant';
 
 /** The page's sections, in order, for the section navigation */
@@ -38,6 +41,10 @@ const PropertyHero = forwardRef<HTMLElement, { navMode: NavMode }>(function Prop
   const contentRef = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
+  // The 360 tour, in a pop-up
+  const [tour, setTour] = useState(false);
+  const [video, setVideo] = useState(false);
+  const [photos, setPhotos] = useState(false);
 
   // Pinned as soon as the page moves (it stays where it starts, under the main bar); track
   // the section in view
@@ -140,20 +147,23 @@ const PropertyHero = forwardRef<HTMLElement, { navMode: NavMode }>(function Prop
           </a>
         </div>
         <div className="v3-phero__media">
-          <span className="v3-phero__media-link is-unlinked">
+          <button type="button" className="v3-phero__media-link" onClick={() => setVideo(true)}>
             <Icon name="playCircle" size={20} />
             Property video
-          </span>
-          <span className="v3-phero__media-link is-unlinked">
+          </button>
+          <button type="button" className="v3-phero__media-link" onClick={() => setTour(true)}>
             <Icon name="tour360" size={20} />
             360 virtual tour
-          </span>
-          <span className="v3-phero__media-link is-unlinked">
+          </button>
+          <button type="button" className="v3-phero__media-link" onClick={() => setPhotos(true)}>
             <Icon name="image" size={20} />
             See all photos
-          </span>
+          </button>
         </div>
       </div>
+      {tour && <TourModal onClose={() => setTour(false)} />}
+      {video && <VideoModal onClose={() => setVideo(false)} />}
+      {photos && <GalleryModal onClose={() => setPhotos(false)} />}
     </section>
   );
 });

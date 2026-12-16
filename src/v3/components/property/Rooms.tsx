@@ -1,8 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import Dropdown from '../Dropdown';
 import Icon from '../Icon';
 import SectionHeading from '../SectionHeading';
 import RoomCard from './RoomCard';
+import RoomControls, { type SortId } from './RoomControls';
 import { roomHref } from '../room-b/roomDetails';
 import { ROOMS, type RoomType } from './propertyData';
 import './Rooms.css';
@@ -27,12 +28,6 @@ const PRICE_OPTIONS: [string, number, number][] = [
 // The lease lengths the offers are written for, and the short stay (Signature and Aspect
 // Studios only). Lease terms don't change the rooms on offer yet
 const TERM_OPTIONS = ['All terms', '52 weeks', '48 weeks', '44 weeks', '24 weeks', 'Short stay (12+ weeks)'];
-
-const SORTS = [
-  { id: 'none', label: 'Recommended' },
-  { id: 'asc', label: 'Price: Low - High' },
-  { id: 'desc', label: 'Price: High - Low' },
-] as const;
 
 const ALL: Filters = { type: 'all', price: PRICE_OPTIONS[0][0], term: TERM_OPTIONS[0] };
 
@@ -71,23 +66,8 @@ export default function Rooms() {
   const [draft, setDraft] = useState<Filters>(ALL);
   const [filters, setFilters] = useState<Filters>(ALL);
   const [view, setView] = useState<'grid' | 'list'>('grid');
-  const [sort, setSort] = useState<(typeof SORTS)[number]['id']>('none');
-  const [sortOpen, setSortOpen] = useState(false);
+  const [sort, setSort] = useState<SortId>('none');
   const [availableOnly, setAvailableOnly] = useState(false);
-  const sortRef = useRef<HTMLDivElement>(null);
-
-  // Close the sort menu on a click elsewhere or Escape
-  useEffect(() => {
-    if (!sortOpen) return;
-    const onDown = (e: PointerEvent) => !sortRef.current?.contains(e.target as Node) && setSortOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSortOpen(false);
-    document.addEventListener('pointerdown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', onDown);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [sortOpen]);
 
   const rooms = useMemo(() => {
     const [, lo, hi] = PRICE_OPTIONS.find(([l]) => l === filters.price) ?? PRICE_OPTIONS[0];
@@ -166,99 +146,17 @@ export default function Rooms() {
           </form>
         </div>
 
-        <div className="v3-rooms__controls">
-          <div className="v3-rooms__view-controls">
-            <div className={`v3-segment${b ? ' has-labels' : ''}`} role="group" aria-label="View">
-              <button
-                type="button"
-                className={view === 'grid' ? 'is-active' : ''}
-                aria-pressed={view === 'grid'}
-                aria-label="Grid view"
-                onClick={() => setView('grid')}
-              >
-                <Icon name="squaresFour" size={24} />
-                {b && 'Grid'}
-              </button>
-              <button
-                type="button"
-                className={view === 'list' ? 'is-active' : ''}
-                aria-pressed={view === 'list'}
-                aria-label="List view"
-                onClick={() => setView('list')}
-              >
-                <Icon name="listBullets" size={24} />
-                {b && 'List'}
-              </button>
-            </div>
-
-            <div className="v3-rooms__sort" ref={sortRef}>
-              <button
-                type="button"
-                className="v3-segment v3-rooms__sort-button"
-                aria-haspopup="listbox"
-                aria-expanded={sortOpen}
-                onClick={() => setSortOpen(!sortOpen)}
-              >
-                <Icon name="sortAscending" size={24} />
-                {sort === 'none' ? 'Sort' : SORTS.find((s) => s.id === sort)!.label}
-              </button>
-              {sortOpen && (
-                <ul className="v3-dropdown v3-rooms__sort-menu" role="listbox" aria-label="Sort rooms">
-                  {SORTS.map((s) => (
-                    <li
-                      key={s.id}
-                      role="option"
-                      aria-selected={sort === s.id}
-                      className={`v3-dropdown__item${sort === s.id ? ' is-selected' : ''}`}
-                      tabIndex={0}
-                      onClick={() => {
-                        setSort(s.id);
-                        setSortOpen(false);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setSort(s.id);
-                          setSortOpen(false);
-                        }
-                      }}
-                    >
-                      {s.label}
-                      {sort === s.id && <Icon name="check" />}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {/* Figma: Toggle */}
-            <label className="v3-toggle">
-              <input type="checkbox" role="switch" checked={availableOnly} onChange={(e) => setAvailableOnly(e.target.checked)} />
-              <span className="v3-toggle__track" aria-hidden />
-              Only show available rooms
-            </label>
-          </div>
-
-          <div className="v3-rooms__quick" role="group" aria-label="Room type">
-            {/* Version B: labelled, in its own sand box (Figma 238:10817) */}
-            {b && (
-              <span className="v3-rooms__quick-label" aria-hidden>
-                Room type
-              </span>
-            )}
-            {(['all', 'Studio', 'Shared'] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                className={`pill v3-rooms__chip${filters.type === t ? ' is-active' : ''}`}
-                aria-pressed={filters.type === t}
-                onClick={() => quick(t)}
-              >
-                {t === 'all' ? 'ALL' : t.toUpperCase()}
-              </button>
-            ))}
-          </div>
-        </div>
+        <RoomControls
+          view={view}
+          onView={setView}
+          sort={sort}
+          onSort={setSort}
+          availableOnly={availableOnly}
+          onAvailableOnly={setAvailableOnly}
+          type={filters.type}
+          onType={quick}
+          labels={b}
+        />
 
         {rooms.length ? (
           <ul className={`v3-rooms__list is-${view}`}>

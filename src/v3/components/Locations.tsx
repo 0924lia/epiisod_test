@@ -30,7 +30,8 @@ const COUNTRIES: Country[] = [
     properties: [
       {
         name: 'Macquarie Park',
-        href: '/v3/locations/macquarie-park',
+        // The version B property page (only the homepage's contained cards link, and that's /v3/home-b)
+        href: '/v3/home-b/locations/macquarie-park',
         city: 'Sydney',
         image: macquariePark,
         text: 'Studios and shared apartments, a short walk from Macquarie University and the metro.',

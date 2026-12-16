@@ -49,7 +49,9 @@ export default function PromotionsHero() {
               <a className="btn btn--secondary" href={offerHref(offer)}>
                 Learn more
               </a>
-              <span className="btn btn--primary is-unlinked">Book a room</span>
+              <a className="btn btn--primary" href="/v3/home-b/find-a-room">
+                Book a room
+              </a>
             </div>
           </div>
           <div className="v3-promo-featured__photo">

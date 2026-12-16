@@ -13,6 +13,8 @@ type Props = {
   variant?: 'classic' | 'serif';
   search: SearchValues;
   onSearchChange: (values: SearchValues) => void;
+  /** Where FIND A ROOM goes, with the choices in the address (version B: the Find a room page) */
+  action?: string;
 };
 
 /**
@@ -20,7 +22,7 @@ type Props = {
  * overlay, the centred h1 and line, and the Glass dark search bar. The navigation sits
  * over it (fixed, see Nav).
  */
-const Hero = forwardRef<HTMLElement, Props>(function Hero({ search, onSearchChange, variant = 'classic' }, ref) {
+const Hero = forwardRef<HTMLElement, Props>(function Hero({ search, onSearchChange, variant = 'classic', action }, ref) {
   const serif = variant === 'serif';
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -106,7 +108,17 @@ const Hero = forwardRef<HTMLElement, Props>(function Hero({ search, onSearchChan
         </div>
 
         {/* Figma: Search bar, Surface=Glass dark; FIND A ROOM is Primary with a glass edge */}
-        <form className="v3-search" id="v3-search" onSubmit={(e) => e.preventDefault()} aria-label="Find a room">
+        <form
+          className="v3-search"
+          id="v3-search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!action) return;
+            const query = new URLSearchParams(Object.entries(search).filter(([, v]) => v)).toString();
+            window.location.href = query ? `${action}?${query}` : action;
+          }}
+          aria-label="Find a room"
+        >
           {SEARCH_FIELDS.map((field) => (
             <div key={field.key} className="v3-search__field">
               <span className="type-eyebrow" id={`v3-search-${field.key}`}>
@@ -121,7 +133,7 @@ const Hero = forwardRef<HTMLElement, Props>(function Hero({ search, onSearchChan
               />
             </div>
           ))}
-          {/* Leads to the search results page once it's designed; does nothing yet */}
+          {/* Version B: opens the Find a room page; elsewhere it does nothing yet */}
           <button type="submit" className="btn btn--sm btn--primary v3-search__submit">
             Find a room
           </button>

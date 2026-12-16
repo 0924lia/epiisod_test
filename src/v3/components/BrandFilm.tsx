@@ -9,7 +9,7 @@ import { useYouTube } from './useYouTube';
 import './BrandFilm.css';
 
 /** Placeholder film until the brand video is ready (YouTube). */
-const VIDEO_ID = 'iVV4pynBL5Y';
+export const VIDEO_ID = 'iVV4pynBL5Y';
 /** Scroll (share of the screen height) over which the card opens to full screen. */
 const EXPAND = 0.35;
 /** Controls fade out after this long without pointer movement while playing (ms). */

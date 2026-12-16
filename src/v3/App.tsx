@@ -15,6 +15,7 @@ import PropertyPageB from './pages/PropertyPageB';
 import RoomPageB from './pages/RoomPageB';
 import ContactPageB from './pages/ContactPageB';
 import FaqsPageB from './pages/FaqsPageB';
+import FindRoomsPageB from './pages/FindRoomsPageB';
 
 const PAGES: Record<string, () => JSX.Element> = {
   // The homepage's second version (Figma 148:9913), to compare with /v3
@@ -26,6 +27,7 @@ const PAGES: Record<string, () => JSX.Element> = {
   '/v3/home-b/promotions': PromotionsPageB,
   '/v3/home-b/contact': ContactPageB,
   '/v3/home-b/faqs': FaqsPageB,
+  '/v3/home-b/find-a-room': FindRoomsPageB,
   '/v3/home-b/locations/macquarie-park': PropertyPageB,
   '/v3/why-epiisod': WhyPage,
   '/v3/locations/macquarie-park': PropertyPage,

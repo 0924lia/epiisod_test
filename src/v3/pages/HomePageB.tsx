@@ -24,7 +24,7 @@ export default function HomePageB() {
     <>
       <Nav heroRef={heroRef} />
       <main className="v3-home">
-        <Hero ref={heroRef} variant="serif" search={search} onSearchChange={setSearch} />
+        <Hero ref={heroRef} variant="serif" search={search} onSearchChange={setSearch} action="/v3/home-b/find-a-room" />
         {/* One paper background behind both (Figma: the "sections" frame), so the texture runs
             on continuously rather than restarting at the film */}
         <div className="v3-paper v3-home__paper">

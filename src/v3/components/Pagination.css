@@ -1,0 +1,71 @@
+/* ---------- Pagination (Desktop): arrows around up to seven 48 round pages ---------- */
+.v3-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.v3-pagination__pages {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v3-pagination__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  letter-spacing: var(--button-sm-letter-spacing);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.v3-pagination__item:hover:not(.is-current):not(.is-gap) {
+  background: var(--surface-warm);
+}
+
+.v3-pagination__item.is-current {
+  background: var(--surface-brand);
+  color: var(--on-brand);
+  cursor: default;
+}
+
+.v3-pagination__item.is-gap {
+  cursor: default;
+}
+
+.v3-pagination__status {
+  display: none;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+}
+
+@media (max-width: 767px) {
+  /* Figma: Pagination, Mobile: Previous · Page 2 of 12 · Next */
+  .v3-pagination {
+    gap: var(--space-24);
+  }
+
+  .v3-pagination__pages {
+    display: none;
+  }
+
+  .v3-pagination__status {
+    display: block;
+  }
+}

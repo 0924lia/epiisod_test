@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { scrollToY } from '../../../lib/smoothScroll';
 import Icon from '../Icon';
+import Pagination from '../Pagination';
 import SectionHeading from '../SectionHeading';
 import FillImg from '../why-b/FillImg';
 import AuthorName from './AuthorName';
@@ -14,15 +15,6 @@ const AUDIENCES: { value: Audience | 'all'; label: string }[] = [
   { value: 'parents', label: 'For parents' },
   { value: 'students', label: 'For students' },
 ];
-
-/** Figma: Pagination items: the first and last page, the current one with its neighbours,
-    and an ellipsis for each gap, at most 7 */
-function pageItems(page: number, pages: number): (number | '…')[] {
-  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
-  if (page <= 4) return [1, 2, 3, 4, 5, '…', pages];
-  if (page >= pages - 3) return [1, '…', pages - 4, pages - 3, pages - 2, pages - 1, pages];
-  return [1, '…', page - 1, page, page + 1, '…', pages];
-}
 
 /**
  * Figma: Blogs (version B), Good reads (225:13931). The heading with a search field, the
@@ -185,50 +177,7 @@ export default function BlogList() {
               </div>
             )}
 
-            {pages > 1 && (
-              <nav className="v3-pagination" aria-label="Pagination">
-                <button
-                  type="button"
-                  className="v3-arrow"
-                  aria-label="Previous page"
-                  disabled={current === 1}
-                  onClick={() => goTo(current - 1)}
-                >
-                  <Icon name="caretLeft" size={24} />
-                </button>
-                <ul className="v3-pagination__pages">
-                  {pageItems(current, pages).map((it, i) => (
-                    <li key={i}>
-                      {it === '…' ? (
-                        <span className="v3-pagination__item is-gap">…</span>
-                      ) : (
-                        <button
-                          type="button"
-                          className={`v3-pagination__item${it === current ? ' is-current' : ''}`}
-                          aria-current={it === current ? 'page' : undefined}
-                          aria-label={`Page ${it}`}
-                          onClick={() => it !== current && goTo(it)}
-                        >
-                          {it}
-                        </button>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                <p className="v3-pagination__status">
-                  Page {current} of {pages}
-                </p>
-                <button
-                  type="button"
-                  className="v3-arrow"
-                  aria-label="Next page"
-                  disabled={current === pages}
-                  onClick={() => goTo(current + 1)}
-                >
-                  <Icon name="caretRight" size={24} />
-                </button>
-              </nav>
-            )}
+            {pages > 1 && <Pagination page={current} pages={pages} onChange={goTo} />}
           </div>
         </div>
       </div>

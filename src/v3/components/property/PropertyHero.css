@@ -196,6 +196,21 @@
   /* 96 below the buttons, with the column's 32 gap */
 }
 
+/* (360 VIRTUAL TOUR is a button: it opens the tour pop-up) */
+button.v3-phero__media-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.v3-phero__media-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .v3-phero__media-link {
   display: inline-flex;
   align-items: center;

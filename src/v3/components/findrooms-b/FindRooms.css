@@ -1,0 +1,179 @@
+/*
+ * Find a room (Figma 252:22419). The page sits in .v3-propertyb for the version B view
+ * controls and card links; its cards are Room card, Type=Find rooms, which keep the
+ * design system's own look (green sans names, a rounded 180 photo over a 240 body).
+ */
+
+/* ---------- Hero: the rooftop photo, the heading and the search half over its foot ---------- */
+.v3-frhero {
+  padding: 0 var(--page-margin) var(--space-48);
+  background: var(--surface);
+}
+
+.v3-frhero__top {
+  position: relative;
+  margin: 0 calc(-1 * var(--page-margin));
+  padding: calc(var(--header-height) + var(--space-48)) var(--page-margin) calc(56px + 61px);
+}
+
+.v3-frhero__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Figma: the photo turned to face the other way, cropped low, under a 40% glass-dark overlay */
+.v3-frhero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 87%;
+  transform: scaleX(-1);
+}
+
+.v3-frhero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--surface-glass-dark);
+}
+
+.v3-frhero__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  color: var(--on-brand);
+}
+
+.v3-frhero__text > * {
+  max-width: 996px;
+}
+
+.v3-frhero__text h1 {
+  margin: 0;
+}
+
+/* Figma: Search bar, Surface=Solid (white card, hairline) */
+.v3-frhero__form {
+  position: relative;
+  display: flex;
+  margin-top: -61px;
+  align-items: flex-end;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.v3-frhero__submit {
+  flex: none;
+}
+
+/* ---------- Results ---------- */
+.v3-findrooms {
+  padding: 0 var(--page-margin) var(--space-96);
+  background: var(--surface);
+}
+
+/* "8 rooms match · from AU$627 / wk" (Text/pill) */
+.v3-findrooms__count {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  outline: none;
+}
+
+.v3-findrooms .v3-rooms__controls {
+  margin-top: var(--space-48);
+}
+
+.v3-findrooms .v3-pagination {
+  justify-content: center;
+  margin-top: var(--space-48);
+}
+
+/* ---------- Room card, Type=Find rooms ---------- */
+.v3-findrooms .v3-room__name {
+  color: var(--ink-brand);
+  font-family: var(--font-sans);
+  font-size: var(--h4-font-size);
+  line-height: var(--h4-line-height);
+  letter-spacing: var(--h4-letter-spacing);
+  font-weight: 700;
+}
+
+.v3-findrooms .v3-room--grid .v3-room__image {
+  border-radius: var(--radius-card);
+}
+
+.v3-findrooms .v3-room--grid .v3-room__body {
+  gap: var(--space-16);
+  min-height: 240px;
+  padding: var(--space-24);
+}
+
+/* Location: Pill, Neutral, M with the MapPin icon, at the foot of the photo */
+.v3-room__location {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: calc(100% - 32px);
+  padding: 3px 15px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: var(--button-sm-font-size);
+  line-height: var(--button-sm-line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* List: above the Photo / Floor plan switch */
+.v3-room--list .v3-room__location {
+  bottom: 72px;
+}
+
+@media (max-width: 1023px) {
+  .v3-frhero__form {
+    flex-wrap: wrap;
+  }
+
+  .v3-frhero__form .v3-field {
+    flex: 1 1 180px;
+  }
+
+  .v3-frhero__submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .v3-frhero__top {
+    padding-bottom: calc(var(--space-32) + 61px);
+  }
+
+  .v3-frhero__form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-16);
+  }
+
+  .v3-frhero__form .v3-field {
+    flex: none;
+  }
+
+  .v3-findrooms .v3-rooms__controls {
+    margin-top: var(--space-32);
+  }
+}

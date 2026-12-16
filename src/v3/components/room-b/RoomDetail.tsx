@@ -5,6 +5,8 @@ import BookingCard from './BookingCard';
 import Lightbox from './Lightbox';
 import PlanModal from './PlanModal';
 import RoomFaqs from './RoomFaqs';
+import TourModal from '../property/TourModal';
+import { tourForRoom } from '../property/tours';
 import RoomLocation from './RoomLocation';
 import RoomSubnav, { goToRoomSection } from './RoomSubnav';
 import { AMENITIES, VIEWS, detailOf, planOf, viewsOf } from './roomDetails';
@@ -19,7 +21,7 @@ export default function RoomDetail({ room }: { room: Room }) {
   const detail = detailOf(room);
   const views = viewsOf(room).filter((v) => VIEWS[v].image);
   const plan = planOf(room);
-  const [viewer, setViewer] = useState<{ kind: 'photos'; start: number } | { kind: 'plan' } | null>(null);
+  const [viewer, setViewer] = useState<{ kind: 'photos'; start: number } | { kind: 'plan' } | { kind: 'tour' } | null>(null);
   const [copied, setCopied] = useState(false);
 
   const photos = detail.gallery.map((src, i) => ({ src, alt: `${room.name}, photo ${i + 1} of ${detail.gallery.length}` }));
@@ -90,10 +92,10 @@ export default function RoomDetail({ room }: { room: Room }) {
                   <Icon name="floorplan" />
                   Floor plan
                 </button>
-                <a className="v3-roomb__action" href={PROPERTY.experience} target="_blank" rel="noreferrer">
+                <button type="button" className="v3-roomb__action" onClick={() => setViewer({ kind: 'tour' })}>
                   <Icon name="tour360" />
                   Virtual tour
-                </a>
+                </button>
                 <button type="button" className="v3-roomb__action" onClick={share}>
                   <Icon name="share" />
                   {copied ? 'Link copied' : 'Share'}
@@ -203,6 +205,8 @@ export default function RoomDetail({ room }: { room: Room }) {
       {viewer?.kind === 'photos' && (
         <Lightbox images={photos} start={viewer.start} label={`${room.name} photos`} onClose={() => setViewer(null)} />
       )}
+      {/* The room's own 360 tour (or the first, for a room without one) */}
+      {viewer?.kind === 'tour' && <TourModal start={tourForRoom(room.id)?.id} onClose={() => setViewer(null)} />}
       {viewer?.kind === 'plan' && (
         <PlanModal
           src={plan}

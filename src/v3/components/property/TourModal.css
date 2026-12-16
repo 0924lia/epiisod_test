@@ -1,0 +1,334 @@
+/* The tour pop-up: the map window, a sand panel of tabs beside the tour */
+.v3-roommodal.is-map .v3-roommodal__card.v3-tourmodal {
+  flex-direction: row;
+  height: min(760px, calc(100svh - 160px));
+}
+
+.v3-tourmodal__side {
+  display: flex;
+  flex: 0 0 280px;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-height: 0;
+  padding: var(--space-24) var(--space-16) var(--space-16);
+  border-right: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.v3-tourmodal__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0 var(--space-8);
+}
+
+.v3-tourmodal__title > * {
+  margin: 0;
+}
+
+.v3-tourmodal__title .type-eyebrow,
+.v3-tourmodal__group-title {
+  color: var(--ink-muted);
+}
+
+/* The tabs scroll on their own if the window is short */
+.v3-tourmodal__tabs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-height: 0;
+  /* A thin bar in its own lane at the panel's edge, clear of the tabs */
+  margin-right: calc(-1 * var(--space-12));
+  padding-right: var(--space-8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-disabled) transparent;
+}
+
+.v3-tourmodal__group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v3-tourmodal__group-title {
+  margin: 0 0 var(--space-8);
+  padding: 0 var(--space-8);
+}
+
+/* A tab: the room or space; hover white, the chosen one a mahogany pill (as the section bar) */
+.v3-tourmodal__tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--space-8) var(--space-16);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.v3-tourmodal__tab:hover {
+  background: var(--surface-raised);
+}
+
+.v3-tourmodal__tab.is-active {
+  background: var(--surface-deep);
+  color: var(--on-brand);
+}
+
+.v3-tourmodal__tab:focus-visible {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
+}
+
+/* Sand while the tour loads */
+.v3-tourmodal__frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+}
+
+.v3-tourmodal__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tablet and phones: the title, then the tabs in one row swiped sideways, the tour under them */
+@media (max-width: 1023px) {
+  .v3-roommodal.is-map .v3-roommodal__card.v3-tourmodal {
+    flex-direction: column;
+  }
+
+  .v3-tourmodal__side {
+    flex: none;
+    gap: var(--space-12);
+    padding: var(--space-16) 0 var(--space-12);
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .v3-tourmodal__title {
+    padding: 0 var(--space-16);
+  }
+
+  .v3-tourmodal__tabs {
+    flex-direction: row;
+    gap: var(--space-16);
+    padding: 0 var(--space-16);
+    margin-right: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+  }
+
+  .v3-tourmodal__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .v3-tourmodal__group {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  /* The group names become small labels at the start of each run */
+  .v3-tourmodal__group-title {
+    flex: none;
+    margin: 0 var(--space-4) 0 0;
+    padding: 0;
+  }
+
+  .v3-tourmodal__group + .v3-tourmodal__group {
+    padding-left: var(--space-16);
+    border-left: 1px solid var(--hairline);
+  }
+
+  .v3-tourmodal__tab {
+    min-height: 36px;
+    white-space: nowrap;
+  }
+}
+
+/* The property video: a 16:9 window as wide as fits the screen, the film filling it */
+.v3-roommodal.is-map .v3-roommodal__card.v3-videomodal {
+  width: min(100%, calc((100svh - 160px) * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.v3-videomodal iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- See all photos: the chosen photo large, the rest as small squares below ---------- */
+.v3-roommodal.is-map .v3-roommodal__card.v3-gallerymodal {
+  height: min(860px, calc(100svh - 120px));
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.v3-gallerymodal__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  background: #000;
+}
+
+.v3-gallerymodal__stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Carousel arrows (Surface=Dark) either side of the photo */
+.v3-gallerymodal__prev,
+.v3-gallerymodal__next {
+  position: absolute;
+  top: 50%;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--on-brand);
+  translate: 0 -50%;
+}
+
+.v3-gallerymodal__prev:hover,
+.v3-gallerymodal__next:hover {
+  background: rgba(0, 0, 0, 0.56) !important;
+}
+
+.v3-gallerymodal__prev {
+  left: var(--space-16);
+}
+
+.v3-gallerymodal__next {
+  right: var(--space-16);
+}
+
+.v3-gallerymodal__foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-16) var(--space-16);
+}
+
+.v3-gallerymodal__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin: 0;
+  font-size: var(--body-sm-font-size);
+  line-height: var(--body-sm-line-height);
+}
+
+.v3-gallerymodal__count {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The squares: one row, scrolled sideways */
+.v3-gallerymodal__strip {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 2px;
+  overflow-x: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-disabled) transparent;
+}
+
+.v3-gallerymodal__strip li {
+  flex: none;
+}
+
+.v3-gallerymodal__thumb {
+  display: block;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  opacity: 0.56;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.v3-gallerymodal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v3-gallerymodal__thumb:hover {
+  opacity: 0.88;
+}
+
+.v3-gallerymodal__thumb.is-active {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: -2px;
+  opacity: 1;
+}
+
+.v3-gallerymodal__thumb:focus-visible {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: -2px;
+}
+
+@media (max-width: 767px) {
+  .v3-roommodal.is-map .v3-roommodal__card.v3-gallerymodal {
+    height: auto;
+  }
+
+  .v3-gallerymodal__stage {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .v3-gallerymodal__prev,
+  .v3-gallerymodal__next {
+    width: 40px;
+    height: 40px;
+  }
+
+  .v3-gallerymodal__prev {
+    left: var(--space-8);
+  }
+
+  .v3-gallerymodal__next {
+    right: var(--space-8);
+  }
+
+  .v3-gallerymodal__thumb {
+    width: 56px;
+    height: 56px;
+  }
+}

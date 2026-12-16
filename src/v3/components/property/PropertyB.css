@@ -285,3 +285,24 @@
   border-color: var(--hairline);
   background: var(--surface);
 }
+
+/* Phones: ROOM TYPE on its own line, the three chips sharing the width under it */
+@media (max-width: 767px) {
+  .v3-propertyb .v3-rooms__quick {
+    flex-wrap: wrap;
+    width: 100%;
+    row-gap: var(--space-8);
+    padding-left: var(--space-8);
+  }
+
+  .v3-propertyb .v3-rooms__quick-label {
+    flex: 1 0 100%;
+    margin: 0;
+    padding: var(--space-4) var(--space-8) 0;
+  }
+
+  .v3-propertyb .v3-rooms__quick .v3-rooms__chip {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}

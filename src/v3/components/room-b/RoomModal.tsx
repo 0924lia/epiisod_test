@@ -31,7 +31,8 @@ export default function RoomModal({
     setScrollLocked(true);
     cardRef.current?.querySelector<HTMLElement>('.v3-roommodal__close')?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeRef.current();
+      // (an Escape a menu inside already used, to close itself, leaves the modal open)
+      if (e.key === 'Escape' && !e.defaultPrevented) closeRef.current();
       if (e.key !== 'Tab' || !cardRef.current) return;
       const items = [...cardRef.current.querySelectorAll<HTMLElement>('button, input, select, a[href]')].filter(
         (el) => !el.hasAttribute('disabled') && el.offsetParent !== null,

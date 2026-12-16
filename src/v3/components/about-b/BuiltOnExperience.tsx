@@ -52,7 +52,9 @@ export default function BuiltOnExperience() {
           actions={
             <>
               <span className="btn btn--primary is-unlinked">Book a tour</span>
-              <span className="btn btn--secondary is-unlinked">Find a room</span>
+              <a className="btn btn--secondary" href="/v3/home-b/find-a-room">
+                Find a room
+              </a>
             </>
           }
         />

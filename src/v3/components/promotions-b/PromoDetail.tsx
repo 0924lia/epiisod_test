@@ -77,7 +77,7 @@ export default function PromoDetail({ offer }: { offer: Offer }) {
               </h1>
               <p className="type-body-lg">{content?.lead ?? offer.description}</p>
             </div>
-            <a className="btn btn--primary" href="/v3/home-b/locations/macquarie-park#rooms">
+            <a className="btn btn--primary" href="/v3/home-b/find-a-room">
               Book a room
             </a>
           </div>
@@ -127,7 +127,7 @@ export default function PromoDetail({ offer }: { offer: Offer }) {
                 </ol>
               </div>
             </nav>
-            <a className="btn btn--primary v3-promodetail__book" href="/v3/home-b/locations/macquarie-park#rooms">
+            <a className="btn btn--primary v3-promodetail__book" href="/v3/home-b/find-a-room">
               Book a room
             </a>
           </aside>

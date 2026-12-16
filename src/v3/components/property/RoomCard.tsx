@@ -6,8 +6,9 @@ import { useVersionB } from './variant';
 const money = (n: number) => `${PROPERTY.currency} ${n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 /** Pricing: "From AU$ 740.00 wk / person", or the standard price struck through with the saving, then the sale price */
-function Pricing({ room, layout }: { room: Room; layout: 'grid' | 'list' }) {
-  const b = useVersionB();
+function Pricing({ room, layout, plainPromo }: { room: Room; layout: 'grid' | 'list'; plainPromo?: boolean }) {
+  // Version B names the saving on its own line; the Find a room page keeps the % OFF pill
+  const b = useVersionB() && !plainPromo;
   const off = room.was ? Math.round((1 - room.price / room.was) * 100) : 0;
   return (
     <div className={`v3-room__pricing${room.was ? ' is-discounted' : ''}`}>
@@ -47,13 +48,34 @@ function Tag({ room }: { room: Room }) {
   );
 }
 
+/** Figma: Room card, Type=Find rooms: Location (Pill, Neutral, M, with the MapPin icon) */
+function Location({ name }: { name: string }) {
+  return (
+    <span className="v3-room__location">
+      <Icon name="mapPin" />
+      {name}
+    </span>
+  );
+}
+
 /**
  * Figma: Room card (Design System 79:8253). Grid: photo with an optional tag, category,
  * name, view options and the price at the foot. List: the photo (with a Photo | Floor plan
  * switch) beside the name and price, size and views, a two-line description and feature
  * pills; no buttons, the whole card opens the room.
  */
-export default function RoomCard({ room, layout, href }: { room: Room; layout: 'grid' | 'list'; href?: string }) {
+export default function RoomCard({
+  room,
+  layout,
+  href,
+  location,
+}: {
+  room: Room;
+  layout: 'grid' | 'list';
+  href?: string;
+  /** Find a room (Type=Find rooms): the property, in a white pill at the foot of the photo */
+  location?: string;
+}) {
   // Version B: the name links to the room's page, and the link covers the whole card
   const name = href ? (
     <a className="v3-room__link" href={href}>
@@ -72,6 +94,7 @@ export default function RoomCard({ room, layout, href }: { room: Room; layout: '
         <div className="v3-room__image">
           <img src={room.image} alt="" loading="lazy" />
           <Tag room={room} />
+          {location && <Location name={location} />}
         </div>
         <div className="v3-room__body">
           <div className="v3-room__text">
@@ -80,7 +103,7 @@ export default function RoomCard({ room, layout, href }: { room: Room; layout: '
             {/* Version B: a discounted card gives the views' line to the saving */}
             {room.options && !(b && room.was) && <p className="v3-room__options">{room.options}</p>}
           </div>
-          <Pricing room={room} layout="grid" />
+          <Pricing room={room} layout="grid" plainPromo={!!location} />
         </div>
       </article>
     );
@@ -91,6 +114,7 @@ export default function RoomCard({ room, layout, href }: { room: Room; layout: '
       <div className={`v3-room__image${plan ? ' is-plan' : ''}`}>
         <img src={plan ? room.floorPlan : room.image} alt={plan ? `Floor plan of the ${room.name}` : ''} loading="lazy" />
         {!plan && <Tag room={room} />}
+        {location && <Location name={location} />}
         <div className="v3-switch v3-room__switch" role="group" aria-label="Show">
           <button type="button" className={plan ? '' : 'is-active'} aria-pressed={!plan} onClick={() => setPlan(false)}>
             <Icon name="image" />
@@ -108,7 +132,7 @@ export default function RoomCard({ room, layout, href }: { room: Room; layout: '
             <p className="type-eyebrow v3-room__category">{room.category}</p>
             <h3 className="type-h4 v3-room__name">{name}</h3>
           </div>
-          <Pricing room={room} layout="list" />
+          <Pricing room={room} layout="list" plainPromo={!!location} />
         </div>
         <p className="v3-room__meta">
           {room.size}

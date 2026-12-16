@@ -483,3 +483,29 @@
     padding-bottom: 0;
   }
 }
+
+/* A card with a page: VIEW PROPERTY's link covers the whole card */
+.v3-loc__card--contained {
+  position: relative;
+}
+
+.v3-loc__card--contained a.v3-loc__card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.v3-loc__card--contained:has(a.v3-loc__card-link:hover) .v3-loc__card-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.v3-loc__card--contained a.v3-loc__card-link:focus-visible {
+  outline: none;
+}
+
+.v3-loc__card--contained:has(a.v3-loc__card-link:focus-visible) {
+  outline: 2px solid var(--ink-brand);
+  outline-offset: 2px;
+}
